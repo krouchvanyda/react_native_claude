@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Chef Alex - Creator Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#e2dfff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#cfdaf2",
+                        "on-secondary-fixed-variant": "#85135a",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#ffafd3",
+                        "on-primary-container": "#b1afff",
+                        "tertiary-fixed": "#acf0e2",
+                        "on-tertiary-container": "#81c4b7",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f0f3ff",
+                        "secondary-container-tint": "rgba(252, 121, 189, 0.1)",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#d8e3fb",
+                        "on-surface-variant": "#464555",
+                        "surface-container-high": "#dee8ff",
+                        "surface": "#f9f9ff",
+                        "tertiary-container": "#005248",
+                        "inverse-primary": "#c3c0ff",
+                        "on-tertiary-fixed": "#00201b",
+                        "on-secondary-fixed": "#3d0026",
+                        "glass-bg": "rgba(255, 255, 255, 0.8)",
+                        "secondary-fixed": "#ffd8e7",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#0f0069",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#d8e3fb",
+                        "surface-tint": "#4d44e3",
+                        "inverse-on-surface": "#ecf1ff",
+                        "surface-bright": "#f9f9ff",
+                        "inverse-surface": "#263143",
+                        "tertiary-fixed-dim": "#91d3c6",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "background": "#f9f9ff",
+                        "secondary": "#a43073",
+                        "tertiary": "#003932",
+                        "on-background": "#111c2d",
+                        "error": "#ba1a1a",
+                        "surface-container": "#e7eeff",
+                        "outline-variant": "#c7c4d8",
+                        "primary-container": "#3525cd",
+                        "primary": "#1e00a9",
+                        "outline": "#777587",
+                        "secondary-container": "#ff7bc0",
+                        "on-tertiary-fixed-variant": "#005047",
+                        "primary-container-tint": "rgba(79, 70, 229, 0.1)",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-surface": "#111c2d",
+                        "on-secondary-container": "#790350"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "caption": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "caption": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #f9f9ff;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid #d8e3fb;
+            box-shadow: 0px 4px 24px rgba(79, 70, 229, 0.08);
+        }
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, #e2dfff 0%, #ffafd3 100%);
+            filter: blur(80px);
+            opacity: 0.15;
+            z-index: -1;
+            border-radius: 50%;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            transition: transform 0.2s ease;
+        }
+        .nav-active .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1;
+        }
+        .tab-active {
+            border-bottom: 2px solid #3525cd;
+            color: #1e00a9;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen text-on-background relative overflow-x-hidden">
+<!-- Background Blobs -->
+<div class="blob top-[-100px] left-[-100px]"></div>
+<div class="blob bottom-[100px] right-[-100px] bg-tertiary-fixed"></div>
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 h-16 flex justify-between items-center px-margin-mobile bg-glass-bg backdrop-blur-xl border-b border-surface-variant/30 shadow-[0px_4px_24px_rgba(79,70,229,0.08)]">
+<button class="flex items-center justify-center w-10 h-10 rounded-full active:scale-95 duration-200 transition-opacity hover:opacity-80">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-display-lg-mobile text-display-lg-mobile tracking-tight text-primary">Chef Alex</h1>
+<button class="flex items-center justify-center w-10 h-10 rounded-full active:scale-95 duration-200 transition-opacity hover:opacity-80">
+<span class="material-symbols-outlined text-primary">more_horiz</span>
+</button>
+</header>
+<main class="pt-24 pb-24 px-margin-mobile max-w-[500px] mx-auto">
+<!-- Profile Header Section -->
+<section class="glass-card rounded-3xl p-lg mb-lg">
+<div class="flex flex-col items-center">
+<div class="relative mb-md">
+<div class="w-24 h-24 rounded-full border-4 border-primary-fixed p-1 bg-surface-container">
+<img class="w-full h-full rounded-full object-cover" data-alt="A professional high-key portrait of Chef Alex, a man in his late 30s wearing a clean white chef's jacket. The lighting is soft and bright, emphasizing his warm smile and the clean, premium aesthetic of a high-end culinary professional. The background is a blurred, bright kitchen with stainless steel accents, fitting the modern glassmorphic UI style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGNlpf9qo71bdPg9hzRiHFxxsngUH8BqhoAEXKQsU4JzpelzHIe6y3Menqohfb_WjfqCeWoBAxl0uQLcKLe7_AB9FIcXDif9SXSDFg88izhy2N29l2fymaKjpD8hfc_gTgKmjLyh-zJcjBxcOtYn3GvY22dTXbzrvWdr5-VlLn07GB1tJNmNyapwwj8_Sr8ByEC2ex77yv6pI5Mb3Odxx2z1t8e215SeLdm1eKwf1DJR0NxLwjRd8"/>
+</div>
+<div class="absolute bottom-1 right-1 bg-primary p-1 rounded-full border-2 border-white">
+<span class="material-symbols-outlined text-white text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-xs">Chef Alex Rossi</h2>
+<p class="font-body-md text-body-md text-outline mb-md text-center">Michelin-star chef exploring the intersection of traditional Italian flavors and modern techniques.</p>
+<div class="flex gap-lg mb-lg">
+<div class="text-center">
+<p class="font-headline-md text-headline-md text-primary">124K</p>
+<p class="font-caption text-caption text-outline uppercase tracking-wider">Followers</p>
+</div>
+<div class="text-center">
+<p class="font-headline-md text-headline-md text-primary">852</p>
+<p class="font-caption text-caption text-outline uppercase tracking-wider">Following</p>
+</div>
+<div class="text-center">
+<p class="font-headline-md text-headline-md text-primary">42</p>
+<p class="font-caption text-caption text-outline uppercase tracking-wider">Recipes</p>
+</div>
+</div>
+<div class="flex w-full gap-sm">
+<button class="flex-1 bg-primary-container text-white py-4 rounded-xl font-headline-md text-headline-md shadow-lg active:scale-95 transition-transform">
+                        Follow
+                    </button>
+<button class="w-14 bg-surface-container-high text-primary flex items-center justify-center rounded-xl active:scale-95 transition-transform border border-surface-variant">
+<span class="material-symbols-outlined">mail</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Tabbed Interface -->
+<section>
+<div class="flex border-b border-surface-variant/30 mb-md">
+<button class="flex-1 py-3 font-label-sm text-label-sm text-primary tab-active transition-colors" id="tab-posts" onclick="switchTab('posts')">
+                    POSTS
+                </button>
+<button class="flex-1 py-3 font-label-sm text-label-sm text-outline transition-colors" id="tab-shop" onclick="switchTab('shop')">
+                    SHOP
+                </button>
+</div>
+<!-- Posts Content (Bento/Grid) -->
+<div class="grid grid-cols-2 gap-sm" id="content-posts">
+<!-- Large Post Item -->
+<div class="col-span-2 glass-card rounded-2xl overflow-hidden aspect-video relative group cursor-pointer active:scale-95 transition-transform">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="A top-down professional food photography shot of a perfectly plated handmade carbonara. The pasta is silky with golden egg yolk, scattered with crispy guanciale and a dusting of pecorino. The scene is lit with bright, natural morning light, creating a premium and appetizing visual in a clean modern kitchen setting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDAdBFFFd4q9-EFh1keQxZOQftXK7pjHSjWM62lVs78zbiJF1C2PAmpERruXEKsvwAxRriHB4Ac2AxSaDIiSu0hYfCdMu4lIZrbacfsbn_aH-gDsCVdveXcgDnu8SRzJDMWO37Bx86kgnxx31hoj2yA78QC1nCVcea68mWwPhsBmmjy5OUZFDrZeJYN2R73hQG60cEJyucbSHQOe18EKxvHHPzuridB8TanTNy4q8OwTMIFlXlmoZ0')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-md">
+<span class="font-label-sm text-label-sm text-primary-fixed mb-1">MOST RECENT</span>
+<h3 class="font-headline-md text-headline-md text-white">Classic Carbonara: The Roman Way</h3>
+</div>
+<div class="absolute top-3 right-3 bg-white/20 backdrop-blur-md p-2 rounded-full">
+<span class="material-symbols-outlined text-white text-[18px]">play_circle</span>
+</div>
+</div>
+<!-- Square Post Item -->
+<div class="glass-card rounded-2xl overflow-hidden aspect-square relative group cursor-pointer active:scale-95 transition-transform">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="A close-up shot of Chef Alex's hands delicately garnishing a dessert with fresh mint leaves and raspberry reduction. The lighting is focused and warm against a soft pastel background, emphasizing craftsmanship and attention to detail. Part of a high-end culinary creator profile." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCNO4LzvyNKw1tcrcRo1h2aDK7ZwmW-Wdwf4eNPpvuxE989q0pILGeoIr6edb89zbYoe1En7oTUlWioy5NSkSi3ihfZWNRE0U8pXeXjozYGXhrVFM-09myAuGULxPossKCYMqz-GC02RCXY8D0NtwpAHnaXXzzdjUgG1gc6MgnoNRu2cpsYqmqcRFDTeuWkT235Qj4h79WSLUcN-_DepKpbOYg8cyBxdK7ELx1PgzaiMivpdcDvhzU')"></div>
+<div class="absolute top-3 right-3 bg-white/20 backdrop-blur-md p-2 rounded-full">
+<span class="material-symbols-outlined text-white text-[18px]">image</span>
+</div>
+</div>
+<!-- Square Post Item -->
+<div class="glass-card rounded-2xl overflow-hidden aspect-square relative group cursor-pointer active:scale-95 transition-transform">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Artistic shot of a rustic sourdough loaf on a marble countertop, steam rising as it's being sliced. The background features copper cookware and glass jars, set in a bright, modern light-filled kitchen studio. High-end, sleek photography style consistent with Chef Alex's brand." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBfwZv_tuMXGhgmtkmoT7IuSljoemu-C8al_SkN5KgHBAX0MZaL1jJJRoONXE6s_K3gk77F4Z4LZ5ytnVui14zcg5r0L1bIjinreinrOYnA8FcRGWKT17-4I-NMPTUFhbuOSIdGyTbGtpLD-qQ6OW5UdTueJDVkpoqesPwrwElTJ_giUCKkySlHEPCx_Cv4hG9-1G38IRMMaaeixd_A43M-8_m3vjq7OhxUW1u2NOSF64HQ0_qy5Iw')"></div>
+<div class="absolute top-3 right-3 bg-white/20 backdrop-blur-md p-2 rounded-full">
+<span class="material-symbols-outlined text-white text-[18px]">play_circle</span>
+</div>
+</div>
+<!-- Square Post Item -->
+<div class="glass-card rounded-2xl overflow-hidden aspect-square relative group cursor-pointer active:scale-95 transition-transform">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="A vibrant salad bowl featuring heirloom tomatoes, burrata, and basil oil pearls. The colors are bright and saturated, set against a clean white ceramic plate. The mood is fresh and optimistic, captured with professional food photography lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA9Z-JoCtsK3NW28WB7cKkpTwF3PPpR_Ig-iYaArOpJsRTtkIbT4ilBFM_OtHttKCBuvbA7v5fRdJo6raB-i_JtT0LtKqJihkLaEn0TLjc9b0EyNmIMUEJ9kCVT7SocXmshrcSQdTtgGjsvPKlS_UDiO-4AlY8HGu1_7pksUJid4w1dFCVefgX_ld3sxYBUsYbb0K1Mi1WYZMSZMIXToDfS_DqYXYtXLEK6X6Tn4Tjny_BVVLI70pQ')"></div>
+<div class="absolute top-3 right-3 bg-white/20 backdrop-blur-md p-2 rounded-full">
+<span class="material-symbols-outlined text-white text-[18px]">image</span>
+</div>
+</div>
+<!-- Square Post Item -->
+<div class="glass-card rounded-2xl overflow-hidden aspect-square relative group cursor-pointer active:scale-95 transition-transform">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="A behind-the-scenes shot of Chef Alex in a recording studio, surrounded by softboxes and high-end cameras. He is laughing while holding a whisk, creating a relatable and professional creator persona. Bright, high-key light mode aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBmEmIjAOkwSxLfl27l4XkQjBLHFyEACgV5S2fJL5lVxL7NpKDGfT9-U4ddjeUBgUEHbGnyd8TRi8Y4xJ2Noq7xBlSd_9en5cB2GzmjNe5ommLyGafdYlUUy2mTXymo77khGzK7Dm_3Rb4aHEwt9bh-Azu7SoKx77QIm9dcTjCC3XLjH-TMKahM108iutp_ksSK3cuB-djffUQC7yg_xlxQkkG70mbEzOi3bmwH4jdctzshWv3HR2o')"></div>
+<div class="absolute top-3 right-3 bg-white/20 backdrop-blur-md p-2 rounded-full">
+<span class="material-symbols-outlined text-white text-[18px]">play_circle</span>
+</div>
+</div>
+</div>
+<!-- Shop Content (Hidden by default) -->
+<div class="hidden grid grid-cols-1 gap-md" id="content-shop">
+<div class="glass-card rounded-2xl p-md flex items-center gap-md active:scale-95 transition-transform cursor-pointer">
+<div class="w-24 h-24 bg-surface-container rounded-xl overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A premium set of professional Damascus steel kitchen knives displayed on a dark wood block. The blades have a distinctive wavy pattern and the handles are made of dark ebony. The lighting is dramatic but clean, highlighting the sharpness and quality of the product in a high-end retail context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA55_ROG6oAOvpSwBNQaWD6S7EddsC5huOOAIozFdorbD0yYSpNdFg4lgNHUjhNPyNJn2f0N8YGJj7KFjIUNyfXk1PPTP3sW7chWb2jMz8wLhsu7bRdQrZkd6lfhH-9DRBgrmdwpBwYu-MY5VfHZ8qGA04YhzqsvaxfHh4a1isyJ46evuWx-3lG5qq3UhvydmilZFjdzhCg9i6q5ma-KQYfcv3IvXR7FhikmcRIdZZX5zy5XYcl7KQ"/>
+</div>
+<div class="flex-1">
+<h4 class="font-body-lg text-body-lg text-on-surface font-semibold">Pro Series Knife Set</h4>
+<p class="font-caption text-caption text-outline mb-2">My personal daily drivers for precision cutting.</p>
+<div class="flex justify-between items-center">
+<span class="font-headline-md text-headline-md text-primary">$299.00</span>
+<span class="bg-primary-container-tint text-primary px-3 py-1 rounded-full font-label-sm text-label-sm">VIEW</span>
+</div>
+</div>
+</div>
+<div class="glass-card rounded-2xl p-md flex items-center gap-md active:scale-95 transition-transform cursor-pointer">
+<div class="w-24 h-24 bg-surface-container rounded-xl overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A beautiful ceramic olive oil dispenser with a minimalist design and a matte white finish. It features a gold-toned pourer. The product is set on a clean marble surface with a branch of fresh olives next to it, reflecting a premium, curated lifestyle brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSIHHEpEI4xEYTWguEUS5PRu8b25GlvrFEm0MSpSs8nW-VnA2LeBUeJ-wWaYsQp9x1TOvSLDiszxDYKZlCbs0bkqfdQ7edfr4jSMukxPPkQv8RnKLNbwQnQ5WpfjsH3WB-T10p9PixxUHFNFSoBTet9lQ7RmpRIyGHRRA3qxTydgRFyn5nflQ9MwxiRa4Tamp94Ag5MmuhD5USONvDFMwQwVF9m402QbRWpw3cRQWaLfUmmGqLPRA"/>
+</div>
+<div class="flex-1">
+<h4 class="font-body-lg text-body-lg text-on-surface font-semibold">Artisan Olive Oil Cruet</h4>
+<p class="font-caption text-caption text-outline mb-2">Elegance meets functionality on your counter.</p>
+<div class="flex justify-between items-center">
+<span class="font-headline-md text-headline-md text-primary">$45.00</span>
+<span class="bg-primary-container-tint text-primary px-3 py-1 rounded-full font-label-sm text-label-sm">VIEW</span>
+</div>
+</div>
+</div>
+<div class="glass-card rounded-2xl p-md flex items-center gap-md active:scale-95 transition-transform cursor-pointer">
+<div class="w-24 h-24 bg-surface-container rounded-xl overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A hardcover cookbook titled 'The Modern Kitchen' by Chef Alex. The cover features a stunning minimalist photo of a perfectly roasted chicken and fresh herbs. The book has a high-quality matte finish and gold foil lettering, positioned as a premium coffee table book and culinary guide." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmsvTnvn1X-gbtWse_DqNN-Ctg2G9iWQfLtTZrfcH84C0CLQ7zTAvJV0m3l5rDxY5VQNodI1w7DEPHNHbWK7z8TkgpQd1SO_dq-2csyX-oFlXzUpxXcBma_YfNmbvQCdoBM5Btc1VZH-hxM_mzIeKzgvXe5-tQdjjgoVw_rQOlkVsWEeWG_lHD3faO4lxt53O0NP0PeUlJ_aOVtlC-gRtPhWSjM1JnPd3ZbPA7KDkZei8kv-xnn8E"/>
+</div>
+<div class="flex-1">
+<h4 class="font-body-lg text-body-lg text-on-surface font-semibold">The Modern Kitchen (Signed)</h4>
+<p class="font-caption text-caption text-outline mb-2">My debut cookbook with over 100 original recipes.</p>
+<div class="flex justify-between items-center">
+<span class="font-headline-md text-headline-md text-primary">$38.00</span>
+<span class="bg-primary-container-tint text-primary px-3 py-1 rounded-full font-label-sm text-label-sm">VIEW</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-glass-bg backdrop-blur-xl border-t border-surface-variant/30 shadow-[0px_-4px_24px_rgba(79,70,229,0.08)] flex justify-around items-center h-20 pb-safe px-2">
+<a class="flex flex-col items-center justify-center text-outline px-4 py-1 hover:text-primary transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined mb-1">storefront</span>
+<span class="font-label-sm text-label-sm">Shop</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline px-4 py-1 hover:text-primary transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined mb-1">dynamic_feed</span>
+<span class="font-label-sm text-label-sm">Feed</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline px-4 py-1 hover:text-primary transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined mb-1">shopping_cart</span>
+<span class="font-label-sm text-label-sm">Cart</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container-tint text-primary rounded-full px-4 py-1 active:scale-95 duration-200 nav-active" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+<script>
+        function switchTab(tab) {
+            const postsTab = document.getElementById('tab-posts');
+            const shopTab = document.getElementById('tab-shop');
+            const postsContent = document.getElementById('content-posts');
+            const shopContent = document.getElementById('content-shop');
+
+            if (tab === 'posts') {
+                postsTab.classList.add('tab-active', 'text-primary');
+                postsTab.classList.remove('text-outline');
+                shopTab.classList.remove('tab-active', 'text-primary');
+                shopTab.classList.add('text-outline');
+                
+                postsContent.classList.remove('hidden');
+                shopContent.classList.add('hidden');
+            } else {
+                shopTab.classList.add('tab-active', 'text-primary');
+                shopTab.classList.remove('text-outline');
+                postsTab.classList.remove('tab-active', 'text-primary');
+                postsTab.classList.add('text-outline');
+                
+                shopContent.classList.remove('hidden');
+                postsContent.classList.add('hidden');
+            }
+        }
+
+        // Simple scroll animation for the header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('bg-white/90');
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('bg-white/90');
+                header.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body></html>

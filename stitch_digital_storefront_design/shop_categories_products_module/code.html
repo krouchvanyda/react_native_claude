@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ShopVibe - Discover Categories</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface": "#f9f9ff",
+                      "inverse-on-surface": "#ecf1ff",
+                      "error": "#ba1a1a",
+                      "inverse-surface": "#263143",
+                      "on-surface": "#111c2d",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-highest": "#d8e3fb",
+                      "on-primary": "#ffffff",
+                      "tertiary": "#003932",
+                      "tertiary-container": "#005248",
+                      "on-secondary-fixed": "#3d0026",
+                      "surface-container-low": "#f0f3ff",
+                      "surface-bright": "#f9f9ff",
+                      "on-tertiary": "#ffffff",
+                      "background": "#f9f9ff",
+                      "outline": "#777587",
+                      "on-error-container": "#93000a",
+                      "secondary-fixed": "#ffd8e7",
+                      "on-tertiary-fixed": "#00201b",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "primary-fixed": "#e2dfff",
+                      "outline-variant": "#c7c4d8",
+                      "on-tertiary-fixed-variant": "#005047",
+                      "tertiary-fixed": "#acf0e2",
+                      "surface-tint": "#4d44e3",
+                      "on-background": "#111c2d",
+                      "secondary-container-tint": "rgba(252, 121, 189, 0.1)",
+                      "on-secondary-fixed-variant": "#85135a",
+                      "surface-container-high": "#dee8ff",
+                      "surface-container": "#e7eeff",
+                      "surface-variant": "#d8e3fb",
+                      "primary-container": "#3525cd",
+                      "on-primary-container": "#b1afff",
+                      "on-error": "#ffffff",
+                      "on-tertiary-container": "#81c4b7",
+                      "glass-bg": "rgba(255, 255, 255, 0.8)",
+                      "primary": "#1e00a9",
+                      "primary-container-tint": "rgba(79, 70, 229, 0.1)",
+                      "error-container": "#ffdad6",
+                      "surface-dim": "#cfdaf2",
+                      "tertiary-fixed-dim": "#91d3c6",
+                      "on-surface-variant": "#464555",
+                      "secondary-container": "#ff7bc0",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "on-secondary-container": "#790350",
+                      "on-secondary": "#ffffff",
+                      "secondary-fixed-dim": "#ffafd3",
+                      "secondary": "#a43073",
+                      "on-primary-fixed": "#00201b",
+                      "inverse-primary": "#c3c0ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "sm": "8px",
+                      "xl": "32px",
+                      "md": "16px",
+                      "gutter": "16px",
+                      "margin-mobile": "20px",
+                      "lg": "24px"
+              },
+              "fontFamily": {
+                      "label-sm": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "display-lg-mobile": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "caption": ["Inter"],
+                      "headline-md": ["Inter"]
+              },
+              "fontSize": {
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                      "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "display-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "caption": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: #f9f9ff;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(164, 48, 115, 0.05) 0px, transparent 50%);
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid #d8e3fb;
+            box-shadow: 0px 4px 24px rgba(79, 70, 229, 0.08);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .category-item:hover .material-symbols-outlined {
+            transform: rotate(3deg) scale(1.1);
+        }
+
+        .category-item:active {
+            transform: scale(0.95);
+            transition: transform 0.2s;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="pb-32">
+<!-- Top Navigation Shell -->
+<header class="sticky top-0 w-full z-50 backdrop-blur-xl bg-glass-bg border-b border-outline-variant/30 shadow-[0px_4px_24px_rgba(79,70,229,0.08)] flex items-center justify-between px-margin-mobile py-sm">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-headline-md font-headline-md">search</span>
+</div>
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-primary tracking-tight">ShopVibe</h1>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container-tint">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a young male user with a clean, modern aesthetic. The lighting is high-key and soft, creating a bright and optimistic mood that aligns with the premium ShopVibe brand. He is smiling subtly against a minimalist, light gray background that emphasizes a high-end, curated retail experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABVQWR8sXX7M3bFJgmbEr0w3eqHuTEMs_tuEJ4JUQKGQtGDqzwMmtFIvwLT4mmq9j8XY4l42vcOuZ8bROoEmhvYWXhYp9Lyyr0Z_dZxS0tgQqHKT8U6jpczF17wR9B1HqupVVL7wI5j2_Uo-XQTVfkaNeBeJ_tKoE3HjVxBSNiZJSPpakFnDPnStisiCMi9j2kZ123WqjPlWkphaTlOKGBrGFv3t4VQjLT-G7Zi9Jft-zT4Eq5RFo"/>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-margin-mobile py-lg space-y-xl">
+<!-- Hero Banner: New Arrivals -->
+<section class="relative overflow-hidden rounded-xl h-[240px] md:h-[400px] glass-card group cursor-pointer">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A high-end, fashion-forward composition featuring minimalist luxury items and flowing fabrics in soft pastels and indigo. The scene is illuminated by ethereal, diffused natural light that highlights crisp textures and glass surfaces. This visual represents 'New Arrivals' with a sense of sophisticated technological elegance, using a color palette of deep navy and bright ivory." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARFSofav64_1iYtO91uy8l6CF1OU-81UtI0-3DVA2jJNlJL21tD7fqTCiNqfgVSXqTJBIMgIw0DR1g-XwAe9xsi1O_Bj3pMxE_r1AhT1tpEHPU2_kxyW74_bBIYMcBNmVfXbKB5HYvQcw_xbU2d0Jty_ntSPnJ5m9m8Ptg22Zwmf_fS4W28TrnL0tDr4G0c79-YcihozkXWaqZrSCyImBEpz5TpvmfhQVAAQhm7bY3JwAjXgLQgNo"/>
+<div class="absolute inset-0 bg-gradient-to-r from-primary/40 to-transparent"></div>
+</div>
+<div class="relative z-10 h-full flex flex-col justify-center px-lg space-y-md">
+<span class="inline-block px-sm py-xs bg-primary text-on-primary font-label-sm text-label-sm rounded-full w-fit uppercase tracking-widest">Seasonal</span>
+<h2 class="font-display-lg-mobile text-display-lg-mobile md:text-display-lg text-on-primary max-w-xs drop-shadow-md">New Arrivals: The Ethereal Collection</h2>
+<button class="bg-primary-container text-on-primary px-lg py-md rounded-xl font-label-sm text-label-sm w-fit active:scale-95 transition-transform duration-200 shadow-lg">
+                    Discover More
+                </button>
+</div>
+</section>
+<!-- Categories Section -->
+<section class="space-y-md">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-on-surface">Explore Categories</h3>
+<span class="text-primary font-label-sm text-label-sm cursor-pointer hover:underline">View All</span>
+</div>
+<!-- Category Bento Grid -->
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-md">
+<!-- Category: Beauty -->
+<div class="category-item glass-card p-md rounded-xl flex flex-col items-center justify-center space-y-sm text-center group cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="w-16 h-16 rounded-full bg-primary-container-tint flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">flare</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Beauty</span>
+</div>
+<!-- Category: Fragrances -->
+<div class="category-item glass-card p-md rounded-xl flex flex-col items-center justify-center space-y-sm text-center group cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="w-16 h-16 rounded-full bg-secondary-container-tint flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-4xl">air</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Fragrances</span>
+</div>
+<!-- Category: Furniture -->
+<div class="category-item glass-card p-md rounded-xl flex flex-col items-center justify-center space-y-sm text-center group cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="w-16 h-16 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-4xl">chair</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Furniture</span>
+</div>
+<!-- Category: Groceries -->
+<div class="category-item glass-card p-md rounded-xl flex flex-col items-center justify-center space-y-sm text-center group cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="w-16 h-16 rounded-full bg-primary-fixed-dim flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-4xl">shopping_basket</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Groceries</span>
+</div>
+<!-- Category: Home Decoration -->
+<div class="category-item glass-card p-md rounded-xl flex flex-col items-center justify-center space-y-sm text-center group cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-4xl">home_app_logo</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Decoration</span>
+</div>
+<!-- Category: Kitchen Accessories -->
+<div class="category-item glass-card p-md rounded-xl flex flex-col items-center justify-center space-y-sm text-center group cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="w-16 h-16 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed-variant">
+<span class="material-symbols-outlined text-4xl">skillet</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Kitchen</span>
+</div>
+<!-- Category: Laptops -->
+<div class="category-item glass-card p-md rounded-xl flex flex-col items-center justify-center space-y-sm text-center group cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="w-16 h-16 rounded-full bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl">laptop_mac</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Laptops</span>
+</div>
+<!-- Category: Men's Watches -->
+<div class="category-item glass-card p-md rounded-xl flex flex-col items-center justify-center space-y-sm text-center group cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="w-16 h-16 rounded-full bg-surface-dim flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-4xl">watch</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Watches</span>
+</div>
+<!-- Category: Skin Care -->
+<div class="category-item glass-card p-md rounded-xl flex flex-col items-center justify-center space-y-sm text-center group cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="w-16 h-16 rounded-full bg-tertiary-fixed-dim flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-4xl">face_6</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Skin Care</span>
+</div>
+<!-- Category: Smartphones -->
+<div class="category-item glass-card p-md rounded-xl flex flex-col items-center justify-center space-y-sm text-center group cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="w-16 h-16 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-4xl">smartphone</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Phones</span>
+</div>
+<!-- Category: Women's Dresses -->
+<div class="category-item glass-card p-md rounded-xl flex flex-col items-center justify-center space-y-sm text-center group cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="w-16 h-16 rounded-full bg-secondary-fixed-dim flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-4xl">apparel</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Dresses</span>
+</div>
+<!-- Category: Tablets -->
+<div class="category-item glass-card p-md rounded-xl flex flex-col items-center justify-center space-y-sm text-center group cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="w-16 h-16 rounded-full bg-inverse-on-surface flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-4xl">tablet_mac</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tablets</span>
+</div>
+</div>
+</section>
+<!-- Featured Section: Curated Bundles -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="glass-card rounded-xl p-lg flex items-center gap-md relative overflow-hidden group cursor-pointer h-48">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-3xl -mr-10 -mt-10 group-hover:bg-primary/20 transition-all"></div>
+<div class="flex-1 space-y-sm relative z-10">
+<h4 class="font-headline-md text-headline-md text-on-surface">Living Room Luxe</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Curated furniture sets for modern minimalist homes.</p>
+<span class="inline-flex items-center text-primary font-label-sm text-label-sm mt-sm">Shop Furniture <span class="material-symbols-outlined ml-xs text-sm">arrow_forward</span></span>
+</div>
+<div class="w-24 h-24 rounded-lg bg-surface-container-highest overflow-hidden relative z-10">
+<img class="w-full h-full object-cover" data-alt="A minimalist, sculptural designer chair made of smooth white material, set against a background of soft indigo shadows and frosted glass panels. The lighting is crisp and cool, emphasizing clean lines and high-end craftsmanship in a modern architectural space." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmlasukLjNJvLL3GEW3Ap4DWLYkrSh8U03rQmP_KdrDO3Avefflj52riF9IlSMBbzMHvKyIoI_QKMS4pcvIaOah92Ei0tNzK0qNghF8TVBwSoad1Y7W5TU_V25_GQnKjin1Qzs40BL_gCBZt0DodWBdBZwoUK40coO81V0eEN3yknWa04S0VUsgcG_14e_F0AGaC1s4czbJNoGzuPscr0ztkvh4d3mE1hLX2DMSQp9c8f4rxR7vO4"/>
+</div>
+</div>
+<div class="glass-card rounded-xl p-lg flex items-center gap-md relative overflow-hidden group cursor-pointer h-48">
+<div class="absolute bottom-0 left-0 w-32 h-32 bg-secondary/10 rounded-full blur-3xl -ml-10 -mb-10 group-hover:bg-secondary/20 transition-all"></div>
+<div class="flex-1 space-y-sm relative z-10">
+<h4 class="font-headline-md text-headline-md text-on-surface">Summer Glow</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Essentials for radiance, from beauty to skincare.</p>
+<span class="inline-flex items-center text-secondary font-label-sm text-label-sm mt-sm">Shop Beauty <span class="material-symbols-outlined ml-xs text-sm">arrow_forward</span></span>
+</div>
+<div class="w-24 h-24 rounded-lg bg-surface-container-highest overflow-hidden relative z-10">
+<img class="w-full h-full object-cover" data-alt="A collection of luxury skincare bottles made of translucent frosted glass, with subtle indigo and rose-tinted liquid inside. The bottles are arranged on a wet, light-colored stone surface with gentle water ripples, reflecting soft morning sunlight for a premium, clean aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCy9CGkVQRHcHSfT1KE-Ea08ItUFWVIy6agxr9im7NNS6pdOGdaAhi3-tG4MXyw-FMlg8pKpzXc4TsrEtk9GAll_TAiL0odWc7Qb5PH4Z7rvw2Ly42wZAy6MkHXxb_7q-98Ck8fE-Ax2u7U1j5IDZOaHu2FeSKriCeCyBYjKhpVAMoApnKWfclVT5GN6EmnsktxW2AzvEa9ShsB0IhWEsal6xk9IbQQb7uSJQTjKszpRzVYFZUc_hU"/>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Shell -->
+<nav class="fixed bottom-0 w-full z-50 backdrop-blur-2xl bg-glass-bg rounded-t-xl border-t border-outline-variant/20 shadow-[0px_-4px_24px_rgba(79,70,229,0.08)] flex justify-around items-center px-xs py-sm">
+<a class="flex flex-col items-center justify-center text-outline px-md py-xs active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container-tint text-primary rounded-xl px-md py-xs active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">storefront</span>
+<span class="font-label-sm text-label-sm">Shop</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline px-md py-xs active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">rss_feed</span>
+<span class="font-label-sm text-label-sm">Feed</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline px-md py-xs active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="font-label-sm text-label-sm">Cart</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline px-md py-xs active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions for category items
+        document.querySelectorAll('.category-item').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                const icon = item.querySelector('.material-symbols-outlined');
+                if (icon) {
+                    icon.style.fontVariationSettings = "'FILL' 1";
+                }
+            });
+            item.addEventListener('mouseleave', () => {
+                const icon = item.querySelector('.material-symbols-outlined');
+                // Don't reset if it was explicitly set to 1 in HTML (like Beauty)
+                if (icon && !item.innerHTML.includes("flare")) {
+                    icon.style.fontVariationSettings = "'FILL' 0";
+                }
+            });
+        });
+
+        // Atmospheric effect: gentle blob movement in background
+        const blob = document.createElement('div');
+        blob.className = 'fixed top-0 left-0 w-[500px] h-[500px] bg-primary/5 blur-[120px] rounded-full -z-10 pointer-events-none transition-transform duration-1000 ease-in-out';
+        document.body.appendChild(blob);
+
+        let mouseX = 0, mouseY = 0;
+        let blobX = 0, blobY = 0;
+
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animateBlob() {
+            blobX += (mouseX - blobX - 250) * 0.05;
+            blobY += (mouseY - blobY - 250) * 0.05;
+            blob.style.transform = `translate(${blobX}px, ${blobY}px)`;
+            requestAnimationFrame(animateBlob);
+        }
+        animateBlob();
+    </script>
+</body></html>

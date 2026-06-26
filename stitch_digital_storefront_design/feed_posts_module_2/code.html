@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ShopVibe - Feed</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(216, 227, 251, 0.5);
+    }
+    .blob-bg {
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: -1;
+      opacity: 0.15;
+    }
+    .blob-1 { top: -100px; right: -100px; background: #4f46e5; }
+    .blob-2 { bottom: -100px; left: -100px; background: #fc79bd; }
+    
+    body {
+      background-color: #f9f9ff;
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "primary-fixed": "#e2dfff",
+                  "surface-container-lowest": "#ffffff",
+                  "surface-dim": "#cfdaf2",
+                  "on-secondary-fixed-variant": "#85135a",
+                  "on-primary": "#ffffff",
+                  "secondary-fixed-dim": "#ffafd3",
+                  "on-primary-container": "#b1afff",
+                  "tertiary-fixed": "#acf0e2",
+                  "on-tertiary-container": "#81c4b7",
+                  "on-tertiary": "#ffffff",
+                  "surface-container-low": "#f0f3ff",
+                  "secondary-container-tint": "rgba(252, 121, 189, 0.1)",
+                  "on-error-container": "#93000a",
+                  "surface-variant": "#d8e3fb",
+                  "on-surface-variant": "#464555",
+                  "surface-container-high": "#dee8ff",
+                  "surface": "#f9f9ff",
+                  "tertiary-container": "#005248",
+                  "inverse-primary": "#c3c0ff",
+                  "on-tertiary-fixed": "#00201b",
+                  "on-secondary-fixed": "#3d0026",
+                  "glass-bg": "rgba(255, 255, 255, 0.8)",
+                  "secondary-fixed": "#ffd8e7",
+                  "on-secondary": "#ffffff",
+                  "error-container": "#ffdad6",
+                  "on-primary-fixed": "#0f0069",
+                  "on-error": "#ffffff",
+                  "surface-container-highest": "#d8e3fb",
+                  "surface-tint": "#4d44e3",
+                  "inverse-on-surface": "#ecf1ff",
+                  "surface-bright": "#f9f9ff",
+                  "inverse-surface": "#263143",
+                  "tertiary-fixed-dim": "#91d3c6",
+                  "on-primary-fixed-variant": "#3323cc",
+                  "background": "#f9f9ff",
+                  "secondary": "#a43073",
+                  "tertiary": "#003932",
+                  "on-background": "#111c2d",
+                  "error": "#ba1a1a",
+                  "surface-container": "#e7eeff",
+                  "outline-variant": "#c7c4d8",
+                  "primary-container": "#3525cd",
+                  "primary": "#1e00a9",
+                  "outline": "#777587",
+                  "secondary-container": "#ff7bc0",
+                  "on-tertiary-fixed-variant": "#005047",
+                  "primary-container-tint": "rgba(79, 70, 229, 0.1)",
+                  "primary-fixed-dim": "#c3c0ff",
+                  "on-surface": "#111c2d",
+                  "on-secondary-container": "#790350"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "gutter": "16px",
+                  "xl": "32px",
+                  "md": "16px",
+                  "lg": "24px",
+                  "sm": "8px",
+                  "xs": "4px",
+                  "margin-mobile": "20px"
+          },
+          "fontFamily": {
+                  "label-sm": ["Inter"],
+                  "display-lg": ["Inter"],
+                  "headline-md": ["Inter"],
+                  "caption": ["Inter"],
+                  "body-lg": ["Inter"],
+                  "display-lg-mobile": ["Inter"],
+                  "body-md": ["Inter"]
+          },
+          "fontSize": {
+                  "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                  "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                  "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                  "caption": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                  "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                  "display-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                  "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen">
+<div class="blob-bg blob-1"></div>
+<div class="blob-bg blob-2"></div>
+<!-- Top Navigation -->
+<header class="fixed top-0 w-full z-50 bg-glass-bg backdrop-blur-xl border-b border-surface-variant/30 shadow-[0px_4px_24px_rgba(79,70,229,0.08)] flex justify-between items-center px-margin-mobile h-16">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-2xl">menu</span>
+<h1 class="font-display-lg text-display-lg-mobile tracking-tight text-primary">ShopVibe</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary text-2xl hover:opacity-80 transition-opacity active:scale-95 duration-200 cursor-pointer">search</span>
+</div>
+</header>
+<!-- Content Canvas -->
+<main class="pt-24 pb-28 px-margin-mobile max-w-md mx-auto space-y-md">
+<!-- Create Post FAB Integration View (Visual Cue) -->
+<div class="glass-card rounded-xl p-md flex items-center gap-md mb-lg">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary-fixed flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Close-up portrait of a stylish person with a warm smile, soft studio lighting, wearing premium minimalist apparel, in a clean high-end boutique setting, high fashion aesthetic, vibrant yet professional colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0IkKQQKdyRNr32p08hnCYXTeFzjJFiPavJ6_rBE8JtoUdVHs1nphwCLUPS4MJO-C-aIAY1xcrWI7x-S12zH1rIEpg0OUkJNVAYJWYeNuv9vqds_PKmSFnPacAQw4iMA8JtbnySvBDOxbCK5e2NMPmQmoTMC3p6fPTZo2OVeCuPxCKHjuK_3mkpJcN0DDXa99LJYoC96uxLKJF5vEnEXjqnapmMPOssGP8472OjIbBeftnCfSbtYE"/>
+</div>
+<button class="flex-1 text-left px-4 py-2 bg-surface-container-low text-outline rounded-full text-body-md">
+        Share your summer vibe...
+      </button>
+<span class="material-symbols-outlined text-secondary-container">image</span>
+</div>
+<!-- Feed List -->
+<div class="space-y-lg">
+<!-- Post Card 1 -->
+<article class="glass-card rounded-xl overflow-hidden active:scale-[0.98] transition-transform duration-200">
+<div class="p-md">
+<div class="flex items-center justify-between mb-md">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-fixed">
+<img class="w-full h-full object-cover" data-alt="Modern profile photo of a young creative professional in an urban garden, natural golden hour lighting, wearing trendy spectacles and linen clothing, background softly blurred, high-end lifestyle photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjqGO1CQyhzKCFv-3x_Etxz8c7LVdlETehjmvoG48hIKOgr4t7Zw0__9YTOfLLlo9bRFnJCSjblUUc3hEJxFUHVpyk9wljBf6pE_BDnruwY3LOxfI49KmukdcXEe1_DQH8NN0iWwaudhT6378eJUu9LctNE8goS_yx0RWDOF_FELMC7I3uySa-A0cWKXZITP5d4noBYbdJ5SQ5DtB6HFf2Cafr8mdpVEHL_I_YgKIzweMSOLG4cu4"/>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface">Alex River</p>
+<p class="font-caption text-caption text-outline">2 hours ago</p>
+</div>
+</div>
+<button class="text-outline"><span class="material-symbols-outlined">more_horiz</span></button>
+</div>
+<h2 class="font-headline-md text-headline-md text-primary mb-xs">My Summer Essentials</h2>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-3 mb-md">
+            His mother had always taught him not to ever think of himself as better than others. He'd tried to live by this motto... finding the perfect linen shirt for these hot days.
+          </p>
+<div class="flex flex-wrap gap-xs mb-md">
+<span class="px-2 py-1 bg-primary-container-tint text-primary-container text-caption rounded-full">#nature</span>
+<span class="px-2 py-1 bg-secondary-container-tint text-secondary text-caption rounded-full">#lifestyle</span>
+<span class="px-2 py-1 bg-tertiary-fixed/30 text-on-tertiary-fixed-variant text-caption rounded-full">#summer</span>
+</div>
+<div class="aspect-square w-full rounded-lg overflow-hidden mb-md">
+<img class="w-full h-full object-cover" data-alt="A curated flat-lay of luxury summer essentials including a linen shirt, designer sunglasses, a premium leather wallet, and a high-end camera, set on a marble surface with soft afternoon shadows, elegant and sophisticated catalog style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaxySPlBX5PDTl7teS_fITspA2s8vAHzIrVt0aaLMkDbkiQuEz0XetAWzsJ_1wgN0DHcPvN_mdptq4SLEJB3xAwziKhQ9kT7N_cX5mPDplnj_MKJK5m3QCqFuHZ6UJSyWIY_kR9PO3g2-mmK3E4tNXk43JbMJrOK9u6G5o0N5l-r862IKowyjHlA0EMw5qClNfzdKrC4zfkAcmRMpDBzG9pxcxF7TXg5t2kusUeadl5jyLuuNgS10"/>
+</div>
+<div class="flex items-center justify-between pt-md border-t border-surface-variant/30">
+<div class="flex gap-lg">
+<button class="flex items-center gap-1 text-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="font-label-sm text-label-sm">192</span>
+</button>
+<button class="flex items-center gap-1 text-outline">
+<span class="material-symbols-outlined">comment</span>
+<span class="font-label-sm text-label-sm">24</span>
+</button>
+</div>
+<div class="flex items-center gap-1 text-outline">
+<span class="material-symbols-outlined text-sm">visibility</span>
+<span class="font-caption text-caption">305 views</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Post Card 2 -->
+<article class="glass-card rounded-xl overflow-hidden">
+<div class="p-md">
+<div class="flex items-center justify-between mb-md">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-secondary-fixed">
+<img class="w-full h-full object-cover" data-alt="A close-up portrait of a woman with vibrant hair, smiling brightly in a futuristic neon-lit cafe, high contrast, cinematic lighting, ultra-modern aesthetic, professional photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyODpYI1gTUFPZ2P_H6IOeZSJl0BctfEl2xm5M-78qgJRy10WeXrfIsoSnMim8gEeK-IPsfaHVsl7sNBib2-mnd0wDMZdi9m8_01Dw2AVSXckQTUIJMfg4wkj-Dhsp97M86igH1K3ef56ZJZZvh8ECr9fhp5vCwWCGxZKh_CmoJPyYpXivBZXRS-3XHzyjC_QPUlFvWu-oocQltwVv8m4aNhOPKsiJxs-xSS1HlRHTI9Qli-FEjQk"/>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface">Maya Love</p>
+<p class="font-caption text-caption text-outline">5 hours ago</p>
+</div>
+</div>
+<button class="text-outline"><span class="material-symbols-outlined">more_horiz</span></button>
+</div>
+<h2 class="font-headline-md text-headline-md text-primary mb-xs">This is important to remember.</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">
+            Love isn't like pie. You don't need to divide it among all your friends and loved ones. No matter how much love you give, you can always give more.
+          </p>
+<div class="flex flex-wrap gap-xs mb-md">
+<span class="px-2 py-1 bg-secondary-container-tint text-secondary text-caption rounded-full">#love</span>
+<span class="px-2 py-1 bg-primary-container-tint text-primary text-caption rounded-full">#magical</span>
+</div>
+<div class="flex items-center justify-between pt-md border-t border-surface-variant/30">
+<div class="flex gap-lg">
+<button class="flex items-center gap-1 text-outline active:scale-90 transition-transform">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label-sm text-label-sm">127</span>
+</button>
+<button class="flex items-center gap-1 text-outline">
+<span class="material-symbols-outlined">comment</span>
+<span class="font-label-sm text-label-sm">8</span>
+</button>
+</div>
+<div class="flex items-center gap-1 text-outline">
+<span class="material-symbols-outlined text-sm">visibility</span>
+<span class="font-caption text-caption">168 views</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Post Card 3 (Bento-style layout for imagery) -->
+<article class="glass-card rounded-xl overflow-hidden">
+<div class="p-md">
+<div class="flex items-center justify-between mb-md">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-tertiary-fixed">
+<img class="w-full h-full object-cover" data-alt="Studio portrait of a male fashion model with striking features, high-key lighting, minimalist white background, wearing an oversized technical hoodie, hyper-realistic, fashion magazine style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgwPT1ts1yNtTrD5MJRbj1Cqfj2Nw2xZNLiQa7GcQWaS89mnJYA5GT2CJQu94Hyo3C6cH7aJ8X0tjLQax6-9nasFgI81y-B0nolXDYID5v2I6gXjDdziF4_t5a6p1AAEX-09UYNKijmMzaxC-FESl4Zc5We6qUuhT8sM4VsJKjYixhHq4AHi3issLmHw8LKgiT_IXYWyLDxVSuC6EQyNh0Dgu5VE90nj8hNor4kpV7mCux7IKtF2c"/>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface">Jordan Tech</p>
+<p class="font-caption text-caption text-outline">Yesterday</p>
+</div>
+</div>
+<button class="text-outline"><span class="material-symbols-outlined">more_horiz</span></button>
+</div>
+<h2 class="font-headline-md text-headline-md text-primary mb-xs">The market was a bustling maze</h2>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 mb-md">
+            Stalls filled with colorful produce, the air rich with the scent of spices and fresh flowers. Every visit promised something new.
+          </p>
+<!-- Bento Grid Imagery -->
+<div class="grid grid-cols-2 gap-2 mb-md h-48">
+<img class="w-full h-full object-cover rounded-lg" data-alt="Close up of vibrant, colorful exotic fruits at a luxury market, bright natural light, shallow depth of field, high-end food photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtX6J-HkW1LZ5OYjV82pfSH6JmYZEJwwauXGeiYj8Wh-jDj5paauOcr2f3pWp-n4fXhJL4im3QryWprjTdddmth45A3tFbZEivjqzIsbOlhLC7yHpeMVfh9fUIqHVNfxxUlMiaKaPGQZOCL5NysFiaBq1Mzn8Nitx21KX4qMzI_2C7cuR3S1AH5W5hjg4pQxjeANNGg1MQOAJyZ8KOQcan5fIWXwW_ZEl0UZCI2lt_1LuUlbgSbYY"/>
+<div class="grid grid-rows-2 gap-2">
+<img class="w-full h-full object-cover rounded-lg" data-alt="A blurred shot of a crowded high-end artisan market, warm bokeh lights, bustling atmosphere, stylish shoppers." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRgiT6bElBftSKsXWwiVIIhZrMPahGNyWwN9Jehcl3DbXhcqe1gikHAgkrfXGXynyu05ouf1LZiA2wQy2uQwt03P2WjvtHASu7sUhqYv_hhsmfWK17GtliCMmXkB2WPGWmr3VU2xkQKmFZ6Xd8XuHiVzcJs8DHmiNpJS9irJVUF6ZC7BUseNpHvM9IEHVqIzGEPi5Wp-itEjoo-vy3RLpgl77h6ka9MgS1iOvPo5F_kuEPXuiDy2I"/>
+<img class="w-full h-full object-cover rounded-lg" data-alt="Detailed shot of fresh organic spices in glass jars, earth tones, soft shadows, gourmet kitchen aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBfZhioO5NCbBFn6ruqL3leD12McdhUf36DEP7gtgHXiB8j0KgKc9rptkCPNrNPWfqbiPxmT8kr5Xx3bhfoACkxFMJ4kds__DobS6guWAi-mcLTgSjmpNvcwnezmeQJFpX1roVkf3jCQBxBtUtUgVJ10Hl1viRatmirzMgHLuhmYVmkqaigybR11RvOdyxxo43HxyrLZM2zXMI32BnzEunCAwBUA-UMZEn9MH3DmfRjiKVMzZOP-0"/>
+</div>
+</div>
+<div class="flex flex-wrap gap-xs mb-md">
+<span class="px-2 py-1 bg-surface-container-highest text-outline text-caption rounded-full">#market</span>
+<span class="px-2 py-1 bg-surface-container-highest text-outline text-caption rounded-full">#vibrant</span>
+<span class="px-2 py-1 bg-surface-container-highest text-outline text-caption rounded-full">#life</span>
+</div>
+<div class="flex items-center justify-between pt-md border-t border-surface-variant/30">
+<div class="flex gap-lg">
+<button class="flex items-center gap-1 text-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="font-label-sm text-label-sm">1.1k</span>
+</button>
+<button class="flex items-center gap-1 text-outline">
+<span class="material-symbols-outlined">comment</span>
+<span class="font-label-sm text-label-sm">45</span>
+</button>
+</div>
+<div class="flex items-center gap-1 text-outline">
+<span class="material-symbols-outlined text-sm">visibility</span>
+<span class="font-caption text-caption">3.6k views</span>
+</div>
+</div>
+</div>
+</article>
+</div>
+</main>
+<!-- Create Post FAB -->
+<button class="fixed right-6 bottom-24 w-14 h-14 bg-primary-container text-white rounded-full shadow-lg flex items-center justify-center z-50 active:scale-95 duration-200 transition-transform hover:brightness-110">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 bg-glass-bg backdrop-blur-xl border-t border-surface-variant/30 shadow-[0px_-4px_24px_rgba(79,70,229,0.08)] flex justify-around items-center h-20 pb-safe px-2">
+<a class="flex flex-col items-center justify-center text-outline px-4 py-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">storefront</span>
+<span class="font-label-sm text-label-sm">Shop</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container-tint text-primary rounded-full px-4 py-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dynamic_feed</span>
+<span class="font-label-sm text-label-sm">Feed</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline px-4 py-1 hover:text-primary transition-colors relative" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="font-label-sm text-label-sm">Cart</span>
+<span class="absolute top-1 right-3 w-4 h-4 bg-secondary text-white text-[10px] flex items-center justify-center rounded-full">3</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline px-4 py-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+<script>
+    // Micro-interaction for social buttons
+    document.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        if(this.querySelector('.material-symbols-outlined')) {
+          const icon = this.querySelector('.material-symbols-outlined');
+          icon.style.transition = 'transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+          icon.style.transform = 'scale(1.3) rotate(3deg)';
+          setTimeout(() => {
+            icon.style.transform = 'scale(1) rotate(0deg)';
+          }, 200);
+        }
+      });
+    });
+
+    // Subtle scroll header effect
+    window.addEventListener('scroll', () => {
+      const header = document.querySelector('header');
+      if (window.scrollY > 20) {
+        header.classList.add('bg-white/95');
+        header.classList.add('shadow-md');
+      } else {
+        header.classList.remove('bg-white/95');
+        header.classList.remove('shadow-md');
+      }
+    });
+  </script>
+</body></html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Checkout Overview - ShopVibe</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9f9ff;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid #d8e3fb;
+            box-shadow: 0px 4px 24px rgba(79, 70, 229, 0.08);
+        }
+        .blob {
+            position: fixed;
+            z-index: -1;
+            filter: blur(80px);
+            opacity: 0.15;
+            border-radius: 50%;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline-variant": "#c7c4d8",
+                      "background": "#f9f9ff",
+                      "glass-bg": "rgba(255, 255, 255, 0.8)",
+                      "surface-bright": "#f9f9ff",
+                      "outline": "#777587",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "surface-dim": "#cfdaf2",
+                      "tertiary-container": "#005248",
+                      "surface-container-high": "#dee8ff",
+                      "secondary": "#a43073",
+                      "primary-container": "#3525cd",
+                      "error": "#ba1a1a",
+                      "surface-tint": "#4d44e3",
+                      "on-surface": "#111c2d",
+                      "primary-fixed": "#e2dfff",
+                      "surface-container-highest": "#d8e3fb",
+                      "error-container": "#ffdad6",
+                      "on-surface-variant": "#464555",
+                      "on-primary-fixed": "#0f0069",
+                      "tertiary-fixed": "#acf0e2",
+                      "primary-container-tint": "rgba(79, 70, 229, 0.1)",
+                      "on-tertiary": "#ffffff",
+                      "tertiary-fixed-dim": "#91d3c6",
+                      "on-secondary": "#ffffff",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "on-tertiary-fixed-variant": "#005047",
+                      "on-primary-container": "#b1afff",
+                      "on-error-container": "#93000a",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-container": "#ff7bc0",
+                      "secondary-fixed-dim": "#ffafd3",
+                      "secondary-fixed": "#ffd8e7",
+                      "on-error": "#ffffff",
+                      "inverse-on-surface": "#ecf1ff",
+                      "surface-variant": "#d8e3fb",
+                      "secondary-container-tint": "rgba(252, 121, 189, 0.1)",
+                      "inverse-surface": "#263143",
+                      "surface-container": "#e7eeff",
+                      "on-secondary-container": "#790350",
+                      "on-tertiary-container": "#81c4b7",
+                      "on-background": "#111c2d",
+                      "surface": "#f9f9ff",
+                      "primary": "#1e00a9",
+                      "surface-container-low": "#f0f3ff",
+                      "on-tertiary-fixed": "#00201b",
+                      "inverse-primary": "#c3c0ff",
+                      "on-primary": "#ffffff",
+                      "on-secondary-fixed-variant": "#85135a",
+                      "tertiary": "#003932",
+                      "on-secondary-fixed": "#3d0026"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "sm": "8px",
+                      "md": "16px",
+                      "xl": "32px",
+                      "lg": "24px",
+                      "gutter": "16px",
+                      "margin-mobile": "20px"
+              },
+              "fontFamily": {
+                      "body-md": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "caption": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "display-lg-mobile": ["Inter"]
+              },
+              "fontSize": {
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "caption": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                      "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                      "display-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- Atmospheric Blobs -->
+<div class="blob bg-primary-container-tint w-[300px] h-[300px] top-[-100px] left-[-50px]"></div>
+<div class="blob bg-secondary-container-tint w-[250px] h-[250px] bottom-[100px] right-[-50px]"></div>
+<!-- Header (Shared Component: TopAppBar logic) -->
+<header class="fixed top-0 w-full z-50 backdrop-blur-xl bg-glass-bg border-b border-surface-variant flex justify-between items-center px-margin-mobile h-16 shadow-[0px_4px_24px_rgba(79,70,229,0.08)]">
+<div class="flex items-center gap-md">
+<button class="active:scale-95 transition-transform duration-200 text-primary">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-primary tracking-tight">Checkout</h1>
+</div>
+<div class="flex items-center">
+<button class="active:scale-95 transition-transform duration-200 text-primary">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-32 px-margin-mobile max-w-[480px] mx-auto space-y-lg">
+<!-- Shipping Information Section -->
+<section class="space-y-sm">
+<div class="flex justify-between items-center px-xs">
+<h2 class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Shipping To</h2>
+<button class="text-primary font-label-sm text-label-sm hover:opacity-80">Edit</button>
+</div>
+<div class="glass-card rounded-xl p-md flex items-start gap-md">
+<div class="bg-primary-container-tint p-sm rounded-lg text-primary">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<div>
+<p class="font-headline-md text-body-lg font-semibold text-on-surface">626 Main Street</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Phoenix, Arizona 85001</p>
+<p class="font-caption text-caption text-outline mt-xs">Estimated delivery: Oct 24 - Oct 26</p>
+</div>
+</div>
+</section>
+<!-- Payment Method Section -->
+<section class="space-y-sm">
+<div class="flex justify-between items-center px-xs">
+<h2 class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Payment Method</h2>
+<button class="text-primary font-label-sm text-label-sm hover:opacity-80">Change</button>
+</div>
+<div class="glass-card rounded-xl p-md flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="bg-secondary-container-tint p-sm rounded-lg text-secondary">
+<span class="material-symbols-outlined">credit_card</span>
+</div>
+<div>
+<p class="font-headline-md text-body-lg font-semibold text-on-surface">Elo Card</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Ending in 1815</p>
+</div>
+</div>
+<div class="px-sm py-xs bg-surface-container-high rounded text-on-surface-variant font-label-sm text-[10px]">DEFAULT</div>
+</div>
+</section>
+<!-- Order Review Section -->
+<section class="space-y-sm">
+<h2 class="font-label-sm text-label-sm text-outline uppercase tracking-wider px-xs">Review Items (3)</h2>
+<div class="glass-card rounded-xl divide-y divide-surface-variant/30">
+<!-- Item 1 -->
+<div class="p-md flex gap-md items-center">
+<div class="w-16 h-16 rounded-lg bg-cover bg-center flex-shrink-0" data-alt="A high-end, premium minimalist wristwatch with a deep sapphire blue face and a polished silver mesh band. The watch is presented in a studio setting with soft indigo lighting, casting gentle shadows on a clean white surface. The overall aesthetic is sleek, modern, and expensive, fitting the ShopVibe luxury retail brand identity." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDi9e8ZbgilmfbZQqIOpIl7FJjMQ3KFPWhklZFTMdnkmIJTnjMngGz08bD28JOqpJsSlAjs_Nnf53ny107G_OAlBzYvsdc6nkl2SVuN8oi5fpc6YkdcTHKJZvM0wWW6sU8YagmsLlcBWh8EVPTjxkSTXF6X2ukYvRaeGrx2xxWza669TXyOqxoQr9UdQgbLpHyDOPVnfJ8YfPuYCGk2AFOftoc-ez0vQphoKD-nzyYU52nxlZcLXbQ')"></div>
+<div class="flex-grow">
+<p class="font-body-lg text-body-lg font-semibold text-on-surface truncate">Vibe Chrono '24</p>
+<p class="font-body-md text-body-md text-outline">Midnight Blue / 42mm</p>
+</div>
+<p class="font-headline-md text-body-lg text-primary">$189.00</p>
+</div>
+<!-- Item 2 -->
+<div class="p-md flex gap-md items-center">
+<div class="w-16 h-16 rounded-lg bg-cover bg-center flex-shrink-0" data-alt="A pair of sleek, matte black wireless over-ear headphones with soft leather cushions. They are showcased against a soft-focus background of a modern interior with glass elements and ambient purple light. The image captures the premium build quality and sophisticated technological feel of a top-tier audio product." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAkoTXLQsMDa0OIQsRseixk5lS--2F1jlxmNA-MWY-Zhs1vdXPgl94yKpDQSL-4ciKO6XsXGb8sVohJCeiF5mr4QG3tPNRnALl9BFx1Rr8ulhXvcC1ShtuU44RFZ1W_y3dAd8Vb2--yi7JS8HgxJtIIHsMVyBE4ERlIcqZsDz9wJnmbXSY4qApx-FuDftSg0j8Rcg_91SQ2n7M17NVJugN_diaFD8GaBqzqeeEsB64Sp7doPjBuWcs')"></div>
+<div class="flex-grow">
+<p class="font-body-lg text-body-lg font-semibold text-on-surface truncate">Aura Studio Headphones</p>
+<p class="font-body-md text-body-md text-outline">Matte Black / ANC</p>
+</div>
+<p class="font-headline-md text-body-lg text-primary">$299.00</p>
+</div>
+<!-- Item 3 -->
+<div class="p-md flex gap-md items-center">
+<div class="w-16 h-16 rounded-lg bg-cover bg-center flex-shrink-0" data-alt="A minimalist tech accessory, a sleek metallic silver charging dock for multiple devices, arranged neatly. The lighting is clean and bright, emphasizing the high-quality aluminum finish and futuristic design. The composition is clean and centered on a light-colored surface with subtle reflections and a hint of glass textures." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuADXuD8a2vGGW2K4Z_8L5hQg0J4K5AjkOo9vZzeNpRjYEzfvx42EuouyMo5IccdPALviGLbFsj9dhO3spCM5VSh-xfaIP6QKSn3-R0faYOZYnNceMt-9EOhqjWrd4p9HUdIpMHOtbzYQXxTNhUhlSwUSYjPqaNFS5gyOpsirjFXXZmjPftE-fz7XaEN7KWJF8S7CYRsphZL-fIVaDV5u3ZYa4jXR-QBohtsJW8mqL9ULtP-DUBbpV4')"></div>
+<div class="flex-grow">
+<p class="font-body-lg text-body-lg font-semibold text-on-surface truncate">Nexus Charge Hub</p>
+<p class="font-body-md text-body-md text-outline">Silver / USB-C</p>
+</div>
+<p class="font-headline-md text-body-lg text-primary">$45.00</p>
+</div>
+</div>
+</section>
+<!-- Pricing Breakdown Section -->
+<section class="glass-card rounded-xl p-lg space-y-md">
+<div class="space-y-sm">
+<div class="flex justify-between text-body-md font-body-md">
+<span class="text-on-surface-variant">Subtotal</span>
+<span class="text-on-surface">$533.00</span>
+</div>
+<div class="flex justify-between text-body-md font-body-md">
+<span class="text-on-surface-variant">Shipping Fee</span>
+<span class="text-tertiary-container font-semibold">Free</span>
+</div>
+<div class="flex justify-between text-body-md font-body-md">
+<span class="text-on-surface-variant">Estimated Tax</span>
+<span class="text-on-surface">$42.64</span>
+</div>
+</div>
+<div class="pt-md border-t border-surface-variant/50 flex justify-between items-baseline">
+<span class="font-headline-md text-headline-md text-on-surface">Order Total</span>
+<span class="font-display-lg text-display-lg text-primary">$575.64</span>
+</div>
+</section>
+</main>
+<!-- Bottom Action Bar -->
+<footer class="fixed bottom-0 left-0 w-full bg-glass-bg backdrop-blur-xl border-t border-surface-variant/20 p-margin-mobile flex flex-col gap-sm shadow-[0px_-4px_24px_rgba(79,70,229,0.08)] z-50">
+<button class="w-full bg-primary-container text-on-primary py-lg rounded-full font-headline-md text-headline-md shadow-lg shadow-primary-container-tint active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-sm" id="placeOrderBtn">
+            Place Order
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">arrow_forward</span>
+</button>
+<p class="text-center font-caption text-caption text-outline">By placing your order, you agree to our Terms of Service.</p>
+</footer>
+<!-- Interactive script for tactile feedback -->
+<script>
+        const btn = document.getElementById('placeOrderBtn');
+        btn.addEventListener('click', () => {
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Processing...';
+            btn.classList.add('opacity-80');
+            setTimeout(() => {
+                btn.innerHTML = 'Order Confirmed! <span class="material-symbols-outlined">check_circle</span>';
+                btn.classList.replace('bg-primary-container', 'bg-tertiary-container');
+            }, 2000);
+        });
+
+        // Simple hover effect for glass cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-2px)';
+                card.style.transition = 'transform 0.3s ease';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0px)';
+            });
+        });
+    </script>
+</body></html>

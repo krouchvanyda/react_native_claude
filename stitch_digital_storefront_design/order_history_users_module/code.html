@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Order History - ShopVibe</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ffdad6",
+                    "on-error-container": "#93000a",
+                    "secondary-container": "#ff7bc0",
+                    "tertiary": "#003932",
+                    "surface-dim": "#cfdaf2",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed-variant": "#85135a",
+                    "on-surface-variant": "#464555",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed": "#e2dfff",
+                    "tertiary-fixed": "#acf0e2",
+                    "outline": "#777587",
+                    "surface": "#f9f9ff",
+                    "on-background": "#111c2d",
+                    "surface-container-highest": "#d8e3fb",
+                    "secondary-fixed-dim": "#ffafd3",
+                    "on-primary-fixed": "#0f0069",
+                    "surface-variant": "#d8e3fb",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "error": "#ba1a1a",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "on-tertiary-container": "#81c4b7",
+                    "outline-variant": "#c7c4d8",
+                    "on-secondary-container": "#790350",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface": "#111c2d",
+                    "tertiary-container": "#005248",
+                    "inverse-primary": "#c3c0ff",
+                    "on-secondary-fixed": "#3d0026",
+                    "secondary-fixed": "#ffd8e7",
+                    "tertiary-fixed-dim": "#91d3c6",
+                    "surface-tint": "#4d44e3",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "inverse-surface": "#263143",
+                    "primary-container": "#3525cd",
+                    "surface-container": "#e7eeff",
+                    "on-tertiary-fixed-variant": "#005047",
+                    "secondary-container-tint": "rgba(252, 121, 189, 0.1)",
+                    "primary-container-tint": "rgba(79, 70, 229, 0.1)",
+                    "glass-bg": "rgba(255, 255, 255, 0.8)",
+                    "inverse-on-surface": "#ecf1ff",
+                    "surface-bright": "#f9f9ff",
+                    "background": "#f9f9ff",
+                    "primary": "#1e00a9",
+                    "on-primary-container": "#b1afff",
+                    "surface-container-high": "#dee8ff",
+                    "on-tertiary-fixed": "#00201b",
+                    "surface-container-low": "#f0f3ff",
+                    "secondary": "#a43073"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "sm": "8px",
+                    "md": "16px",
+                    "gutter": "16px",
+                    "margin-mobile": "20px",
+                    "xs": "4px",
+                    "xl": "32px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "caption": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "caption": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid #d8e3fb;
+            box-shadow: 0px 4px 24px rgba(79, 70, 229, 0.08);
+        }
+        .blob {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: #4d44e3;
+            filter: blur(80px);
+            opacity: 0.08;
+            z-index: -1;
+            border-radius: 50%;
+        }
+        .tab-indicator {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen pb-24">
+<!-- Atmospheric Background Blobs -->
+<div class="blob top-[-100px] left-[-50px]"></div>
+<div class="blob bottom-[10%] right-[-100px] bg-secondary opacity-5"></div>
+<!-- TopAppBar -->
+<header class="bg-glass-bg dark:bg-surface-container-low fixed top-0 w-full z-50 backdrop-blur-xl border-b border-outline-variant dark:border-outline shadow-[0px_4px_24px_rgba(79,70,229,0.08)]">
+<div class="flex items-center justify-between px-margin-mobile h-16">
+<button class="active:scale-95 transition-transform duration-200 text-on-surface-variant dark:text-outline p-2 rounded-full hover:bg-primary-container-tint">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-display-lg-mobile text-display-lg-mobile font-bold text-primary dark:text-primary-fixed tracking-tight">ShopVibe</h1>
+<button class="active:scale-95 transition-transform duration-200 text-on-surface-variant dark:text-outline p-2 rounded-full hover:bg-primary-container-tint">
+<span class="material-symbols-outlined">search</span>
+</button>
+</div>
+</header>
+<main class="pt-24 px-margin-mobile max-w-lg mx-auto">
+<!-- Section Header -->
+<div class="mb-lg">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-xs">Order History</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage your recent purchases and tracking.</p>
+</div>
+<!-- Filter Tabs -->
+<div class="glass-card rounded-xl p-1 mb-lg flex relative overflow-hidden">
+<button class="tab-btn flex-1 py-3 text-center z-10 font-label-sm text-label-sm transition-colors text-primary" data-active="true" onclick="switchTab(this, 'active')">
+                Active
+            </button>
+<button class="tab-btn flex-1 py-3 text-center z-10 font-label-sm text-label-sm transition-colors text-on-surface-variant" onclick="switchTab(this, 'completed')">
+                Completed
+            </button>
+<button class="tab-btn flex-1 py-3 text-center z-10 font-label-sm text-label-sm transition-colors text-on-surface-variant" onclick="switchTab(this, 'cancelled')">
+                Cancelled
+            </button>
+<div class="absolute h-[calc(100%-8px)] w-[calc(33.33%-4px)] top-1 left-1 bg-white rounded-lg shadow-sm tab-indicator border border-outline-variant/30" id="tab-indicator"></div>
+</div>
+<!-- Orders List -->
+<div class="space-y-md" id="orders-container">
+<!-- Order Card 1: In Transit -->
+<div class="glass-card rounded-xl p-md flex flex-col gap-md transform transition-all hover:scale-[1.01] active:scale-[0.99]" data-category="active">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-sm text-label-sm text-outline mb-xs">Order #SV-92834</p>
+<p class="font-body-md text-body-md font-semibold text-on-surface">Oct 24, 2023</p>
+</div>
+<div class="bg-primary-container-tint text-primary px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1">local_shipping</span>
+<span class="font-label-sm text-label-sm">In Transit</span>
+</div>
+</div>
+<div class="flex gap-sm overflow-x-auto pb-1">
+<div class="relative min-w-[80px] h-[80px] rounded-lg overflow-hidden bg-surface-container border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A high-end, minimalist macro shot of a sleek navy blue leather designer handbag resting on a polished marble surface. The lighting is soft and directional, highlighting the premium grain of the leather. The overall aesthetic is clean and premium, consistent with a modern glassmorphic UI design using deep indigo and soft white tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTfJFEx7NRtU09zDSOYUz-tMlukjRgHb9NmvFjjp9Dw8rNHZn05DY-rUFp3qtECycwfeZlS0Cf7Mo6CcneXYtj_yweQ8ag3dD9_dISWMI2uCGZdWryftEuTOLTGmfXf_Eywz_4DtB13ZZMpmUgSFMWaVgt53PgSVT5u17ayVoq_iPS8PfyEeHZ0JJgegGV2kkNanq-b4Q2EGGktshCodbG71rbw2nfVyrZcCZvmjIrbkq2VPFTUiE"/>
+</div>
+<div class="relative min-w-[80px] h-[80px] rounded-lg overflow-hidden bg-surface-container border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A sophisticated close-up of a premium minimalist titanium wristwatch with a mesh strap. The watch is presented in a high-key lighting environment with soft shadows and reflective surfaces that suggest a luxury retail experience. The color palette is dominated by cool metallic tones and soft indigo accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYfUKbvVNY3MTn7a6TUHv1B-6PEaerHBcLRB8Y0mPU9703MpG-BaqKe_puGXDwGGY2Eh-tueFjc64Xvt0S4atKSCPfXLPMYUTV1qOEDGge2kNU_pqM8_sFneJV2d7WGn8hwCgpMC7UG0YhHlgSk2MtB8fs-EwyJQHLVaorcrdovXohRegoxzcteUfY8wCtOi2OI9tH6rdcDdWK2ysqWCE3HRET8zY9SNwRwEYUuwI6BvVN3JSgppI"/>
+</div>
+<div class="min-w-[80px] h-[80px] rounded-lg bg-surface-container-low border border-dashed border-outline flex items-center justify-center">
+<span class="font-label-sm text-label-sm text-outline">+1</span>
+</div>
+</div>
+<div class="flex justify-between items-center pt-sm border-t border-outline-variant/30">
+<div>
+<p class="font-label-sm text-label-sm text-outline">Total Amount</p>
+<p class="font-headline-md text-headline-md text-on-surface">$542.00</p>
+</div>
+<button class="bg-primary-container text-on-primary-container px-6 py-3 rounded-xl font-label-sm text-label-sm active:scale-95 transition-transform flex items-center gap-2">
+<span>Track Order</span>
+</button>
+</div>
+</div>
+<!-- Order Card 2: Delivered -->
+<div class="glass-card rounded-xl p-md flex flex-col gap-md hidden" data-category="completed">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-sm text-label-sm text-outline mb-xs">Order #SV-81209</p>
+<p class="font-body-md text-body-md font-semibold text-on-surface">Oct 18, 2023</p>
+</div>
+<div class="bg-surface-container-highest text-on-surface-variant px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1">check_circle</span>
+<span class="font-label-sm text-label-sm">Delivered</span>
+</div>
+</div>
+<div class="flex gap-sm">
+<div class="relative w-[80px] h-[80px] rounded-lg overflow-hidden bg-surface-container border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A lifestyle product shot of premium noise-canceling headphones in a matte black finish, placed artistically on a minimalist wooden desk. The background is softly blurred, showing a modern home office setup. The lighting is warm yet crisp, emphasizing the sleek textures and premium build quality of the device." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCu3_6xfcGuAaG6VMl38MiFRFRsNvx0iJeEKTV7DDG8Uc0kxyE3k1J7HyCxNp_lJADnj-MuNAc_Y1R4FAzRZISx692QhIZE2trYaDIBxndGCAR2vDr1hHUM_3PVAdXW8KfZtWkZyV-NWV_qLkCZy2cgFVvHz-WX5c-IayQwdvr0q-4dxqM8SawBdiFiD__sdwB1_oKg6rPz8_0-3zGaQB-qFHLyVktyy9b-vYROLs11-KmzTFuN16I"/>
+</div>
+<div class="flex-1 flex flex-col justify-center">
+<p class="font-body-md text-body-md font-medium text-on-surface">Studio Pro Headphones</p>
+<p class="font-caption text-caption text-outline">Midnight Black • 1 Unit</p>
+</div>
+</div>
+<div class="flex justify-between items-center pt-sm border-t border-outline-variant/30">
+<div>
+<p class="font-label-sm text-label-sm text-outline">Total Amount</p>
+<p class="font-headline-md text-headline-md text-on-surface">$299.00</p>
+</div>
+<button class="border border-outline-variant text-primary px-6 py-3 rounded-xl font-label-sm text-label-sm active:scale-95 transition-transform hover:bg-primary-container-tint">
+                        Reorder
+                    </button>
+</div>
+</div>
+<!-- Order Card 3: Canceled -->
+<div class="glass-card rounded-xl p-md flex flex-col gap-md hidden" data-category="cancelled">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-sm text-label-sm text-outline mb-xs">Order #SV-77612</p>
+<p class="font-body-md text-body-md font-semibold text-on-surface">Oct 12, 2023</p>
+</div>
+<div class="bg-error-container text-on-error-container px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1">cancel</span>
+<span class="font-label-sm text-label-sm">Cancelled</span>
+</div>
+</div>
+<div class="flex gap-sm">
+<div class="relative w-[80px] h-[80px] rounded-lg overflow-hidden bg-surface-container border border-outline-variant grayscale">
+<img class="w-full h-full object-cover" data-alt="A pair of designer athletic sneakers in a vibrant colorway, shot from a dynamic low angle on an urban concrete texture. The lighting is dramatic and cinematic, with high contrast shadows. The sneakers feature intricate mesh patterns and glowing accent lines, set against a background that echoes a high-end streetwear aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAt7XGaAr2xnCS0Zn-bsCDgdknCthGdtWh62IHDbOkygJUg49jJZ3WTwGhiAWSFEybIMd8dOzxPmQjoZM4x1bD96Rc1g4V6b9XFTzmwXEy3kQan6zA6fT66u7Ht_bpF2KkYYBJ6evXeej0AFiHT12GCuDPSScZDOpaPuLxbdQGN4mBLspioL_SnqPP7V1cG62D5VDfzYe24-yxvLJiniHywHm8XHyNyyc3vFngz2ob3-_A8mrvphas"/>
+</div>
+<div class="flex-1 flex flex-col justify-center">
+<p class="font-body-md text-body-md font-medium text-on-surface-variant">AirFlow Runner X</p>
+<p class="font-caption text-caption text-outline">Neon Volt • 1 Unit</p>
+</div>
+</div>
+<div class="flex justify-between items-center pt-sm border-t border-outline-variant/30">
+<div>
+<p class="font-label-sm text-label-sm text-outline">Refund Status</p>
+<p class="font-body-md text-body-md font-semibold text-secondary">Processed</p>
+</div>
+<button class="text-on-surface-variant px-6 py-3 rounded-xl font-label-sm text-label-sm active:scale-95 transition-transform hover:bg-surface-container-highest">
+                        Support
+                    </button>
+</div>
+</div>
+<!-- Empty State (Hidden by default) -->
+<div class="hidden py-xl flex flex-col items-center text-center" id="empty-state">
+<div class="w-20 h-20 bg-surface-container rounded-full flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-outline text-4xl">inventory_2</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">No orders found</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">It looks like you haven't placed any orders in this category yet.</p>
+<button class="mt-lg bg-primary text-on-primary px-xl py-3 rounded-full font-label-sm text-label-sm shadow-lg shadow-primary/20">
+                    Start Shopping
+                </button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-glass-bg dark:bg-surface-container-low backdrop-blur-xl rounded-t-xl border-t border-outline-variant dark:border-outline shadow-[0px_-4px_24px_rgba(79,70,229,0.08)]">
+<div class="flex justify-around items-center h-20 px-4 pb-safe">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-4 py-1 hover:bg-secondary-container-tint transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="font-label-sm text-label-sm">Shop</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-4 py-1 hover:bg-secondary-container-tint transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">rss_feed</span>
+<span class="font-label-sm text-label-sm">Feed</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-4 py-1 hover:bg-secondary-container-tint transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="font-label-sm text-label-sm">Cart</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-full px-4 py-1 hover:bg-secondary-container-tint transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</div>
+</nav>
+<script>
+        function switchTab(element, category) {
+            // Update UI for buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('text-primary');
+                btn.classList.add('text-on-surface-variant');
+                btn.dataset.active = "false";
+            });
+            element.classList.add('text-primary');
+            element.classList.remove('text-on-surface-variant');
+            element.dataset.active = "true";
+
+            // Move indicator
+            const indicator = document.getElementById('tab-indicator');
+            const index = Array.from(buttons).indexOf(element);
+            indicator.style.transform = `translateX(${index * 100}%)`;
+            indicator.style.left = `${index === 0 ? 4 : (index === 1 ? 2 : 0)}px`; // Slight offset adjustment
+
+            // Filter content
+            const cards = document.querySelectorAll('[data-category]');
+            let visibleCount = 0;
+            cards.forEach(card => {
+                if (card.dataset.category === category) {
+                    card.classList.remove('hidden');
+                    visibleCount++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            // Handle empty state
+            const emptyState = document.getElementById('empty-state');
+            if (visibleCount === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
+        }
+
+        // Initialize view
+        document.addEventListener('DOMContentLoaded', () => {
+            // Pre-select first tab
+            const firstTab = document.querySelector('.tab-btn');
+            if(firstTab) switchTab(firstTab, 'active');
+        });
+    </script>
+</body></html>

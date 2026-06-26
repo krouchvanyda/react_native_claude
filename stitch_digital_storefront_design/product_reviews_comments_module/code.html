@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ShopVibe - Product Reviews</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#005248",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#005047",
+                    "on-primary-fixed": "#0f0069",
+                    "on-tertiary-fixed": "#00201b",
+                    "surface-container-highest": "#d8e3fb",
+                    "on-error": "#ffffff",
+                    "surface-dim": "#cfdaf2",
+                    "inverse-primary": "#c3c0ff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#81c4b7",
+                    "secondary-fixed-dim": "#ffafd3",
+                    "secondary-container": "#ff7bc0",
+                    "primary": "#1e00a9",
+                    "background": "#f9f9ff",
+                    "on-secondary-container": "#790350",
+                    "secondary-container-tint": "rgba(252, 121, 189, 0.1)",
+                    "tertiary-fixed": "#acf0e2",
+                    "surface-container-low": "#f0f3ff",
+                    "on-tertiary": "#ffffff",
+                    "inverse-surface": "#263143",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "primary-fixed": "#e2dfff",
+                    "surface-variant": "#d8e3fb",
+                    "primary-container": "#3525cd",
+                    "surface-bright": "#f9f9ff",
+                    "on-secondary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "secondary": "#a43073",
+                    "surface-container": "#e7eeff",
+                    "outline": "#777587",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "glass-bg": "rgba(255, 255, 255, 0.8)",
+                    "on-background": "#111c2d",
+                    "surface-container-high": "#dee8ff",
+                    "inverse-on-surface": "#ecf1ff",
+                    "on-surface": "#111c2d",
+                    "outline-variant": "#c7c4d8",
+                    "surface-tint": "#4d44e3",
+                    "primary-container-tint": "rgba(79, 70, 229, 0.1)",
+                    "secondary-fixed": "#ffd8e7",
+                    "tertiary-fixed-dim": "#91d3c6",
+                    "on-secondary-fixed-variant": "#85135a",
+                    "surface": "#f9f9ff",
+                    "on-primary-container": "#b1afff",
+                    "on-secondary-fixed": "#3d0026",
+                    "error": "#ba1a1a",
+                    "tertiary": "#003932",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#464555"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "xl": "32px",
+                    "gutter": "16px",
+                    "sm": "8px",
+                    "margin-mobile": "20px",
+                    "lg": "24px",
+                    "md": "16px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg-mobile": ["Inter"],
+                    "caption": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "caption": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #f9f9ff;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid #d8e3fb;
+            box-shadow: 0px 4px 24px rgba(79, 70, 229, 0.08);
+        }
+        .blob {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(79, 70, 229, 0.15) 0%, rgba(255, 255, 255, 0) 70%);
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(60px);
+        }
+        .blob-1 { top: -100px; left: -100px; }
+        .blob-2 { bottom: -100px; right: -100px; }
+        
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #d8e3fb;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col items-center">
+<!-- Atmospheric Background Blobs -->
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<!-- Top Navigation Header (Suppressed as per task, but building custom header for product context) -->
+<header class="fixed top-0 w-full z-50 bg-glass-bg backdrop-blur-xl border-b border-surface-variant flex items-center justify-between px-margin-mobile h-16 max-w-lg mx-auto">
+<button class="active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<div class="flex flex-col items-center">
+<h1 class="font-headline-md text-headline-md-mobile text-on-surface truncate max-w-[200px]">Essence Mascara</h1>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-secondary text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">4.8 (2.4k reviews)</span>
+</div>
+</div>
+<button class="active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary">more_vert</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-lg pt-20 pb-24 px-margin-mobile custom-scrollbar overflow-y-auto">
+<!-- Summary Section -->
+<section class="glass-card rounded-xl p-md mb-lg">
+<div class="flex items-center gap-lg">
+<div class="w-20 h-20 rounded-lg overflow-hidden shrink-0 border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="Close-up professional product shot of Essence Lash Princess Mascara with its iconic green and black packaging. The lighting is high-end studio style with soft indigo shadows and a clean, light-mode aesthetic background. The focus is sharp on the texture and branding details, evoking a premium retail feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvzzcDdG5CQAFzaybIkodxex-b4IC7VG9_9Tnf6c1tBjXW0B4Ded9p4Smo13D4wTKC9hL8mJ4p6bG0UUzHRBrU_61VN8Sh02ER8NOyogRqCLJr2LjbhJDNSNI8u5BbV77lAJRoM_nOXeb9FRLsmbsB07wng3TYw8X5zf-MOrnbqc0o7OnWlvxO288pQRtgy95wwsm-grWLh5XzGXNcv0esYI2gJMN1vK-IjNOhyG-2DB0Q0MgcxXU"/>
+</div>
+<div class="flex-1">
+<h2 class="font-headline-md text-headline-md-mobile text-on-surface mb-xs">Lash Princess</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">False Lash Effect Mascara</p>
+<div class="flex items-center gap-xs mt-sm">
+<div class="flex text-secondary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star_half</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold">Recommended</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Filters/Sorting -->
+<div class="flex items-center justify-between mb-md px-xs">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">All Reviews</h3>
+<button class="flex items-center gap-xs text-primary font-bold font-label-sm text-label-sm">
+                Most Recent <span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+<!-- Comments List -->
+<div class="space-y-md">
+<!-- Comment Card 1 -->
+<article class="glass-card rounded-xl p-md transition-all hover:scale-[1.01]">
+<div class="flex justify-between items-start mb-sm">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full border-2 border-primary-container-tint overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Portrait of a diverse, stylish woman in a bright, modern studio. She has a warm smile and is wearing professional makeup that highlights her lashes. The background is a soft, blurred violet gradient that matches the ShopVibe brand palette. High-fidelity photography with clean lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyGSeSdnuSWiarx4xGl5V7YHJxwSq4f824x71mzjTWSXBJzQq1u7yiExKmeKXref5jqdgTLNm40INRjUVSSZXqatqsiqx53qQcpn3OsnrwG5kQxf30z5i-OqaQq4gl5PAVA2xy7bBfnnp9aV5qfCz5PZhgWx_BHgv6p6Pz_XNRC6MfN4SZL73tWtZ1fmdpOEAwNf20H_xQ1FxfuA9D_fTDKDlMylvGeGF0M1qfz3KhQ6fgmk1KFJ0"/>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface">Sarah Jenkins</p>
+<p class="font-caption text-caption text-outline">Verified Buyer • 2 days ago</p>
+</div>
+</div>
+<div class="flex text-secondary">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                    Absolutely obsessed! The length this gives my lashes is insane. It doesn't clump at all and lasts all day. For the price, you literally cannot beat this. New holy grail mascara! 💖
+                </p>
+<div class="flex items-center gap-md">
+<button class="flex items-center gap-xs text-on-surface-variant font-label-sm text-label-sm active:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">thumb_up</span> 124
+                    </button>
+<button class="flex items-center gap-xs text-on-surface-variant font-label-sm text-label-sm active:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">chat_bubble_outline</span> Reply
+                    </button>
+</div>
+</article>
+<!-- Comment Card 2 -->
+<article class="glass-card rounded-xl p-md transition-all hover:scale-[1.01]">
+<div class="flex justify-between items-start mb-sm">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full border-2 border-primary-container-tint overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A close-up artistic portrait of a person with expressive eyes, wearing minimalist eyewear and a chic urban outfit. The setting is an ultra-modern interior with soft indigo and white lighting. The image captures a high-end retail aesthetic, crisp and professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsd73R19XhomTp10iCv2-hNKeIYpRsdVcvMBQZryzu5jrAc1AWI4r0M6Jd3ux1Ec18fJm10Uy29tobXjsbEMU-miGa2rQAg159O2JcYUsfEX6csRolLQ7DA7PG6kiKLp0uk0D29oBd20QdoJpZ5Jh03Ky9OjVB3mc3ycoAXC0l0L3HVndW7U6S5TKgE6EQpqK1oRTvAJH2V8UlxxVJc8lD3_4O-yJij6qJBuHgQZ61F1p9cz819_A"/>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface">Alex Rivera</p>
+<p class="font-caption text-caption text-outline">Verified Buyer • 5 days ago</p>
+</div>
+</div>
+<div class="flex text-secondary">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]">star</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-sm leading-relaxed">
+                    Great volume, but takes a minute to dry. Once it's set though, it stays put. I love the wand shape, it really gets the inner corner lashes.
+                </p>
+<!-- Review Image -->
+<div class="w-32 h-20 rounded-lg overflow-hidden mb-md border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A high-resolution macro shot of a person's eye showing long, voluminous lashes after applying mascara. The skin is clear and the lighting is bright and clean. Subtle indigo hues in the shadows reinforce the premium ShopVibe brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAJ2pD35bBv8htZ9CGM3dQbuejnoP15QRybU81uODvXl2Dq4jeH6G0rDaiGWdqKB0Zv9IoZhCNMt0a32M_KfyPMc_cGm-f-VRkqgj16RC9cgeJWedvr7rsrsBS-g7SPii0rTBXUB-Wg16pSZOatAfMm9-fltt5b5JpG6pZnB2jU9466MYGLJouf9pwf5LWMR3pkgaYYU5a_JtyxTrGfxE7t1_GjNkDPBA1vwK0s6YKhVn9BMWW4xY"/>
+</div>
+<div class="flex items-center gap-md">
+<button class="flex items-center gap-xs text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[18px]">thumb_up</span> 42
+                    </button>
+<button class="flex items-center gap-xs text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[18px]">chat_bubble_outline</span> Reply
+                    </button>
+</div>
+</article>
+<!-- Comment Card 3 -->
+<article class="glass-card rounded-xl p-md transition-all hover:scale-[1.01]">
+<div class="flex justify-between items-start mb-sm">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full border-2 border-primary-container-tint overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Professional headshot of a young man with a friendly expression, set against a blurred background of a modern minimalist office with glass partitions. The lighting is soft and even, highlighting a clean, sophisticated look in line with high-end digital design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJroPw1dXNe4QVHXw3ZENDv0IhpFqBBpIcr84Gw_4Gw-a4uC_8Py-eBv9VXrXe_qLGBEN0z73GqPICw92DsvatdN6RLAzLJAfIgWSFRzQtROJyKmf7wZrBOpJXh7jzmhH_gKKA0YD8xJWLBgW8qYvSi4j0t4bA6QLJv1HCcZy_kUL6c_p_SnCj76HDkpET2oXX50wZV7k8Phm2RiTTMRJJ2q-BDsCHQZjpWbH21mNzCYBCh_yo0cA"/>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface">Jordan Smith</p>
+<p class="font-caption text-caption text-outline">Verified Buyer • 1 week ago</p>
+</div>
+</div>
+<div class="flex text-secondary">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                    Bought this for my sister and she says it's better than the high-end $30 mascaras she used to buy. Total win.
+                </p>
+<div class="flex items-center gap-md">
+<button class="flex items-center gap-xs text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[18px]">thumb_up</span> 15
+                    </button>
+<button class="flex items-center gap-xs text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[18px]">chat_bubble_outline</span> Reply
+                    </button>
+</div>
+</article>
+</div>
+</main>
+<!-- Bottom Input Navigation -->
+<div class="fixed bottom-0 w-full max-w-lg bg-glass-bg backdrop-blur-xl border-t border-surface-variant px-margin-mobile py-md z-50">
+<div class="flex items-center gap-sm">
+<div class="flex-1 relative">
+<input class="w-full h-12 bg-surface-container-lowest border border-outline-variant rounded-full pl-md pr-12 text-body-md focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Write a comment..." type="text"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined">image</span>
+</button>
+</div>
+<button class="w-12 h-12 rounded-full bg-primary-container text-on-primary flex items-center justify-center active:scale-95 transition-transform shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</div>
+<!-- Script for subtle interactions -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.glass-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-2px)';
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0)';
+                });
+            });
+
+            // Like button interaction
+            const likeBtns = document.querySelectorAll('button:has(.material-symbols-outlined:contains("thumb_up"))');
+            likeBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const icon = this.querySelector('.material-symbols-outlined');
+                    const count = this.innerText.match(/\d+/);
+                    if (icon.style.fontVariationSettings.includes("'FILL' 1")) {
+                        icon.style.fontVariationSettings = "'FILL' 0";
+                        this.classList.remove('text-primary');
+                        if (count) this.innerHTML = `<span class="material-symbols-outlined text-[18px]">thumb_up</span> ${parseInt(count[0]) - 1}`;
+                    } else {
+                        icon.style.fontVariationSettings = "'FILL' 1";
+                        this.classList.add('text-primary');
+                        if (count) this.innerHTML = `<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">thumb_up</span> ${parseInt(count[0]) + 1}`;
+                    }
+                });
+            });
+        });
+    </script>
+</body></html>

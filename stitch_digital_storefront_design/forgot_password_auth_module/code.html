@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ShopVibe - Forgot Password</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#ffffff",
+                    "outline-variant": "#c7c4d8",
+                    "error": "#ba1a1a",
+                    "primary": "#1e00a9",
+                    "tertiary-fixed": "#acf0e2",
+                    "on-tertiary-fixed-variant": "#005047",
+                    "primary-container": "#3525cd",
+                    "secondary-container-tint": "rgba(252, 121, 189, 0.1)",
+                    "tertiary": "#003932",
+                    "secondary": "#a43073",
+                    "on-tertiary-container": "#81c4b7",
+                    "on-primary": "#ffffff",
+                    "surface-container-highest": "#d8e3fb",
+                    "inverse-primary": "#c3c0ff",
+                    "surface-dim": "#cfdaf2",
+                    "primary-fixed": "#e2dfff",
+                    "surface": "#f9f9ff",
+                    "on-primary-container": "#b1afff",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "tertiary-container": "#005248",
+                    "on-surface": "#111c2d",
+                    "surface-variant": "#d8e3fb",
+                    "surface-bright": "#f9f9ff",
+                    "secondary-fixed": "#ffd8e7",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed-dim": "#ffafd3",
+                    "on-error": "#ffffff",
+                    "surface-tint": "#4d44e3",
+                    "surface-container": "#e7eeff",
+                    "secondary-container": "#ff7bc0",
+                    "surface-container-low": "#f0f3ff",
+                    "on-primary-fixed": "#0f0069",
+                    "error-container": "#ffdad6",
+                    "glass-bg": "rgba(255, 255, 255, 0.8)",
+                    "on-tertiary-fixed": "#00201b",
+                    "on-background": "#111c2d",
+                    "inverse-surface": "#263143",
+                    "inverse-on-surface": "#ecf1ff",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "primary-container-tint": "rgba(79, 70, 229, 0.1)",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-high": "#dee8ff",
+                    "tertiary-fixed-dim": "#91d3c6",
+                    "on-secondary-fixed": "#3d0026",
+                    "outline": "#777587",
+                    "background": "#f9f9ff",
+                    "on-secondary-container": "#790350",
+                    "on-surface-variant": "#464555",
+                    "on-secondary-fixed-variant": "#85135a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "md": "16px",
+                    "sm": "8px",
+                    "xl": "32px",
+                    "margin-mobile": "20px",
+                    "lg": "24px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "caption": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "display-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "caption": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "display-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        
+        .blob {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.15;
+            z-index: -1;
+            animation: move 20s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(-10%, -10%); }
+            to { transform: translate(10%, 10%); }
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .active-scale:active {
+            transform: scale(0.95);
+        }
+        
+        .input-soft-inset {
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background min-h-screen flex flex-col items-center justify-center p-margin-mobile overflow-hidden">
+<!-- Atmospheric Background Blobs -->
+<div class="blob bg-primary top-[-10%] left-[-10%]"></div>
+<div class="blob bg-secondary bottom-[-10%] right-[-10%]" style="animation-delay: -5s;"></div>
+<div class="blob bg-tertiary top-[40%] right-[10%]" style="animation-delay: -10s;"></div>
+<!-- Main Content Container (Mobile Centered Stack) -->
+<main class="w-full max-w-[400px] relative z-10 flex flex-col items-start gap-xl">
+<!-- Header Section with Back Button -->
+<header class="w-full flex flex-col gap-lg">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-low border border-surface-variant/50 text-on-surface-variant hover:bg-surface-container-high transition-colors active-scale group" onclick="history.back()">
+<span class="material-symbols-outlined group-hover:-translate-x-1 transition-transform">arrow_back</span>
+</button>
+<div class="flex flex-col gap-sm">
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-on-surface tracking-tight">Forgot password?</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                    No worries! Enter your email address below and we'll send you a link to reset your password.
+                </p>
+</div>
+</header>
+<!-- Glassmorphic Card for Form -->
+<div class="w-full glass-panel bg-glass-bg border border-surface-variant rounded-xl p-lg shadow-[0px_4px_24px_rgba(79,70,229,0.08)]">
+<form action="#" class="flex flex-col gap-lg" onsubmit="event.preventDefault(); handleResetSubmit();">
+<!-- Email Input Field -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-sm text-label-sm text-outline ml-1" for="email">Email Address</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">mail</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg py-[14px] pl-[44px] pr-md font-body-md text-body-md text-on-surface placeholder:text-outline/50 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all input-soft-inset" id="email" placeholder="name@example.com" required="" type="email"/>
+</div>
+</div>
+<!-- Primary Action Button -->
+<button class="w-full bg-primary text-on-primary py-md px-lg rounded-full font-label-sm text-label-sm tracking-wide uppercase shadow-lg shadow-primary/20 hover:opacity-90 active-scale transition-all flex items-center justify-center gap-sm group" id="submit-btn" type="submit">
+<span>Send Reset Link</span>
+<span class="material-symbols-outlined text-[20px] group-hover:translate-x-1 transition-transform">send</span>
+</button>
+</form>
+</div>
+<!-- Footer Help Link -->
+<footer class="w-full flex justify-center pt-sm">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Remember your password? 
+                <a class="text-primary font-bold hover:underline underline-offset-4 transition-all" href="/login">Sign In</a>
+</p>
+</footer>
+<!-- Success Toast (Hidden by default) -->
+<div class="fixed top-xl left-1/2 -translate-x-1/2 w-[calc(100%-40px)] max-w-[360px] glass-panel bg-tertiary-fixed text-on-tertiary-fixed p-md rounded-xl shadow-xl transform translate-y-[-100%] opacity-0 transition-all duration-500 flex items-center gap-md" id="success-toast">
+<div class="w-10 h-10 rounded-full bg-on-tertiary-fixed-variant/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm font-bold">Check your inbox</p>
+<p class="font-caption text-caption opacity-80">We've sent a recovery link to your email.</p>
+</div>
+</div>
+</main>
+<script>
+        function handleResetSubmit() {
+            const btn = document.getElementById('submit-btn');
+            const toast = document.getElementById('success-toast');
+            
+            // Loading state
+            btn.disabled = true;
+            btn.innerHTML = '<span class="animate-spin material-symbols-outlined">progress_activity</span> Sending...';
+            
+            // Simulate network delay
+            setTimeout(() => {
+                // Show success toast
+                toast.classList.remove('translate-y-[-100%]', 'opacity-0');
+                toast.classList.add('translate-y-0', 'opacity-100');
+                
+                // Reset button after success
+                btn.innerHTML = 'Email Sent!';
+                btn.classList.replace('bg-primary', 'bg-tertiary');
+                
+                // Hide toast after a few seconds
+                setTimeout(() => {
+                    toast.classList.add('translate-y-[-100%]', 'opacity-0');
+                    toast.classList.remove('translate-y-0', 'opacity-100');
+                }, 4000);
+            }, 1500);
+        }
+
+        // Add 3-degree rotation on icons for tactile feel on hover
+        document.querySelectorAll('.material-symbols-outlined').forEach(icon => {
+            icon.parentElement.addEventListener('mouseenter', () => {
+                icon.style.transform = icon.style.transform + ' rotate(3deg)';
+            });
+            icon.parentElement.addEventListener('mouseleave', () => {
+                icon.style.transform = icon.style.transform.replace(' rotate(3deg)', '');
+            });
+        });
+    </script>
+</body></html>

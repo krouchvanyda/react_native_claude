@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>ShopVibe - Discovery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#464555",
+                        "on-error": "#ffffff",
+                        "surface": "#f9f9ff",
+                        "tertiary-fixed": "#62fae3",
+                        "inverse-surface": "#263143",
+                        "outline": "#777587",
+                        "primary-container": "#4f46e5",
+                        "primary-fixed": "#e2dfff",
+                        "secondary-container": "#fc79bd",
+                        "inverse-primary": "#c3c0ff",
+                        "on-error-container": "#93000a",
+                        "outline-variant": "#c7c4d8",
+                        "on-secondary-fixed": "#3d0026",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#85145a",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#3cddc7",
+                        "tertiary": "#005349",
+                        "secondary-fixed": "#ffd8e7",
+                        "surface-dim": "#cfdaf2",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#4d44e3",
+                        "primary": "#3525cd",
+                        "on-tertiary-container": "#5af3dd",
+                        "on-primary-container": "#dad7ff",
+                        "on-secondary-container": "#76014e",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "tertiary-container": "#006d61",
+                        "secondary": "#a43073",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#dee8ff",
+                        "surface-container-low": "#f0f3ff",
+                        "on-surface": "#111c2d",
+                        "on-tertiary-fixed": "#00201c",
+                        "secondary-fixed-dim": "#ffafd3",
+                        "on-background": "#111c2d",
+                        "on-tertiary-fixed-variant": "#005047",
+                        "surface-container-highest": "#d8e3fb",
+                        "surface-container": "#e7eeff",
+                        "background": "#f9f9ff",
+                        "surface-bright": "#f9f9ff",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#0f0069",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "surface-variant": "#d8e3fb",
+                        "inverse-on-surface": "#ecf1ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "md": "16px",
+                        "gutter": "16px",
+                        "base": "4px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "margin-mobile": "20px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "caption": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "caption": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #f9f9ff;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-nav {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="font-body-md text-on-background selection:bg-primary-container selection:text-on-primary-container">
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-container-low/80 backdrop-blur-xl shadow-sm h-16 flex items-center px-margin-mobile">
+<div class="flex justify-between items-center w-full">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container/20">
+<img class="w-full h-full object-cover" data-alt="A close-up high-fashion portrait of a stylish young professional with a warm smile. The person is wearing trendy eyewear and a modern navy blazer. The lighting is soft and cinematic, highlighting a clean, high-end studio aesthetic with a soft lavender background that matches the mobile app brand colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-TmWsNHday41rK4kXZtNMliXl7VUyBoCG95OUaL3tDzjf2zFgNzcIByUYLb-uDcLOm2K5rgyEm-amBll5SHrRFRd7hxzHwhZjKiLmoeZWnt33DznlZuUk3Q8JhCG-AC5KIEeTRbbK6aNpApFMoVoLRAcxVJquPBh8yvhWoI7nBp9ZY6-PYE5E72Av-WO--1iTGhJ6f1CdkTqscven-LiDtsIBJlisLUm8hXueLVrNR1XXfOXB8Cs"/>
+</div>
+<h1 class="text-headline-md-mobile font-display-lg-mobile text-primary dark:text-primary-fixed tracking-tight">ShopVibe</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container hover:bg-surface-variant transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-primary">search</span>
+</button>
+</div>
+</header>
+<main class="pt-20 pb-32">
+<section class="px-margin-mobile mb-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-xl pr-md py-sm bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary-container text-body-md text-on-surface placeholder:text-outline-variant transition-all" placeholder="Search products, posts, people..." type="text"/>
+</div>
+</section>
+<section class="mb-xl">
+<div class="px-margin-mobile flex justify-between items-end mb-md">
+<h2 class="font-headline-md text-headline-md-mobile text-on-surface">Trending Products</h2>
+<a class="text-label-sm font-label-sm text-primary hover:underline" href="#">View All</a>
+</div>
+<div class="flex overflow-x-auto no-scrollbar gap-gutter px-margin-mobile pb-sm">
+<div class="flex-none w-48 group">
+<div class="aspect-square rounded-xl overflow-hidden mb-sm bg-surface-container-highest relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A professional product shot of the Essence Mascara Lash Princess sitting on a reflective white surface. The bottle has iconic pink and black patterns. The lighting is sharp, creating crisp highlights on the curved tube, against a minimal pastel indigo background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNLhk4b0RIbq_ePAPG616z252ibrjXEIlHh7EnebIBow1FuMkxZc5JN54p1j_l1wjUsowPk-AGopXLe8gIN3XLsW0gRmQW5i4xVc4CgpCPbLj2UE_UmkmVE-AT_ON-qyH4f-2kjzkU7jaBKb9uqNrre-vPGPo2QEWLLQjYsvFz0qtQtxX_oA6imdasuRfmCFeufxfmBMAYhd-qVxt1FYUf1ICMGCaOrJzUvPdVC8lcE9aJBOsFvzg"/>
+<div class="absolute top-xs right-xs bg-primary text-white text-[10px] px-2 py-0.5 rounded-full font-bold shadow-lg">HOT</div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface line-clamp-1">Essence Mascara</p>
+<div class="flex justify-between items-center mt-xs">
+<span class="font-headline-md text-primary">$9.99</span>
+<button class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-white active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+<div class="flex-none w-48 group">
+<div class="aspect-square rounded-xl overflow-hidden mb-sm bg-surface-container-highest relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Sophisticated product photography of a premium designer handbag in soft cream leather. The bag is positioned elegantly with its gold hardware glistening under soft studio lights. The atmosphere is luxurious and clean, fitting a modern corporate commerce aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7WPO3CKsmNJHy1S2HF5-8mXZe_2W9WkDslh_rWxPPHbB67X50tDFF4qsZEcuo_ki_HlefU3KbQKlwHnADbb-Bi-9Bj3otOhUK3hzno9rHj7HldDfoGlM6SB_OuklvN4C-GfB4gk5oYOcxmvKxdvzCqoQYyRaSCnx3xkIrPHAlTd9xCRDB7YTL1Mt2WzjVt9vh3A4GuNXf2zjrdlIaKnNHBPh7MDOJd362C8nUZnB5Y7c8TfNJ1bg"/>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface line-clamp-1">Womens Bags</p>
+<div class="flex justify-between items-center mt-xs">
+<span class="font-headline-md text-primary">$124.50</span>
+<button class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-white active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+<div class="flex-none w-48 group">
+<div class="aspect-square rounded-xl overflow-hidden mb-sm bg-surface-container-highest relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A high-tech smartphone featuring a sleek titanium finish, displayed in a cinematic 3/4 angle. The screen shows a vibrant abstract wallpaper in shades of purple and indigo. Soft rim lighting outlines the device against a dark, textured background." src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface line-clamp-1">iPhone Galaxy +1</p>
+<div class="flex justify-between items-center mt-xs">
+<span class="font-headline-md text-primary">$899.00</span>
+<button class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-white active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<section class="px-margin-mobile mb-xl">
+<h2 class="font-headline-md text-headline-md-mobile text-on-surface mb-md">Community Feed</h2>
+<div class="space-y-lg">
+<article class="bg-surface-container-lowest rounded-xl p-md shadow-[0px_4px_20px_rgba(79,70,229,0.06)] border border-surface-container">
+<div class="flex items-center gap-sm mb-md">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A circular avatar of a woman with curly hair and a friendly expression, wearing a stylish denim jacket. The photo is brightly lit with a clean white background, conveying a high-energy community member persona." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyQ2veIUiBxWXWDvPCfVK3FQ3JvXkGCfYPyJbAns413PrL1BfesxF3CTil9pNP75U24qSGv_jTSnkie5sQP6QzSk5QJRpVONa0oi9RjvWRC2RFbvjC6-D0BlBo9HBMFcCw5SSksp53LPxoOPYlNffer9hPaBsUrmIIeNk85cR4K8WKHB6ygKm6CQ5irYOKly_8anLXSESBEuCiWDgECto0d4p8bD0JSeSwws7XtbDUIdRTyGhZlZ0"/>
+<div>
+<p class="font-body-md text-on-surface font-bold">Alex Rivera</p>
+<p class="font-caption text-caption text-on-surface-variant">2 hours ago</p>
+</div>
+<button class="ml-auto text-outline hover:text-primary">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<h3 class="font-headline-md text-on-surface mb-xs">My Essential Daily Routine</h3>
+<p class="font-body-md text-on-surface-variant line-clamp-3 mb-md">
+                        Just got the new Essence Mascara and I'm obsessed! It's perfect for a quick morning look. Check out how I style it with my favorite summer dresses...
+                    </p>
+<div class="rounded-xl overflow-hidden mb-md aspect-video">
+<img class="w-full h-full object-cover" data-alt="A lifestyle photo of a sunlit vanity table. Various beauty products including mascara and perfumes are arranged aesthetically. Soft morning light streams through a window, casting gentle shadows and creating a peaceful, morning-routine atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD33TthOt1SwTwwoMoSRa2UmeWyyHkcUHL8FqBkC0N38S7ur1Xu4RkeBOjckmqmKe0oe2t_Qd4Y1iRY2VB06gVQ2hjm_IdsFTujd_USFSgb7IGma4I-v2rPbwtIdFKuhZjnKisrEEuXyRAKpi9Rda9kozl2zKT00V2WfaBrJyDtHA4jq-n3tCr_sseKHCU3uIPh1-TBCZcEjL2n00OF_MdHZc2eP9QiTV-IMMB7mpzzujExeoQYaQI"/>
+</div>
+<div class="flex items-center gap-lg pt-sm border-t border-surface-container">
+<button class="flex items-center gap-xs group">
+<span class="material-symbols-outlined text-outline group-hover:text-secondary transition-colors" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">1.2k</span>
+</button>
+<button class="flex items-center gap-xs group">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">chat_bubble</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">48</span>
+</button>
+<button class="flex items-center gap-xs ml-auto">
+<span class="material-symbols-outlined text-outline">share</span>
+</button>
+</div>
+</article>
+<article class="bg-surface-container-lowest rounded-xl p-md shadow-[0px_4px_20px_rgba(79,70,229,0.06)] border border-surface-container">
+<div class="flex items-center gap-sm mb-md">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A headshot of a creative-looking man wearing a minimalist grey sweater and stylish glasses. He has a thoughtful expression, positioned against a backdrop of a blurred modern office space with green plants." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBE5IiXudy2Bs9KYSLDMmxshguJnFdTtiAtOxMFp3zJG1XcUyNPyAvs0glXPA-yeUTWaEFRa2ePkeQtefq4nyyxXYIaHOKmwIp5qviYWKyC0LbsZYxT5_5OvuSaHw2GEFrBYO2F1ostut_5lQW0R-jTpicG2bSSreVnN2qloC_m0-I2AzQYkgGNRA7DagvMXloDZ5Kb7ctyNeBCu0gL6Bc6zFFEXICioEQeNq4Zhmw63zuU1g1xfX8"/>
+<div>
+<p class="font-body-md text-on-surface font-bold">Liam Chen</p>
+<p class="font-caption text-caption text-on-surface-variant">5 hours ago</p>
+</div>
+<button class="ml-auto text-outline hover:text-primary">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<h3 class="font-headline-md text-on-surface mb-xs">Unboxing the iPhone Galaxy +1</h3>
+<p class="font-body-md text-on-surface-variant line-clamp-3 mb-md">
+                        The wait is over! This phone feels incredibly premium in the hand. The new titanium finish is a game-changer. Let's dive into the specs...
+                    </p>
+<div class="flex items-center gap-lg pt-sm border-t border-surface-container">
+<button class="flex items-center gap-xs group">
+<span class="material-symbols-outlined text-outline group-hover:text-secondary transition-colors">favorite</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">856</span>
+</button>
+<button class="flex items-center gap-xs group">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">chat_bubble</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">124</span>
+</button>
+<button class="flex items-center gap-xs ml-auto">
+<span class="material-symbols-outlined text-outline">share</span>
+</button>
+</div>
+</article>
+</div>
+</section>
+</main>
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center pt-2 pb-safe-area px-2 bg-surface/70 dark:bg-surface-container-lowest/70 backdrop-blur-xl z-50 rounded-t-xl shadow-[0px_-4px_20px_rgba(79,70,229,0.1)]">
+<a class="flex flex-col items-center justify-center bg-primary-container/20 dark:bg-primary-container text-primary dark:text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-variant/30 dark:hover:bg-surface-variant/10 rounded-full active:scale-90 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined">storefront</span>
+<span class="font-label-sm text-label-sm">Shop</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-variant/30 dark:hover:bg-surface-variant/10 rounded-full active:scale-90 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined">dynamic_feed</span>
+<span class="font-label-sm text-label-sm">Feed</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-variant/30 dark:hover:bg-surface-variant/10 rounded-full active:scale-90 transition-all duration-300 ease-out" href="#">
+<div class="relative">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="absolute -top-1 -right-1 w-4 h-4 bg-secondary text-white text-[9px] rounded-full flex items-center justify-center font-bold">3</span>
+</div>
+<span class="font-label-sm text-label-sm">Cart</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-variant/30 dark:hover:bg-surface-variant/10 rounded-full active:scale-90 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+<button class="fixed right-margin-mobile bottom-24 w-14 h-14 bg-primary text-white rounded-full shadow-lg flex items-center justify-center active:scale-90 transition-transform z-40">
+<span class="material-symbols-outlined text-[28px]">add</span>
+</button>
+<script>
+        document.querySelectorAll('a, button').forEach(el => {
+            el.addEventListener('touchstart', function() {
+                this.style.opacity = '0.7';
+            });
+            el.addEventListener('touchend', function() {
+                this.style.opacity = '1';
+            });
+        });
+
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            const fab = document.querySelector('button.fixed.right-margin-mobile');
+            
+            if (currentScroll > lastScroll && currentScroll > 100) {
+                fab.style.transform = 'scale(0) rotate(90deg)';
+                fab.style.opacity = '0';
+            } else {
+                fab.style.transform = 'scale(1) rotate(0deg)';
+                fab.style.opacity = '1';
+            }
+            lastScroll = currentScroll;
+        });
+    </script>
+</body></html>

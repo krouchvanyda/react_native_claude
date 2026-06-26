@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Classic Margherita Pizza - ShopVibe Recipes</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid #d8e3fb;
+        }
+        .hero-gradient {
+            background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.7) 100%);
+        }
+        .blob {
+            position: fixed;
+            z-index: -1;
+            filter: blur(60px);
+            opacity: 0.1;
+            border-radius: 100%;
+        }
+        .active-tab {
+            color: #1e00a9;
+            position: relative;
+        }
+        .active-tab::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #3525cd;
+            border-radius: 99px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#f0f3ff",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#85135a",
+                        "surface-container-highest": "#d8e3fb",
+                        "primary-fixed": "#e2dfff",
+                        "on-secondary-fixed": "#3d0026",
+                        "secondary": "#a43073",
+                        "error": "#ba1a1a",
+                        "primary-container": "#3525cd",
+                        "outline": "#777587",
+                        "surface-tint": "#4d44e3",
+                        "on-tertiary-container": "#81c4b7",
+                        "on-surface-variant": "#464555",
+                        "secondary-container-tint": "rgba(252, 121, 189, 0.1)",
+                        "surface-dim": "#cfdaf2",
+                        "tertiary-fixed-dim": "#91d3c6",
+                        "tertiary-fixed": "#acf0e2",
+                        "surface-bright": "#f9f9ff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-primary-container": "#b1afff",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "tertiary": "#003932",
+                        "primary": "#1e00a9",
+                        "outline-variant": "#c7c4d8",
+                        "on-secondary-container": "#790350",
+                        "tertiary-container": "#005248",
+                        "inverse-on-surface": "#ecf1ff",
+                        "secondary-fixed-dim": "#ffafd3",
+                        "on-background": "#111c2d",
+                        "surface": "#f9f9ff",
+                        "secondary-fixed": "#ffd8e7",
+                        "on-primary-fixed": "#0f0069",
+                        "secondary-container": "#ff7bc0",
+                        "primary-container-tint": "rgba(79, 70, 229, 0.1)",
+                        "inverse-surface": "#263143",
+                        "surface-variant": "#d8e3fb",
+                        "surface-container-high": "#dee8ff",
+                        "surface-container": "#e7eeff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#c3c0ff",
+                        "on-error": "#ffffff",
+                        "glass-bg": "rgba(255, 255, 255, 0.8)",
+                        "background": "#f9f9ff",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#111c2d",
+                        "on-tertiary-fixed-variant": "#005047",
+                        "on-tertiary-fixed": "#00201b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "margin-mobile": "20px",
+                        "sm": "8px",
+                        "xl": "32px",
+                        "gutter": "16px",
+                        "xs": "4px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "caption": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "display-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "caption": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- Atmospheric Background -->
+<div class="blob bg-primary w-[500px] h-[500px] -top-64 -left-64"></div>
+<div class="blob bg-secondary w-[400px] h-[400px] top-1/2 -right-32"></div>
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full backdrop-blur-xl bg-glass-bg z-50 border-b border-outline-variant/30 shadow-[0px_4px_24px_rgba(79,70,229,0.08)]">
+<div class="flex justify-between items-center px-margin-mobile h-16 w-full max-w-7xl mx-auto">
+<button class="active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-primary">menu</span>
+</button>
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-primary tracking-tight">ShopVibe Recipes</h1>
+<button class="active:scale-95 transition-transform duration-200 relative">
+<span class="material-symbols-outlined text-primary">shopping_cart</span>
+<span class="absolute -top-1 -right-1 bg-secondary text-on-secondary text-[10px] w-4 h-4 flex items-center justify-center rounded-full" id="cart-count">0</span>
+</button>
+</div>
+</header>
+<main class="pt-16 pb-24 max-w-7xl mx-auto">
+<!-- Hero Section -->
+<section class="relative w-full aspect-[4/5] md:aspect-[21/9] overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 hover:scale-105" data-alt="A macro photography shot of a perfectly cooked Classic Margherita Pizza. The crust is charred and bubbly, topped with vibrant red tomato sauce, melted pools of fresh creamy mozzarella, and bright green basil leaves. Soft sunlight streams from the side, highlighting the glossy olive oil drizzle. The overall aesthetic is rustic, gourmet, and warm, fitting for a high-end food magazine." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCJEyFWiZbOvi2cTEbJO0niHzylTPqOGZG-O5ZjAg0CXVPZLll6z1S4vTSZiNuVpPIDDKt_f9RIAfW6HSq7W6oGNNpnRxmvA1PV9G9YQFBWRnmSjRr1bxZlb3CEQ72ntW3sAdt6Nc6Vg-x6xfC3-IwQ767UQ4sq1zAGZta3o1zWNPyybaw6ETYw9ShPiqf5uXFsIcfpLzBwNne1nxBp6D6i6gLlHUQx5NI_rhl3KjU9kddVaJI2ppc')">
+</div>
+<div class="absolute inset-0 hero-gradient"></div>
+<div class="absolute bottom-0 left-0 w-full p-margin-mobile text-on-primary">
+<span class="inline-block px-3 py-1 bg-primary text-on-primary rounded-full text-label-sm font-label-sm mb-2">Italian</span>
+<h2 class="font-display-lg text-display-lg mb-lg">Classic Margherita Pizza</h2>
+<!-- Quick Stats -->
+<div class="grid grid-cols-4 gap-4 p-4 rounded-xl backdrop-blur-md bg-white/10 border border-white/20">
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-sm mb-1">timer</span>
+<span class="text-caption font-caption opacity-80">Prep</span>
+<span class="font-bold">20m</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-sm mb-1">oven_gen</span>
+<span class="text-caption font-caption opacity-80">Cook</span>
+<span class="font-bold">15m</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-sm mb-1">local_fire_department</span>
+<span class="text-caption font-caption opacity-80">Cals</span>
+<span class="font-bold">300</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-sm mb-1">bar_chart</span>
+<span class="text-caption font-caption opacity-80">Level</span>
+<span class="font-bold">Easy</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Content Toggle -->
+<section class="px-margin-mobile mt-lg">
+<div class="flex border-b border-outline-variant/30 mb-lg">
+<button class="flex-1 py-3 font-headline-md text-headline-md active-tab transition-all" id="ingredients-tab" onclick="switchTab('ingredients')">Ingredients</button>
+<button class="flex-1 py-3 font-headline-md text-headline-md text-on-surface-variant transition-all" id="instructions-tab" onclick="switchTab('instructions')">Instructions</button>
+</div>
+<!-- Ingredients Section -->
+<div class="block" id="ingredients-content">
+<div class="glass-card rounded-xl p-md shadow-[0px_4px_24px_rgba(79,70,229,0.08)] mb-lg">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-md text-headline-md">Main Ingredients</h3>
+<span class="text-caption font-caption text-on-surface-variant">4 Servings</span>
+</div>
+<ul class="space-y-4">
+<li class="flex items-center gap-3 py-2 border-b border-outline-variant/10">
+<span class="material-symbols-outlined text-primary-container">shopping_bag</span>
+<span class="flex-1 font-body-lg text-body-lg">Pizza dough</span>
+<span class="text-on-surface-variant">1 Ball</span>
+</li>
+<li class="flex items-center gap-3 py-2 border-b border-outline-variant/10">
+<span class="material-symbols-outlined text-primary-container">shopping_bag</span>
+<span class="flex-1 font-body-lg text-body-lg">Tomato sauce</span>
+<span class="text-on-surface-variant">1/2 Cup</span>
+</li>
+<li class="flex items-center gap-3 py-2 border-b border-outline-variant/10">
+<span class="material-symbols-outlined text-primary-container">shopping_bag</span>
+<span class="flex-1 font-body-lg text-body-lg">Fresh mozzarella cheese</span>
+<span class="text-on-surface-variant">200g</span>
+</li>
+<li class="flex items-center gap-3 py-2 border-b border-outline-variant/10">
+<span class="material-symbols-outlined text-primary-container">shopping_bag</span>
+<span class="flex-1 font-body-lg text-body-lg">Fresh basil leaves</span>
+<span class="text-on-surface-variant">1 Bunch</span>
+</li>
+<li class="flex items-center gap-3 py-2 border-b border-outline-variant/10">
+<span class="material-symbols-outlined text-primary-container">shopping_bag</span>
+<span class="flex-1 font-body-lg text-body-lg">Olive oil</span>
+<span class="text-on-surface-variant">2 tbsp</span>
+</li>
+</ul>
+</div>
+<button class="w-full bg-primary-container text-on-primary font-bold py-4 rounded-xl active:scale-95 transition-all flex items-center justify-center gap-2 shadow-lg" id="add-to-cart-btn">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+                    Shop All Ingredients
+                </button>
+</div>
+<!-- Instructions Section -->
+<div class="hidden space-y-md" id="instructions-content">
+<div class="flex items-start gap-md group">
+<div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold">1</div>
+<p class="font-body-lg text-body-lg pt-1 group-hover:text-primary transition-colors">Preheat the oven to 475°F (245°C).</p>
+</div>
+<div class="flex items-start gap-md group">
+<div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold">2</div>
+<p class="font-body-lg text-body-lg pt-1 group-hover:text-primary transition-colors">Roll out the pizza dough and spread tomato sauce evenly.</p>
+</div>
+<div class="flex items-start gap-md group">
+<div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold">3</div>
+<p class="font-body-lg text-body-lg pt-1 group-hover:text-primary transition-colors">Top with slices of fresh mozzarella and fresh basil leaves.</p>
+</div>
+<div class="flex items-start gap-md group">
+<div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold">4</div>
+<p class="font-body-lg text-body-lg pt-1 group-hover:text-primary transition-colors">Drizzle with olive oil and season with salt and pepper.</p>
+</div>
+<div class="flex items-start gap-md group">
+<div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold">5</div>
+<p class="font-body-lg text-body-lg pt-1 group-hover:text-primary transition-colors">Bake in the preheated oven for 12-15 minutes or until the crust is golden brown.</p>
+</div>
+<div class="flex items-start gap-md group">
+<div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold">6</div>
+<p class="font-body-lg text-body-lg pt-1 group-hover:text-primary transition-colors">Slice and serve hot.</p>
+</div>
+</div>
+</section>
+<!-- Similar Recipes Section (Bento Style) -->
+<section class="px-margin-mobile mt-xl mb-xl">
+<h3 class="font-display-lg text-display-lg-mobile mb-md">Similar Recipes</h3>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-md">
+<!-- Large Card -->
+<div class="col-span-2 glass-card rounded-2xl overflow-hidden relative group cursor-pointer h-64">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="A close-up of a gourmet Chicken Biryani served in a traditional clay pot. The rice is multicolored with saffron, layered with tender pieces of spiced chicken and garnished with fried onions, fresh coriander, and mint. Steam rises from the dish, set against a dark, moody background with warm, soft spotlighting. The composition is elegant and high-contrast." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDAO3T1gPZ2elpxIIRq02K2RuQKlGlLB7V89AivsxR1oAaMjwp26WF0OutYYoyHvyYCs22eCo4lau5oQSlDJcLKUI7ThFVQ03FK_TgafISx92N4TyTmqwLasgfohrEBWpmC1YwsByoXDUAvJZzuEMY5bA-FWdY3myr3QkOmqMjcoGAohzH1qMgBOLZe0qO7CupG7lRmKiI93-AZJw5wIlMRxaTuKtCkDH75_ggGRxXSwkKqeoLAQ-8')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<div class="absolute bottom-0 p-md text-on-primary">
+<p class="text-caption font-caption mb-1">Trending now</p>
+<h4 class="font-headline-md text-headline-md">Authentic Chicken Biryani</h4>
+</div>
+</div>
+<!-- Small Card 1 -->
+<div class="col-span-1 glass-card rounded-2xl overflow-hidden relative group cursor-pointer h-64">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="A stack of golden brown chocolate chip cookies on a marble countertop. The cookies have melting chocolate chunks and a light dusting of sea salt. A glass of cold milk sits blurred in the background. The lighting is bright, airy, and natural, evoking a cozy home-baking atmosphere with soft pastel tones." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBWavdVTJtmGmVxudXkUARIcZV8C84t8WGciy6QoERifFlUeLTMrLnRlJlHAYgkCJh7b3qokS3p8y3MfFXAFhPgV4Q1MTHLsQLkJ_e9bh8V5o6ISRLjfjce5BpnnEC4q6cXV-2Bcq8vSi-sHhAg4LKqWF75guMJ4_3_pTzLCUTNy8tMXmXFjU1f--lloVRdDqOfCPgazCcX7iF4cY4mnd4-_uQumarLHV6ZMdbM2fUO47QkmNe0ZGA')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<div class="absolute bottom-0 p-sm text-on-primary">
+<h4 class="font-body-lg text-body-lg font-bold">Choco Chip Cookies</h4>
+</div>
+</div>
+<!-- Small Card 2 -->
+<div class="col-span-1 md:col-span-1 glass-card rounded-2xl overflow-hidden relative group cursor-pointer h-48 md:h-64">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="A vibrant salad bowl featuring quinoa, roasted sweet potatoes, avocado slices, and fresh kale. The bowl is colorful, filled with textures, and drizzled with a creamy tahini dressing. The scene is brightly lit with high-key studio lighting, emphasizing the freshness of the vegetables and the clean, health-conscious aesthetic of the brand." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB3Q84VoLbwUDtEI9fxN7Pq3oVF9EOf16Cj9KuhYsQcS4-ujWto1CPDPorvav7NUNMHa6bN6_FyoRzYqSITAlZg9O5a6sMp7BsNMsCJDm0WtmVtzr7xCji6xn175LhB1mYbAG8NiwbicFXgrZY-yGCRPg7OrMFxGLoT7bF9L42PAcMY5_MILmLff8rvLeLoPvAGmzGn9r4BLmLBo4kH7gveZeGCbwPs72SFElmuwVok2tV5kM4D6GQ')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<div class="absolute bottom-0 p-sm text-on-primary">
+<h4 class="font-body-lg text-body-lg font-bold">Quinoa Salad</h4>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 backdrop-blur-xl bg-glass-bg border-t border-outline-variant/20 shadow-[0px_-4px_24px_rgba(79,70,229,0.05)] md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-primary transition-opacity active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="text-label-sm font-label-sm">Discover</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container-tint text-primary font-bold rounded-xl px-3 py-1 active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+<span class="text-label-sm font-label-sm">Saved</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-primary transition-opacity active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="text-label-sm font-label-sm">Cart</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-primary transition-opacity active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-sm font-label-sm">Profile</span>
+</a>
+</nav>
+<script>
+        function switchTab(tab) {
+            const ingTab = document.getElementById('ingredients-tab');
+            const insTab = document.getElementById('instructions-tab');
+            const ingContent = document.getElementById('ingredients-content');
+            const insContent = document.getElementById('instructions-content');
+
+            if (tab === 'ingredients') {
+                ingTab.classList.add('active-tab', 'text-primary');
+                ingTab.classList.remove('text-on-surface-variant');
+                insTab.classList.remove('active-tab', 'text-primary');
+                insTab.classList.add('text-on-surface-variant');
+                ingContent.classList.remove('hidden');
+                insContent.classList.add('hidden');
+            } else {
+                insTab.classList.add('active-tab', 'text-primary');
+                insTab.classList.remove('text-on-surface-variant');
+                ingTab.classList.remove('active-tab', 'text-primary');
+                ingTab.classList.add('text-on-surface-variant');
+                insContent.classList.remove('hidden');
+                ingContent.classList.add('hidden');
+            }
+        }
+
+        // Add to cart simulation
+        let cartCount = 0;
+        const btn = document.getElementById('add-to-cart-btn');
+        const cartBadge = document.getElementById('cart-count');
+
+        btn.addEventListener('click', () => {
+            cartCount += 6; // All ingredients
+            cartBadge.innerText = cartCount;
+            
+            // Visual feedback
+            btn.innerText = "Added to Cart!";
+            btn.classList.add('bg-secondary');
+            
+            setTimeout(() => {
+                btn.innerHTML = '<span class="material-symbols-outlined" style="font-variation-settings: \'FILL\' 1;">shopping_cart</span>Shop All Ingredients';
+                btn.classList.remove('bg-secondary');
+            }, 2000);
+        });
+    </script>
+</body></html>

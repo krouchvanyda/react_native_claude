@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ShopVibe | User Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#ffd8e7",
+                        "surface-bright": "#f9f9ff",
+                        "surface-variant": "#d8e3fb",
+                        "secondary-fixed-dim": "#ffafd3",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#005248",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#111c2d",
+                        "primary-fixed": "#e2dfff",
+                        "surface-dim": "#cfdaf2",
+                        "surface": "#f9f9ff",
+                        "on-primary-container": "#b1afff",
+                        "inverse-primary": "#c3c0ff",
+                        "surface-container-highest": "#d8e3fb",
+                        "on-tertiary-container": "#81c4b7",
+                        "secondary": "#a43073",
+                        "tertiary": "#003932",
+                        "on-primary": "#ffffff",
+                        "secondary-container-tint": "rgba(252, 121, 189, 0.1)",
+                        "primary-container": "#3525cd",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#acf0e2",
+                        "on-tertiary-fixed-variant": "#005047",
+                        "outline-variant": "#c7c4d8",
+                        "primary": "#1e00a9",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#85135a",
+                        "on-secondary-container": "#790350",
+                        "on-surface-variant": "#464555",
+                        "surface-container-high": "#dee8ff",
+                        "outline": "#777587",
+                        "background": "#f9f9ff",
+                        "on-secondary-fixed": "#3d0026",
+                        "tertiary-fixed-dim": "#91d3c6",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "primary-container-tint": "rgba(79, 70, 229, 0.1)",
+                        "on-tertiary": "#ffffff",
+                        "glass-bg": "rgba(255, 255, 255, 0.8)",
+                        "error-container": "#ffdad6",
+                        "inverse-surface": "#263143",
+                        "inverse-on-surface": "#ecf1ff",
+                        "on-background": "#111c2d",
+                        "on-tertiary-fixed": "#00201b",
+                        "on-primary-fixed": "#0f0069",
+                        "surface-container-low": "#f0f3ff",
+                        "secondary-container": "#ff7bc0",
+                        "surface-container": "#e7eeff",
+                        "surface-tint": "#4d44e3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "caption": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "display-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "caption": ["11px", {"lineHeight": "14px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            backdrop-filter: blur(20px);
+            border: 1px solid #d8e3fb;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        .nav-item-hover:hover .material-symbols-outlined {
+            transform: rotate(3deg);
+            transition: transform 0.2s ease;
+        }
+        body {
+            background-color: #f9f9ff;
+            background-image: radial-gradient(circle at 10% 20%, rgba(79, 70, 229, 0.05) 0%, transparent 40%),
+                              radial-gradient(circle at 90% 80%, rgba(252, 121, 189, 0.05) 0%, transparent 40%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-glass-bg backdrop-blur-xl border-b border-surface-variant shadow-[0px_4px_24px_rgba(79,70,229,0.08)] flex justify-between items-center px-margin-mobile h-16">
+<div class="flex items-center gap-md">
+<button class="active:scale-95 transition-transform duration-200 text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-primary tracking-tight">ShopVibe</h1>
+</div>
+<div class="flex items-center gap-md">
+<button class="active:scale-95 transition-transform duration-200 text-primary">
+<span class="material-symbols-outlined">search</span>
+</button>
+</div>
+</header>
+<main class="pt-24 px-margin-mobile max-w-md mx-auto space-y-lg">
+<!-- Profile Header Section -->
+<section class="glass-card bg-glass-bg rounded-xl p-lg shadow-[0px_4px_24px_rgba(79,70,229,0.08)] flex flex-col items-center text-center">
+<div class="relative mb-md">
+<div class="w-24 h-24 rounded-full border-4 border-white shadow-md overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A professional and sleek portrait of Alex Rivera, a stylish young professional with a friendly smile. The lighting is soft and high-key, set against a minimalist studio background with soft lavender and white tones. The image has a premium, high-fashion aesthetic that aligns with a curated retail platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfHkFkQV8-RFQU8nGjofJyXE88hjXsSTwNGJlXkjLTStMtkB5KCijPDUuBwvrphvNGtjiXVX_qqtXjf49fYpeNlUSXX0CwRRjwmHbrMFeqirGGwGaq0r_tmY4xt2mFoGvC379NjfE8gtcWbtOdOWeImSJpnVa5x1BE2DdrNbjGVeNI5dTVHDwEk8sb2KWB0eR5yJWM6k0ZcsDoyF5L_O6TVXyaWpkC6AWfRTFPWVowuAv797yl2OI"/>
+</div>
+<div class="absolute bottom-0 right-0 bg-primary p-xs rounded-full border-2 border-white text-white">
+<span class="material-symbols-outlined text-[16px] icon-fill">verified</span>
+</div>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Alex Rivera</h2>
+<p class="font-body-md text-body-md text-secondary font-semibold">Premium Member</p>
+<div class="mt-lg grid grid-cols-2 gap-md w-full">
+<div class="bg-primary-container-tint rounded-lg p-md text-left">
+<p class="font-caption text-caption text-outline uppercase tracking-wider">Point Balance</p>
+<p class="font-headline-md text-headline-md text-primary mt-xs">2,450 <span class="text-body-md font-normal">pts</span></p>
+</div>
+<div class="bg-secondary-container-tint rounded-lg p-md text-left">
+<p class="font-caption text-caption text-outline uppercase tracking-wider">Total Saved</p>
+<p class="font-headline-md text-headline-md text-secondary mt-xs">$128.40</p>
+</div>
+</div>
+</section>
+<!-- Navigation Menu -->
+<section class="glass-card bg-glass-bg rounded-xl overflow-hidden shadow-[0px_4px_24px_rgba(79,70,229,0.08)]">
+<nav class="flex flex-col">
+<!-- My Orders -->
+<a class="nav-item-hover flex items-center justify-between p-lg border-b border-surface-variant hover:bg-surface-container-low transition-colors active:translate-x-1 duration-200" href="#">
+<div class="flex items-center gap-md text-on-surface">
+<span class="material-symbols-outlined text-primary">package_2</span>
+<span class="font-body-lg text-body-lg">My Orders</span>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</a>
+<!-- Wishlist -->
+<a class="nav-item-hover flex items-center justify-between p-lg border-b border-surface-variant hover:bg-surface-container-low transition-colors active:translate-x-1 duration-200" href="#">
+<div class="flex items-center gap-md text-on-surface">
+<span class="material-symbols-outlined text-primary">favorite</span>
+<span class="font-body-lg text-body-lg">Wishlist</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="bg-secondary text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">12</span>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+</a>
+<!-- Notifications -->
+<a class="nav-item-hover flex items-center justify-between p-lg border-b border-surface-variant hover:bg-surface-container-low transition-colors active:translate-x-1 duration-200" href="#">
+<div class="flex items-center gap-md text-on-surface">
+<span class="material-symbols-outlined text-primary">notifications</span>
+<span class="font-body-lg text-body-lg">Notifications</span>
+</div>
+<div class="flex items-center gap-xs">
+<div class="w-2 h-2 bg-error rounded-full"></div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+</a>
+<!-- Payments -->
+<a class="nav-item-hover flex items-center justify-between p-lg border-b border-surface-variant hover:bg-surface-container-low transition-colors active:translate-x-1 duration-200" href="#">
+<div class="flex items-center gap-md text-on-surface">
+<span class="material-symbols-outlined text-primary">payments</span>
+<span class="font-body-lg text-body-lg">Payments</span>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</a>
+<!-- Settings -->
+<a class="nav-item-hover flex items-center justify-between p-lg hover:bg-surface-container-low transition-colors active:translate-x-1 duration-200" href="#">
+<div class="flex items-center gap-md text-on-surface">
+<span class="material-symbols-outlined text-primary">settings</span>
+<span class="font-body-lg text-body-lg">Settings</span>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</a>
+</nav>
+</section>
+<!-- Promotion / CTA Section -->
+<section class="relative overflow-hidden glass-card bg-primary-container rounded-xl p-lg text-white shadow-xl">
+<!-- Background Decoration -->
+<div class="absolute -top-12 -right-12 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
+<div class="absolute -bottom-8 -left-8 w-24 h-24 bg-secondary/20 rounded-full blur-xl"></div>
+<div class="relative z-10">
+<h3 class="font-headline-md text-headline-md mb-xs">Refer a Friend</h3>
+<p class="font-body-md text-body-md text-on-primary-container mb-lg">Give $20, get $20. Share the Vibe with your inner circle.</p>
+<button class="bg-white text-primary px-lg py-sm rounded-xl font-label-sm text-label-sm shadow-md active:scale-95 transition-all w-full">
+                    Copy Referral Link
+                </button>
+</div>
+</section>
+<!-- Logout Action -->
+<button class="w-full flex items-center justify-center gap-sm p-lg text-error font-body-lg text-body-lg active:scale-95 transition-transform">
+<span class="material-symbols-outlined">logout</span>
+            Logout
+        </button>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-glass-bg backdrop-blur-20 border-t border-surface-variant shadow-[0px_-4px_24px_rgba(79,70,229,0.08)] flex justify-around items-center h-20 px-2 pb-safe">
+<a class="flex flex-col items-center justify-center text-outline hover:bg-primary-container-tint rounded-xl transition-colors p-2 active:scale-90" href="#">
+<span class="material-symbols-outlined">storefront</span>
+<span class="font-label-sm text-label-sm">Shop</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline hover:bg-primary-container-tint rounded-xl transition-colors p-2 active:scale-90" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-label-sm text-label-sm">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline hover:bg-primary-container-tint rounded-xl transition-colors p-2 active:scale-90" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="font-label-sm text-label-sm">Cart</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline hover:bg-primary-container-tint rounded-xl transition-colors p-2 active:scale-90" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-sm text-label-sm">Feed</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary font-bold hover:bg-primary-container-tint rounded-xl transition-colors p-2 active:scale-90" href="#">
+<span class="material-symbols-outlined icon-fill">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for active states
+        document.querySelectorAll('a, button').forEach(el => {
+            el.addEventListener('touchstart', () => {
+                el.classList.add('opacity-70');
+            });
+            el.addEventListener('touchend', () => {
+                el.classList.remove('opacity-70');
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Shop the Recipe | ShopVibe</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#f0f3ff",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#85135a",
+                        "surface-container-highest": "#d8e3fb",
+                        "primary-fixed": "#e2dfff",
+                        "on-secondary-fixed": "#3d0026",
+                        "secondary": "#a43073",
+                        "error": "#ba1a1a",
+                        "primary-container": "#3525cd",
+                        "outline": "#777587",
+                        "surface-tint": "#4d44e3",
+                        "on-tertiary-container": "#81c4b7",
+                        "on-surface-variant": "#464555",
+                        "secondary-container-tint": "rgba(252, 121, 189, 0.1)",
+                        "surface-dim": "#cfdaf2",
+                        "tertiary-fixed-dim": "#91d3c6",
+                        "tertiary-fixed": "#acf0e2",
+                        "surface-bright": "#f9f9ff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-primary-container": "#b1afff",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "tertiary": "#003932",
+                        "primary": "#1e00a9",
+                        "outline-variant": "#c7c4d8",
+                        "on-secondary-container": "#790350",
+                        "tertiary-container": "#005248",
+                        "inverse-on-surface": "#ecf1ff",
+                        "secondary-fixed-dim": "#ffafd3",
+                        "on-background": "#111c2d",
+                        "surface": "#f9f9ff",
+                        "secondary-fixed": "#ffd8e7",
+                        "on-primary-fixed": "#0f0069",
+                        "secondary-container": "#ff7bc0",
+                        "primary-container-tint": "rgba(79, 70, 229, 0.1)",
+                        "inverse-surface": "#263143",
+                        "surface-variant": "#d8e3fb",
+                        "surface-container-high": "#dee8ff",
+                        "surface-container": "#e7eeff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#c3c0ff",
+                        "on-error": "#ffffff",
+                        "glass-bg": "rgba(255, 255, 255, 0.8)",
+                        "background": "#f9f9ff",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#111c2d",
+                        "on-tertiary-fixed-variant": "#005047",
+                        "on-tertiary-fixed": "#00201b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "margin-mobile": "20px",
+                        "sm": "8px",
+                        "xl": "32px",
+                        "gutter": "16px",
+                        "xs": "4px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "caption": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "display-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "caption": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .glass-card {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(77, 68, 227, 0.15) 0%, rgba(255, 255, 255, 0) 70%);
+            filter: blur(60px);
+            z-index: -1;
+            animation: move 20s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(-10%, -10%); }
+            to { transform: translate(20%, 20%); }
+        }
+
+        input[type="checkbox"]:checked {
+            background-color: #3525cd;
+            border-color: #3525cd;
+        }
+
+        .stagger-in {
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface min-h-screen selection:bg-primary-fixed selection:text-on-primary-fixed overflow-x-hidden">
+<!-- Atmospheric Blobs -->
+<div class="blob top-[-100px] left-[-100px]"></div>
+<div class="blob bottom-[-200px] right-[-100px]" style="background: radial-gradient(circle, rgba(164, 48, 115, 0.1) 0%, rgba(255, 255, 255, 0) 70%);"></div>
+<!-- Header (Shared Component: TopAppBar) -->
+<header class="fixed top-0 w-full backdrop-blur-xl bg-glass-bg dark:bg-inverse-surface/80 border-b border-outline-variant/30 shadow-[0px_4px_24px_rgba(79,70,229,0.08)] z-50 h-16 flex justify-between items-center px-margin-mobile">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform duration-200 text-primary">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md-mobile text-primary tracking-tight">Get Ingredients</h1>
+</div>
+<div class="flex items-center gap-3">
+<button class="active:scale-95 transition-transform duration-200 text-primary p-2 rounded-full hover:bg-surface-container-low">
+<span class="material-symbols-outlined">shopping_cart</span>
+</button>
+</div>
+</header>
+<main class="pt-24 pb-32 px-margin-mobile max-w-2xl mx-auto">
+<!-- Recipe Header Card -->
+<section class="glass-card bg-glass-bg border border-outline-variant/30 rounded-xl p-md mb-lg shadow-[0px_4px_24px_rgba(79,70,229,0.08)] overflow-hidden stagger-in backdrop-blur-xl shadow-lg">
+<div class="flex gap-md items-center">
+<div class="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A gourmet Classic Margherita Pizza with a perfectly charred bubbly crust, vibrant red tomato sauce, creamy white dots of melted fresh mozzarella, and aromatic bright green basil leaves. The lighting is warm and inviting, highlighting the textures of the ingredients in a high-end food photography style with soft indigos in the shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgEt7VoeqDI_BZc9JXC-cFC9re2OAg8r4J1VSzbnXzXuYPp9yW-J1LiWvjT7SzblNMDc_0ZjrASHimm4TViY7RLzqt4zQWVaqs0_TRhFxEUBqpuKC3YQ94_8c51aXUu5sNSx7Qjoic0962UDx7JRqYtT46vIZvluCqWfDmRFwbG5rw08Yjkon5V7B8oSqti1ZhVeIcVXfxsPmhjH66JcbYo386wWORUxd7jOO2_y9HyU69Bigx-lk"/>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Classic Margherita Pizza</h2>
+<p class="text-body-md text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">restaurant</span>
+                        Italian Cuisine • 4 Servings
+                    </p>
+</div>
+</div>
+</section>
+<!-- Selection Logic Info -->
+<div class="mb-md flex justify-between items-center stagger-in" style="animation-delay: 0.1s;">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Select what's missing</p>
+<button class="text-primary font-label-sm text-label-sm hover:underline" onclick="toggleAll(this)">Select All</button>
+</div>
+<!-- Ingredients List - Bento/Glass Layout -->
+<div class="grid gap-md">
+<!-- Ingredient Item -->
+<label class="group relative flex items-center justify-between p-md bg-surface-container-lowest border border-outline-variant/50 rounded-xl hover:border-primary-container transition-all duration-300 cursor-pointer glass-card stagger-in shadow-sm hover:shadow-md backdrop-blur-xl border-outline-variant/20" style="animation-delay: 0.15s;">
+<div class="flex items-center gap-md">
+<div class="relative flex items-center justify-center">
+<input checked="" class="w-6 h-6 rounded-lg border-outline-variant text-primary-container focus:ring-primary-container transition-all bg-primary-container" onchange="calculateTotal()" type="checkbox"/>
+</div>
+<div>
+<p class="font-body-lg text-body-lg text-on-surface font-semibold">Pizza Dough</p>
+<p class="text-caption text-caption text-on-surface-variant">Fresh, 500g</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-headline-md text-on-primary-fixed-variant">$3.49</p>
+</div>
+</label>
+<label class="group relative flex items-center justify-between p-md bg-surface-container-lowest border border-outline-variant/50 rounded-xl hover:border-primary-container transition-all duration-300 cursor-pointer glass-card stagger-in shadow-sm hover:shadow-md backdrop-blur-xl border-outline-variant/20" style="animation-delay: 0.2s;">
+<div class="flex items-center gap-md">
+<div class="relative flex items-center justify-center">
+<input checked="" class="w-6 h-6 rounded-lg border-outline-variant text-primary-container focus:ring-primary-container transition-all bg-primary-container" onchange="calculateTotal()" type="checkbox"/>
+</div>
+<div>
+<p class="font-body-lg text-body-lg text-on-surface font-semibold">Tomato Sauce</p>
+<p class="text-caption text-caption text-on-surface-variant">Organic Marinara, 400ml</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-headline-md text-on-primary-fixed-variant">$4.95</p>
+</div>
+</label>
+<label class="group relative flex items-center justify-between p-md bg-surface-container-lowest border border-outline-variant/50 rounded-xl hover:border-primary-container transition-all duration-300 cursor-pointer glass-card stagger-in shadow-sm hover:shadow-md backdrop-blur-xl border-outline-variant/20" style="animation-delay: 0.25s;">
+<div class="flex items-center gap-md">
+<div class="relative flex items-center justify-center">
+<input checked="" class="w-6 h-6 rounded-lg border-outline-variant text-primary-container focus:ring-primary-container transition-all bg-primary-container" onchange="calculateTotal()" type="checkbox"/>
+</div>
+<div>
+<p class="font-body-lg text-body-lg text-on-surface font-semibold">Fresh Mozzarella</p>
+<p class="text-caption text-caption text-on-surface-variant">Buffalo, 250g</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-headline-md text-on-primary-fixed-variant">$6.20</p>
+</div>
+</label>
+<label class="group relative flex items-center justify-between p-md bg-surface-container-lowest border border-outline-variant/50 rounded-xl hover:border-primary-container transition-all duration-300 cursor-pointer glass-card stagger-in shadow-sm hover:shadow-md backdrop-blur-xl border-outline-variant/20" style="animation-delay: 0.3s;">
+<div class="flex items-center gap-md">
+<div class="relative flex items-center justify-center">
+<input class="w-6 h-6 rounded-lg border-outline-variant text-primary-container focus:ring-primary-container transition-all bg-primary-container" onchange="calculateTotal()" type="checkbox"/>
+</div>
+<div>
+<p class="font-body-lg text-body-lg text-on-surface font-semibold">Fresh Basil Leaves</p>
+<p class="text-caption text-caption text-on-surface-variant">Local Herb Farm, 30g</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-headline-md text-on-primary-fixed-variant">$2.50</p>
+</div>
+</label>
+<!-- Pantry items collapsed -->
+<details class="group stagger-in" style="animation-delay: 0.35s;">
+<summary class="flex items-center justify-between p-md bg-surface-container-low/50 rounded-xl cursor-pointer list-none border border-dashed border-outline-variant/50">
+<div class="flex items-center gap-sm text-on-surface-variant">
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">keyboard_arrow_down</span>
+<span class="font-label-sm text-label-sm">Standard Pantry Items (Olive Oil, Salt...)</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2 items</span>
+</summary>
+<div class="mt-xs grid gap-xs pl-md">
+<div class="flex justify-between p-sm">
+<span class="text-body-md text-on-surface-variant">Extra Virgin Olive Oil</span>
+<span class="text-body-md text-on-surface-variant">$1.20 (Portion)</span>
+</div>
+<div class="flex justify-between p-sm">
+<span class="text-body-md text-on-surface-variant">Sea Salt &amp; Black Pepper</span>
+<span class="text-body-md text-on-surface-variant">$0.30 (Portion)</span>
+</div>
+</div>
+</details>
+</div>
+<!-- Quick Suggestions -->
+<section class="mt-xl stagger-in" style="animation-delay: 0.4s;">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-md">Frequently Bought Together</h3>
+<div class="flex gap-md overflow-x-auto pb-4 -mx-margin-mobile px-margin-mobile no-scrollbar">
+<div class="flex-shrink-0 w-32 glass-card bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-sm shadow-sm backdrop-blur-xl shadow-md border-outline-variant/20">
+<div class="aspect-square rounded-lg bg-surface-container mb-xs overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A bottle of artisanal red wine with a minimal label, standing next to an elegant half-filled wine glass on a clean white marble surface. The lighting is sophisticated and bright, part of a premium shopping experience for a gourmet recipe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAj8wwOdbWvcOCaEkYRUc3IPe34o7fp_z40WBbsKXqPTPFBffGlkc5S59jlFdu9x5Xe49oV3n1QTKo2m0V6uXViQv129NF38T5t0oNWEZ5YQqIHOryvT64tNYtc1Vgyr95Rpl-QkyoPZOlOtn0MyF3MfZthEcFPbww3BBBdw8Joiv4s0RmqGnT-izRAdi9cYoO0wwtc2Tn0IxgiJ4RJx3X90YnkvJJDVSEJzTRJ9NYs6R4CpyjgxQ"/>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface truncate">Chianti Classico</p>
+<p class="text-caption text-caption text-primary font-bold">$18.00</p>
+<button class="mt-xs w-full py-1 rounded-lg bg-primary-container-tint text-primary text-[10px] font-bold uppercase transition-transform active:scale-95">Add</button>
+</div>
+<div class="flex-shrink-0 w-32 glass-card bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-sm shadow-sm backdrop-blur-xl shadow-md border-outline-variant/20">
+<div class="aspect-square rounded-lg bg-surface-container mb-xs overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A stack of premium, crispy garlic bread slices seasoned with chopped herbs and melted butter, arranged on a rustic wooden board. High-key light-mode lighting highlights the golden textures and flaky crust of the bread." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAI43x29gHJPt61_MrUjEv6tyg9BdSC46A-0V85rsiCZoR7f8VT1b2xHwuSNBBZ9HVL-RJYqj-1bGxPai2QoEOnTZHAjwo9Ov_mIp4pmM_jGYY-tXCs0G2ZFCaFSGTqEpU_k6_UosVIScZ-U8pM6wkNfcgi5jsogZiFktngZgF27NrD-oRCdBmhM1HEGepgk1x-5hN7oXgZK-wKvSrB1nJo1TBBgNuCn-cfuzV0mHBpjKx5q88v5RE"/>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface truncate">Garlic Bread</p>
+<p class="text-caption text-caption text-primary font-bold">$5.50</p>
+<button class="mt-xs w-full py-1 rounded-lg bg-primary-container-tint text-primary text-[10px] font-bold uppercase transition-transform active:scale-95">Add</button>
+</div>
+<div class="flex-shrink-0 w-32 glass-card bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-sm shadow-sm backdrop-blur-xl shadow-md border-outline-variant/20">
+<div class="aspect-square rounded-lg bg-surface-container mb-xs overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A cold, beaded glass of Italian lemon soda with fresh lemon slices and a sprig of mint. The background is a soft blue-violet gradient, reflecting the ShopVibe aesthetic of refreshing, high-end retail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0U0N1CiCouwRYhQ61HouwtaUqU9ZWjRi_lzeT5GtGBJ5LYNHns-L5lRdZqUAm-JqNriHDBzyWmUNkpUnXchPv5D6-p8x52ZG9s-Ghwq4O7MhPqh-9skl1lVMF27ssClYCX0dGaK7Jp-Vjvhe5TaKw26eKQYmcFWJ9AwpIDh6fJDy1qn3SvOJGeH6LU-GTFyCcm-sz-oL5-_No4fVSvWzith5QPeF6VRiYUQzy8V4WxCOuN5_iUxU"/>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface truncate">Limonata Soda</p>
+<p class="text-caption text-caption text-primary font-bold">$2.95</p>
+<button class="mt-xs w-full py-1 rounded-lg bg-primary-container-tint text-primary text-[10px] font-bold uppercase transition-transform active:scale-95">Add</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Actions Bar -->
+<div class="fixed bottom-0 left-0 w-full z-50 bg-glass-bg backdrop-blur-xl border-t border-outline-variant/20 px-margin-mobile pt-md pb-8 shadow-[0px_-4px_24px_rgba(79,70,229,0.05)]">
+<div class="max-w-2xl mx-auto flex flex-col gap-md">
+<div class="flex justify-between items-end">
+<div>
+<p class="text-caption text-caption text-on-surface-variant uppercase tracking-tighter">Subtotal</p>
+<p class="font-display-lg text-display-lg text-primary tracking-tight font-bold tracking-tighter" id="total-price">$14.64</p>
+</div>
+<div class="text-right">
+<p class="text-body-md text-on-surface-variant" id="selected-count">3 items selected</p>
+</div>
+</div>
+<button class="w-full py-md bg-primary-container text-on-primary font-body-lg text-body-lg rounded-xl shadow-lg active:scale-95 transition-all duration-200 flex items-center justify-center gap-md group overflow-hidden relative" onclick="addToCart()">
+<div class="absolute inset-0 bg-white/10 translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-500 ease-out" id="btn-bg"></div>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_bag</span>
+<span class="relative z-10 font-bold uppercase tracking-wider">Add Selected to Cart</span>
+</button>
+</div>
+</div>
+<!-- Micro-interactions Script -->
+<script>
+        function calculateTotal() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            let total = 0;
+            let count = 0;
+            
+            checkboxes.forEach(cb => {
+                if (cb.checked) {
+                    const priceText = cb.closest('label').querySelector('.text-on-primary-fixed-variant').innerText;
+                    total += parseFloat(priceText.replace('$', ''));
+                    count++;
+                }
+            });
+            
+            document.getElementById('total-price').innerText = `$${total.toFixed(2)}`;
+            document.getElementById('selected-count').innerText = `${count} item${count !== 1 ? 's' : ''} selected`;
+            
+            // Animation for price update
+            const totalEl = document.getElementById('total-price');
+            totalEl.classList.remove('scale-110');
+            void totalEl.offsetWidth; // Trigger reflow
+            totalEl.classList.add('transition-transform', 'duration-200', 'scale-110');
+            setTimeout(() => totalEl.classList.remove('scale-110'), 200);
+        }
+
+        function toggleAll(btn) {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+            
+            checkboxes.forEach(cb => cb.checked = !allChecked);
+            btn.innerText = allChecked ? 'Select All' : 'Deselect All';
+            calculateTotal();
+        }
+
+        function addToCart() {
+            const btn = document.querySelector('button[onclick="addToCart()"]');
+            const originalContent = btn.innerHTML;
+            
+            btn.disabled = true;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Adding...';
+            
+            setTimeout(() => {
+                btn.classList.replace('bg-primary-container', 'bg-green-600');
+                btn.innerHTML = '<span class="material-symbols-outlined">check_circle</span> Added to Cart';
+                
+                setTimeout(() => {
+                    btn.classList.replace('bg-green-600', 'bg-primary-container');
+                    btn.innerHTML = originalContent;
+                    btn.disabled = false;
+                }, 2000);
+            }, 1000);
+        }
+
+        // Initialize total on load
+        window.onload = calculateTotal;
+    </script>
+</body></html>

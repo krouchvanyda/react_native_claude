@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ShopVibe - Beauty Collection</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "surface": "#f9f9ff",
+                "inverse-on-surface": "#ecf1ff",
+                "error": "#ba1a1a",
+                "inverse-surface": "#263143",
+                "on-surface": "#111c2d",
+                "surface-container-lowest": "#ffffff",
+                "surface-container-highest": "#d8e3fb",
+                "on-primary": "#ffffff",
+                "tertiary": "#003932",
+                "tertiary-container": "#005248",
+                "on-secondary-fixed": "#3d0026",
+                "surface-container-low": "#f0f3ff",
+                "surface-bright": "#f9f9ff",
+                "on-tertiary": "#ffffff",
+                "background": "#f9f9ff",
+                "outline": "#777587",
+                "on-error-container": "#93000a",
+                "secondary-fixed": "#ffd8e7",
+                "on-tertiary-fixed": "#00201b",
+                "on-primary-fixed-variant": "#3323cc",
+                "primary-fixed": "#e2dfff",
+                "outline-variant": "#c7c4d8",
+                "on-tertiary-fixed-variant": "#005047",
+                "tertiary-fixed": "#acf0e2",
+                "surface-tint": "#4d44e3",
+                "on-background": "#111c2d",
+                "secondary-container-tint": "rgba(252, 121, 189, 0.1)",
+                "on-secondary-fixed-variant": "#85135a",
+                "surface-container-high": "#dee8ff",
+                "surface-container": "#e7eeff",
+                "surface-variant": "#d8e3fb",
+                "primary-container": "#3525cd",
+                "on-primary-container": "#b1afff",
+                "on-error": "#ffffff",
+                "on-tertiary-container": "#81c4b7",
+                "glass-bg": "rgba(255, 255, 255, 0.8)",
+                "primary": "#1e00a9",
+                "primary-container-tint": "rgba(79, 70, 229, 0.1)",
+                "error-container": "#ffdad6",
+                "surface-dim": "#cfdaf2",
+                "tertiary-fixed-dim": "#91d3c6",
+                "on-surface-variant": "#464555",
+                "secondary-container": "#ff7bc0",
+                "primary-fixed-dim": "#c3c0ff",
+                "on-secondary-container": "#790350",
+                "on-secondary": "#ffffff",
+                "secondary-fixed-dim": "#ffafd3",
+                "secondary": "#a43073",
+                "on-primary-fixed": "#0f0069",
+                "inverse-primary": "#c3c0ff"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "xs": "4px",
+                "sm": "8px",
+                "xl": "32px",
+                "md": "16px",
+                "gutter": "16px",
+                "margin-mobile": "20px",
+                "lg": "24px"
+            },
+            "fontFamily": {
+                "label-sm": ["Inter"],
+                "display-lg": ["Inter"],
+                "body-md": ["Inter"],
+                "display-lg-mobile": ["Inter"],
+                "body-lg": ["Inter"],
+                "caption": ["Inter"],
+                "headline-md": ["Inter"]
+            },
+            "fontSize": {
+                "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "display-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "caption": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid #d8e3fb;
+        }
+        .blob-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            background: #f9f9ff;
+        }
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+            animation: move 20s infinite alternate ease-in-out;
+        }
+        @keyframes move {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(100px, 100px) scale(1.2); }
+        }
+        .active-rotate:hover .material-symbols-outlined {
+            transform: rotate(3deg);
+            transition: transform 0.2s ease;
+        }
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md text-body-md overflow-x-hidden">
+<div class="blob-bg">
+<div class="blob bg-primary w-96 h-96 -top-20 -left-20"></div>
+<div class="blob bg-secondary w-[500px] h-[500px] -bottom-40 -right-20" style="animation-delay: -5s;"></div>
+</div>
+<!-- TopAppBar -->
+<header class="sticky top-0 w-full z-50 backdrop-blur-xl bg-glass-bg/80 border-b border-outline-variant/30 shadow-[0px_4px_24px_rgba(79,70,229,0.08)]">
+<div class="flex items-center justify-between px-margin-mobile py-sm max-w-7xl mx-auto">
+<div class="flex items-center gap-md">
+<button class="active:scale-95 transition-transform duration-200 text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-primary tracking-tight">ShopVibe</h1>
+</div>
+<div class="flex items-center gap-md">
+<button class="active:scale-95 transition-transform duration-200 text-primary p-xs hover:bg-primary-container-tint rounded-full">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional and sleek user profile avatar of a modern individual, softly lit in a studio setting. The image uses a clean, high-end retail aesthetic with subtle indigo background tones matching the ShopVibe brand identity. The lighting is bright and even, reinforcing the premium and trustworthy personality of the platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVcmJzxG321Rg9WjRF92Og8G4l6vBVQKeSugYXcjnCT1PwmB0ORMEK5W9cFY1Cf3J0x_BQZ0XVdm24tcjKgLKioJhnocp5RlYFUbOSTXsR0aD3qyKrIizeWEMZsUNynaVjvgcUqlQol9QurJn5WTmcKptBQem61cD0mOqrSBYGRlVwsdWCf_V6wJ5naPgpTWh2iRmyklXuXRXOJ-13dFnJZA34W4J6tC8KA3RPcEaZ76yG3pcKcKU"/>
+</div>
+</div>
+</div>
+</header>
+<main class="pb-24 max-w-7xl mx-auto">
+<!-- Search & Filters -->
+<section class="px-margin-mobile pt-lg pb-md">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full pl-xl pr-md py-md bg-surface-container-lowest border border-outline-variant rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all shadow-sm outline-none" placeholder="Search beauty products..." type="text"/>
+</div>
+<div class="flex gap-sm overflow-x-auto mt-lg no-scrollbar py-2 -mx-2 px-2">
+<button class="px-lg py-sm rounded-full bg-primary text-on-primary font-label-sm text-label-sm shadow-md whitespace-nowrap active:scale-95 transition-all">All</button>
+<button class="px-lg py-sm rounded-full bg-glass-bg border border-outline-variant text-on-surface-variant font-label-sm text-label-sm whitespace-nowrap hover:bg-primary-container-tint transition-all active:scale-95">Mascara</button>
+<button class="px-lg py-sm rounded-full bg-glass-bg border border-outline-variant text-on-surface-variant font-label-sm text-label-sm whitespace-nowrap hover:bg-primary-container-tint transition-all active:scale-95">Skin Care</button>
+<button class="px-lg py-sm rounded-full bg-glass-bg border border-outline-variant text-on-surface-variant font-label-sm text-label-sm whitespace-nowrap hover:bg-primary-container-tint transition-all active:scale-95">Fragrances</button>
+<button class="px-lg py-sm rounded-full bg-glass-bg border border-outline-variant text-on-surface-variant font-label-sm text-label-sm whitespace-nowrap hover:bg-primary-container-tint transition-all active:scale-95">Lips</button>
+</div>
+</section>
+<!-- Product Grid -->
+<section class="px-margin-mobile grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-md mt-sm">
+<!-- Product Card 1 (Essence Mascara) -->
+<div class="glass-card rounded-2xl overflow-hidden flex flex-col hover:shadow-xl transition-all group">
+<div class="relative aspect-[4/5] overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A professional studio product shot of the Essence Mascara Lash Princess tube. The product is placed on a reflective glass surface with a soft indigo and lavender gradient background. The lighting is dramatic yet soft, highlighting the sleek black and green design of the mascara bottle. High-end e-commerce style with crisp details and vibrant colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-wmcuTgI2v9axBuzoTItaUSMClmCv1ZG8Iub_z0db_jAiQr7eMyuhBvnbGKgshU67Gs8BDDV_Oy0ATFslX8cgo6-kX1s7fP9Z_tGgrNbvKWspDvP6Gy-R1g2uOiAwl6EyTLZ1_O-zUv6-pG2HOHOVb-Hp0tWa7EPYFdBmLagx3Exu0EqNikd1SvLZ1sHB4V7Jy44unjQRi0oSjNVTwTHO_tYV8fiBlocZggPgKIvl9A1rtfxE_fI"/>
+<button class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur shadow-sm flex items-center justify-center text-secondary active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 0;">favorite</span>
+</button>
+<div class="absolute bottom-2 left-2 bg-white/80 backdrop-blur-md px-2 py-0.5 rounded-full flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-caption font-caption text-on-surface">4.94</span>
+</div>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<p class="text-caption font-caption text-outline mb-1">Essence</p>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface leading-tight mb-2 line-clamp-2">Essence Mascara Lash Princess</h3>
+<div class="mt-auto flex items-center justify-between">
+<span class="font-headline-md text-headline-md text-primary">$9.99</span>
+<button class="w-10 h-10 rounded-xl bg-primary-container text-on-primary flex items-center justify-center active:scale-90 transition-all shadow-md">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="glass-card rounded-2xl overflow-hidden flex flex-col hover:shadow-xl transition-all group">
+<div class="relative aspect-[4/5] overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A premium skincare serum bottle crafted from frosted glass, featuring a minimalist label. The scene is set in an ethereal digital atmosphere with soft floating light orbs and a translucent lavender background. The product sits on a marble pedestal, reflecting the sophisticated ShopVibe aesthetic. The image is bright, high-key, and emphasizes texture and luxury." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnUIqBMng591yiHB-st_B39iw4MqhaDEazemPbQUKzbMdrJaNRkwKzep73zBumOuVzS1bCZRwiOTrepHuPsTdnyZj2ZqPkhiwJv8ydSubdG3BHD6uuBd94UukGsRdH3wjfz17tnVuEzsJVTCpO7O-hT_vYhJ1hNEp7rLMLq90mnD8uX8cdo_JTu1y0Ke39Qw9RMd3JmK7yqjXJB68rPk2iz02zIjcmg1WoV6XBTSZ3UZDYeU2XFMw"/>
+<button class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur shadow-sm flex items-center justify-center text-secondary active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 0;">favorite</span>
+</button>
+<div class="absolute bottom-2 left-2 bg-white/80 backdrop-blur-md px-2 py-0.5 rounded-full flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-caption font-caption text-on-surface">4.85</span>
+</div>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<p class="text-caption font-caption text-outline mb-1">LuxeSkin</p>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface leading-tight mb-2 line-clamp-2">Hyaluronic Radiance Serum</h3>
+<div class="mt-auto flex items-center justify-between">
+<span class="font-headline-md text-headline-md text-primary">$45.00</span>
+<button class="w-10 h-10 rounded-xl bg-primary-container text-on-primary flex items-center justify-center active:scale-90 transition-all shadow-md">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="glass-card rounded-2xl overflow-hidden flex flex-col hover:shadow-xl transition-all group">
+<div class="relative aspect-[4/5] overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="An elegant perfume bottle with a faceted crystal cap, containing a light pink liquid. The bottle is placed against a background of soft, blurred indigo color blobs that create a sense of depth and luxury. The lighting creates sparkling reflections on the glass facets. This image captures a premium fragrance aesthetic consistent with high-end curated retail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0JtO6g5kfdt7sswjvAYUm3O3mxrdkUkDKpUwCIxqS-9R0UpHVxgh4nfMMz7QDFgcp18Gz6c1SsPwflZ51FvmDSVmSYdfPEwYK8kVTpVf7WE2skB4j_R5pFoNeDH5B9ZPtmf7Px9EFInLH_qONMkMwNpFFL8CvFoDlNQfyPiEUhrpS9KCfkIcXfXGd28-KQ_hwjWy2p69LjAz9bbaPa0zEuBu7kYicWn6o995xIZyltvEN2insDCo"/>
+<button class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur shadow-sm flex items-center justify-center text-secondary active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 0;">favorite</span>
+</button>
+<div class="absolute bottom-2 left-2 bg-white/80 backdrop-blur-md px-2 py-0.5 rounded-full flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-caption font-caption text-on-surface">4.98</span>
+</div>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<p class="text-caption font-caption text-outline mb-1">Velvet Bloom</p>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface leading-tight mb-2 line-clamp-2">Midnight Jasmine Eau de Parfum</h3>
+<div class="mt-auto flex items-center justify-between">
+<span class="font-headline-md text-headline-md text-primary">$89.00</span>
+<button class="w-10 h-10 rounded-xl bg-primary-container text-on-primary flex items-center justify-center active:scale-90 transition-all shadow-md">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="glass-card rounded-2xl overflow-hidden flex flex-col hover:shadow-xl transition-all group">
+<div class="relative aspect-[4/5] overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A close-up shot of an open lipstick bullet in a rich, velvety red shade with a sleek metallic indigo casing. The background is a soft-focus glassmorphic surface with subtle light reflections. The lighting is focused and warm, highlighting the creamy texture of the lipstick. High-end cosmetic photography with a modern, technological feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiqprpuiq8-pyc74fEbcWV94H1VJF_mHnMw9g2RuXYfrYQT93NS5zWQPGRwbP4IhnHj9sGwVUoW9NOoRAX9anCe9opWFqWuDnrHQ4uAiXyaqk7WIJvlrYeKV3Hung3GG780lzTSOujgmhlAxGbtd8RlZUapwALorg0AbZahV2pYJh-t2JkYmF9uTy2MACj5Vp9X9DEaQBURav9dSz8XyrP40zy2I2LnrC29nL8P2U216Vv1YOaLFo"/>
+<button class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur shadow-sm flex items-center justify-center text-secondary active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 0;">favorite</span>
+</button>
+<div class="absolute bottom-2 left-2 bg-white/80 backdrop-blur-md px-2 py-0.5 rounded-full flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-caption font-caption text-on-surface">4.72</span>
+</div>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<p class="text-caption font-caption text-outline mb-1">ColorPop</p>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface leading-tight mb-2 line-clamp-2">Matte Silk Crimson Lipstick</h3>
+<div class="mt-auto flex items-center justify-between">
+<span class="font-headline-md text-headline-md text-primary">$18.50</span>
+<button class="w-10 h-10 rounded-xl bg-primary-container text-on-primary flex items-center justify-center active:scale-90 transition-all shadow-md">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 5 -->
+<div class="glass-card rounded-2xl overflow-hidden flex flex-col hover:shadow-xl transition-all group">
+<div class="relative aspect-[4/5] overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A minimalist white clay face mask jar with a silver lid, resting on a smooth piece of driftwood over a bed of clear water. The background features soft, frosted glass layers and indigo shadows. The image emphasizes natural purity combined with high-tech beauty science, utilizing a clean and airy light-mode palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuASjNh5L516L5n98_D-i5AVREvaO2xbQaJVvNp0jpu2HqRGQeM2BTwwbXxNnLmqzDKohIPGe67qJsVZJrkMAajx2qqah01i2nn9w8hA6HdiXdqqLnQ0uZwDw3lQHkV6Pkl_75ycZUrw3Bbi8NCpYOGXTAQ2BAiquE4Ll4TJuLkdWbwzdUKIFr7dL7GQuUTApHJ8r6QOwKRAUnnmP422DWcsKKKZ0NdRrqtLXZUad8I43pNe5q2MTw8"/>
+<button class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur shadow-sm flex items-center justify-center text-secondary active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 0;">favorite</span>
+</button>
+<div class="absolute bottom-2 left-2 bg-white/80 backdrop-blur-md px-2 py-0.5 rounded-full flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-caption font-caption text-on-surface">4.91</span>
+</div>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<p class="text-caption font-caption text-outline mb-1">PureBotanics</p>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface leading-tight mb-2 line-clamp-2">Detoxifying Mineral Clay Mask</h3>
+<div class="mt-auto flex items-center justify-between">
+<span class="font-headline-md text-headline-md text-primary">$29.99</span>
+<button class="w-10 h-10 rounded-xl bg-primary-container text-on-primary flex items-center justify-center active:scale-90 transition-all shadow-md">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 6 -->
+<div class="glass-card rounded-2xl overflow-hidden flex flex-col hover:shadow-xl transition-all group">
+<div class="relative aspect-[4/5] overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A collection of professional makeup brushes with rose-gold ferrules and sleek black handles, arranged artistically on a frosted glass surface. The background is illuminated with a soft indigo glow. The image is clean, sharp, and luxurious, highlighting the high-quality synthetic bristles and elegant design of the beauty tools." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8oOc4HWvd6jCJndGtQBtKXdMnPQcgtukxbfvB_IJeABLBzGNvXW0VuxD-riT8k7UFqvSp83ykNIdI4ah24-l7bzv92P5W2kSoC71ee1KunYXJ00QqeShZKnPAmjfzrta2bweVgY7JA_aAAY78UWgh9qoxAUDamVFwbTwONbzL0WUMH7i1BN6cZ1aJszF4qj-YV-UdsTKM9j9vnqkAbMnesT_70yAQUixZlhhMmCimyiBwucjzm1M"/>
+<button class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur shadow-sm flex items-center justify-center text-secondary active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 0;">favorite</span>
+</button>
+<div class="absolute bottom-2 left-2 bg-white/80 backdrop-blur-md px-2 py-0.5 rounded-full flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-caption font-caption text-on-surface">4.88</span>
+</div>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<p class="text-caption font-caption text-outline mb-1">ProArt</p>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface leading-tight mb-2 line-clamp-2">Pro-Sculpt 12-Piece Brush Set</h3>
+<div class="mt-auto flex items-center justify-between">
+<span class="font-headline-md text-headline-md text-primary">$64.00</span>
+<button class="w-10 h-10 rounded-xl bg-primary-container text-on-primary flex items-center justify-center active:scale-90 transition-all shadow-md">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 backdrop-blur-2xl bg-glass-bg/90 rounded-t-xl border-t border-outline-variant/20 shadow-[0px_-4px_24px_rgba(79,70,229,0.08)]">
+<div class="flex justify-around items-center w-full px-xs py-sm max-w-7xl mx-auto">
+<a class="flex flex-col items-center justify-center text-outline px-md py-xs active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container-tint text-primary rounded-xl px-md py-xs active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="storefront" style="font-variation-settings: 'FILL' 1;">storefront</span>
+<span class="font-label-sm text-label-sm">Shop</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline px-md py-xs active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="rss_feed">rss_feed</span>
+<span class="font-label-sm text-label-sm">Feed</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline px-md py-xs active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="font-label-sm text-label-sm">Cart</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline px-md py-xs active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</div>
+</nav>
+<!-- Floating Action Button (Cart Quick Access) -->
+<button class="fixed right-6 bottom-24 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center active:scale-90 transition-transform z-40 hover:bg-primary-container group">
+<span class="material-symbols-outlined group-hover:rotate-12 transition-transform">shopping_bag</span>
+<div class="absolute -top-1 -right-1 w-6 h-6 bg-secondary text-white text-[10px] flex items-center justify-center rounded-full font-bold border-2 border-surface">
+            3
+        </div>
+</button>
+<script>
+        // Micro-interactions and subtle effects
+        document.querySelectorAll('.active-rotate').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                el.querySelector('.material-symbols-outlined').style.transform = 'rotate(3deg)';
+            });
+            el.addEventListener('mouseleave', () => {
+                el.querySelector('.material-symbols-outlined').style.transform = 'rotate(0deg)';
+            });
+        });
+
+        // Search bar focus effect
+        const searchInput = document.querySelector('input[type="text"]');
+        const searchIcon = searchInput.previousElementSibling;
+        
+        searchInput.addEventListener('focus', () => {
+            searchIcon.classList.add('text-primary');
+        });
+        
+        searchInput.addEventListener('blur', () => {
+            searchIcon.classList.remove('text-primary');
+        });
+    </script>
+</body></html>

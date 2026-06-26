@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ShopVibe - Community Feed</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#005248",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#005047",
+                    "on-primary-fixed": "#0f0069",
+                    "on-tertiary-fixed": "#00201b",
+                    "surface-container-highest": "#d8e3fb",
+                    "on-error": "#ffffff",
+                    "surface-dim": "#cfdaf2",
+                    "inverse-primary": "#c3c0ff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#81c4b7",
+                    "secondary-fixed-dim": "#ffafd3",
+                    "secondary-container": "#ff7bc0",
+                    "primary": "#1e00a9",
+                    "background": "#f9f9ff",
+                    "on-secondary-container": "#790350",
+                    "secondary-container-tint": "rgba(252, 121, 189, 0.1)",
+                    "tertiary-fixed": "#acf0e2",
+                    "surface-container-low": "#f0f3ff",
+                    "on-tertiary": "#ffffff",
+                    "inverse-surface": "#263143",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "primary-fixed": "#e2dfff",
+                    "surface-variant": "#d8e3fb",
+                    "primary-container": "#3525cd",
+                    "surface-bright": "#f9f9ff",
+                    "on-secondary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "secondary": "#a43073",
+                    "surface-container": "#e7eeff",
+                    "outline": "#777587",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "glass-bg": "rgba(255, 255, 255, 0.8)",
+                    "on-background": "#111c2d",
+                    "surface-container-high": "#dee8ff",
+                    "inverse-on-surface": "#ecf1ff",
+                    "on-surface": "#111c2d",
+                    "outline-variant": "#c7c4d8",
+                    "surface-tint": "#4d44e3",
+                    "primary-container-tint": "rgba(79, 70, 229, 0.1)",
+                    "secondary-fixed": "#ffd8e7",
+                    "tertiary-fixed-dim": "#91d3c6",
+                    "on-secondary-fixed-variant": "#85135a",
+                    "surface": "#f9f9ff",
+                    "on-primary-container": "#b1afff",
+                    "on-secondary-fixed": "#3d0026",
+                    "error": "#ba1a1a",
+                    "tertiary": "#003932",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#464555"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "xl": "32px",
+                    "gutter": "16px",
+                    "sm": "8px",
+                    "margin-mobile": "20px",
+                    "lg": "24px",
+                    "md": "16px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg-mobile": ["Inter"],
+                    "caption": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "caption": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #f9f9ff;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(164, 48, 115, 0.05) 0px, transparent 50%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid #d8e3fb;
+            box-shadow: 0px 4px 24px rgba(79, 70, 229, 0.08);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            transition: transform 0.2s ease;
+        }
+        .btn-active-scale:active {
+            transform: scale(0.95);
+        }
+        .blob {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.1) 0%, rgba(164, 48, 115, 0.1) 100%);
+            filter: blur(60px);
+            border-radius: 50%;
+            z-index: -1;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface">
+<!-- Atmospheric Blobs -->
+<div class="blob top-[-100px] left-[-100px]"></div>
+<div class="blob bottom-[-100px] right-[-100px]"></div>
+<!-- Top Navigation -->
+<header class="fixed top-0 w-full z-50 bg-glass-bg backdrop-blur-xl border-b border-surface-variant flex items-center justify-between px-margin-mobile h-16 shadow-[0px_4px_24px_rgba(79,70,229,0.08)]">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-primary">menu</span>
+</button>
+<h1 class="font-display-lg-mobile text-display-lg-mobile italic text-primary">ShopVibe</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-primary">search</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-32 px-margin-mobile max-w-2xl mx-auto">
+<!-- Header Section -->
+<section class="mb-lg">
+<h2 class="font-headline-md text-headline-md text-primary mb-xs">Community Feedback</h2>
+<p class="text-on-surface-variant font-body-md">Connect with other shoppers and share your vibes.</p>
+</section>
+<!-- Filter Chips -->
+<nav class="flex gap-sm mb-lg overflow-x-auto pb-2 no-scrollbar">
+<button class="px-md py-sm rounded-full bg-primary text-on-primary font-label-sm whitespace-nowrap btn-active-scale transition-all">All</button>
+<button class="px-md py-sm rounded-full bg-surface-container-high text-on-surface-variant font-label-sm whitespace-nowrap btn-active-scale transition-all hover:bg-surface-variant">Most Liked</button>
+<button class="px-md py-sm rounded-full bg-surface-container-high text-on-surface-variant font-label-sm whitespace-nowrap btn-active-scale transition-all hover:bg-surface-variant">My Comments</button>
+</nav>
+<!-- Comments Feed -->
+<div class="space-y-md">
+<!-- Comment Card 1 (Referenced Data) -->
+<article class="glass-card rounded-xl p-md transition-all hover:translate-y-[-2px]">
+<div class="flex items-start gap-md mb-sm">
+<img class="w-12 h-12 rounded-full object-cover border-2 border-primary-fixed" data-alt="A professional studio portrait of a young woman named Emma Wilson with a warm, friendly expression. She has soft natural lighting hitting her face, creating a clean and premium look. The background is a soft-focus minimalist interior with pastel blue and indigo accents, matching a modern retail brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-WRJlTwnY0rIa4vJ0BHp1blsmDr8r_gjbtDMvSpVgma28usUnhCXlF9806fbLPuUl6Q3l5mUPzH4JuNtHdyrHwky65hnYVC7-ypLU0nA4gdpmpeLom-6WIkzIfpZYEmO6kk7xyp10FX4fazPDukbP5d1tFcU5ohZQ1csdnwgux6uHBx0nH1I8-bAjJhIxq1idt7yYHWQNkQEPdoDMGmtDa0z6rpCI4uc7VWHQGCCC6vF948aiEYA"/>
+<div class="flex-1">
+<div class="flex justify-between items-center">
+<h3 class="font-label-sm text-on-surface">Emma Wilson</h3>
+<span class="font-caption text-outline">2m ago</span>
+</div>
+<p class="text-primary font-label-sm text-[11px] mb-xs">Top Contributor</p>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-md mb-md leading-relaxed">
+                    This is some awesome thinking! The new collection really pushes the boundaries of sustainable fashion while keeping that premium aesthetic we love.
+                </p>
+<div class="flex items-center gap-lg border-t border-surface-variant pt-sm">
+<button class="flex items-center gap-xs text-primary group btn-active-scale">
+<span class="material-symbols-outlined text-[20px] group-hover:rotate-[-12deg]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="font-label-sm">24</span>
+</button>
+<button class="flex items-center gap-xs text-on-surface-variant group btn-active-scale">
+<span class="material-symbols-outlined text-[20px] group-hover:scale-110">chat_bubble</span>
+<span class="font-label-sm">4 Replies</span>
+</button>
+<button class="ml-auto flex items-center text-on-surface-variant btn-active-scale">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+</div>
+</article>
+<!-- Comment Card 2 -->
+<article class="glass-card rounded-xl p-md transition-all hover:translate-y-[-2px]">
+<div class="flex items-start gap-md mb-sm">
+<img class="w-12 h-12 rounded-full object-cover border-2 border-surface-variant" data-alt="Close up portrait of a stylish man with a creative professional appearance. He is wearing high-end glasses and a minimalist indigo sweater. The lighting is soft and cinematic with subtle pink and blue rim light, creating a sophisticated glassmorphic aesthetic background. High resolution, high contrast, clean skin." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC59_dmIKg-G_A2biVUMsJ7k9swLhdFQt2bC6SkJEHEwbFCM4Y7on4HrArdN5cZ-BhHFMPi8JGcu3o9Yo2Zn5tS0FmjeGEZPA5SWlYBiai49dpGil3qiDFUGNgsyHBvFVleuWF7Q-C6ZSEROc1LYCDH3-GVxIlm4EkWJWDtBXaMLCFgo-YSzIvRES2vJsIyQc-Yfe6F81O8VthPr8zLGmQ2af0CuGLL4_NOuZxJCPkuX1EUFYAH-_Q"/>
+<div class="flex-1">
+<div class="flex justify-between items-center">
+<h3 class="font-label-sm text-on-surface">Marcus Chen</h3>
+<span class="font-caption text-outline">15m ago</span>
+</div>
+<p class="text-secondary font-label-sm text-[11px] mb-xs">Elite Member</p>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-md mb-md leading-relaxed">
+                    Just received my limited edition jacket and the texture is incredible. The glassmorphic detailing on the packaging was such a nice touch!
+                </p>
+<div class="flex items-center gap-lg border-t border-surface-variant pt-sm">
+<button class="flex items-center gap-xs text-on-surface-variant group btn-active-scale">
+<span class="material-symbols-outlined text-[20px] group-hover:rotate-[-12deg]">favorite</span>
+<span class="font-label-sm">12</span>
+</button>
+<button class="flex items-center gap-xs text-on-surface-variant group btn-active-scale">
+<span class="material-symbols-outlined text-[20px] group-hover:scale-110">chat_bubble</span>
+<span class="font-label-sm">Reply</span>
+</button>
+<button class="ml-auto flex items-center text-on-surface-variant btn-active-scale">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+</div>
+</article>
+<!-- Comment Card 3 -->
+<article class="glass-card rounded-xl p-md transition-all hover:translate-y-[-2px]">
+<div class="flex items-start gap-md mb-sm">
+<div class="w-12 h-12 rounded-full bg-primary-container-tint flex items-center justify-center border-2 border-primary-fixed text-primary font-bold">
+                        SO
+                    </div>
+<div class="flex-1">
+<div class="flex justify-between items-center">
+<h3 class="font-label-sm text-on-surface">Sarah O'Connor</h3>
+<span class="font-caption text-outline">1h ago</span>
+</div>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-md mb-md leading-relaxed">
+                    Does anyone know if the summer drop will include the oversized linen shirts again? I missed out last time and I'm still thinking about them!
+                </p>
+<div class="flex items-center gap-lg border-t border-surface-variant pt-sm">
+<button class="flex items-center gap-xs text-on-surface-variant group btn-active-scale">
+<span class="material-symbols-outlined text-[20px] group-hover:rotate-[-12deg]">favorite</span>
+<span class="font-label-sm">8</span>
+</button>
+<button class="flex items-center gap-xs text-primary group btn-active-scale">
+<span class="material-symbols-outlined text-[20px] group-hover:scale-110">chat_bubble</span>
+<span class="font-label-sm">2 Replies</span>
+</button>
+<button class="ml-auto flex items-center text-on-surface-variant btn-active-scale">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+</div>
+</article>
+</div>
+</main>
+<!-- Bottom Navigation Shell -->
+<nav class="fixed bottom-0 w-full z-50 bg-glass-bg backdrop-blur-xl border-t border-surface-variant rounded-t-xl shadow-[0px_-4px_24px_rgba(79,70,229,0.08)] flex justify-around items-center h-20 px-2">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="font-label-sm text-label-sm">Shop</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary-container-tint text-primary dark:text-on-primary-container rounded-xl px-4 py-1 active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">rss_feed</span>
+<span class="font-label-sm text-label-sm">Feed</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="font-label-sm text-label-sm">Cart</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</button>
+</nav>
+<!-- Add Comment FAB -->
+<button class="fixed bottom-24 right-margin-mobile w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center active:scale-90 transition-transform duration-200 z-40">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 600;">add</span>
+</button>
+<script>
+        // Micro-interaction for filter chips
+        const chips = document.querySelectorAll('nav button');
+        chips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                chips.forEach(c => {
+                    c.classList.remove('bg-primary', 'text-on-primary');
+                    c.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+                });
+                chip.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+                chip.classList.add('bg-primary', 'text-on-primary');
+            });
+        });
+
+        // Simple like interaction
+        document.querySelectorAll('button .material-symbols-outlined').forEach(icon => {
+            if(icon.textContent === 'favorite') {
+                icon.closest('button').addEventListener('click', function() {
+                    const countSpan = this.querySelector('span:last-child');
+                    let currentCount = parseInt(countSpan.textContent);
+                    const isFilled = this.querySelector('.material-symbols-outlined').style.fontVariationSettings.includes("'FILL' 1");
+                    
+                    if(isFilled) {
+                        this.querySelector('.material-symbols-outlined').style.fontVariationSettings = "'FILL' 0";
+                        this.classList.remove('text-primary');
+                        this.classList.add('text-on-surface-variant');
+                        countSpan.textContent = currentCount - 1;
+                    } else {
+                        this.querySelector('.material-symbols-outlined').style.fontVariationSettings = "'FILL' 1";
+                        this.classList.remove('text-on-surface-variant');
+                        this.classList.add('text-primary');
+                        countSpan.textContent = currentCount + 1;
+                    }
+                });
+            }
+        });
+    </script>
+</body></html>

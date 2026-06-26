@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ShopVibe - Post Detail</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "primary-fixed": "#e2dfff",
+                  "surface-container-lowest": "#ffffff",
+                  "surface-dim": "#cfdaf2",
+                  "on-secondary-fixed-variant": "#85135a",
+                  "on-primary": "#ffffff",
+                  "secondary-fixed-dim": "#ffafd3",
+                  "on-primary-container": "#b1afff",
+                  "tertiary-fixed": "#acf0e2",
+                  "on-tertiary-container": "#81c4b7",
+                  "on-tertiary": "#ffffff",
+                  "surface-container-low": "#f0f3ff",
+                  "secondary-container-tint": "rgba(252, 121, 189, 0.1)",
+                  "on-error-container": "#93000a",
+                  "surface-variant": "#d8e3fb",
+                  "on-surface-variant": "#464555",
+                  "surface-container-high": "#dee8ff",
+                  "surface": "#f9f9ff",
+                  "tertiary-container": "#005248",
+                  "inverse-primary": "#c3c0ff",
+                  "on-tertiary-fixed": "#00201b",
+                  "on-secondary-fixed": "#3d0026",
+                  "glass-bg": "rgba(255, 255, 255, 0.8)",
+                  "secondary-fixed": "#ffd8e7",
+                  "on-secondary": "#ffffff",
+                  "error-container": "#ffdad6",
+                  "on-primary-fixed": "#0f0069",
+                  "on-error": "#ffffff",
+                  "surface-container-highest": "#d8e3fb",
+                  "surface-tint": "#4d44e3",
+                  "inverse-on-surface": "#ecf1ff",
+                  "surface-bright": "#f9f9ff",
+                  "inverse-surface": "#263143",
+                  "tertiary-fixed-dim": "#91d3c6",
+                  "on-primary-fixed-variant": "#3323cc",
+                  "background": "#f9f9ff",
+                  "secondary": "#a43073",
+                  "tertiary": "#003932",
+                  "on-background": "#111c2d",
+                  "error": "#ba1a1a",
+                  "surface-container": "#e7eeff",
+                  "outline-variant": "#c7c4d8",
+                  "primary-container": "#3525cd",
+                  "primary": "#1e00a9",
+                  "outline": "#777587",
+                  "secondary-container": "#ff7bc0",
+                  "on-tertiary-fixed-variant": "#005047",
+                  "primary-container-tint": "rgba(79, 70, 229, 0.1)",
+                  "primary-fixed-dim": "#c3c0ff",
+                  "on-surface": "#111c2d",
+                  "on-secondary-container": "#790350"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "gutter": "16px",
+                  "xl": "32px",
+                  "md": "16px",
+                  "lg": "24px",
+                  "sm": "8px",
+                  "xs": "4px",
+                  "margin-mobile": "20px"
+          },
+          "fontFamily": {
+                  "label-sm": ["Inter"],
+                  "display-lg": ["Inter"],
+                  "headline-md": ["Inter"],
+                  "caption": ["Inter"],
+                  "body-lg": ["Inter"],
+                  "display-lg-mobile": ["Inter"],
+                  "body-md": ["Inter"]
+          },
+          "fontSize": {
+                  "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                  "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                  "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                  "caption": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                  "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                  "display-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                  "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-effect {
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .blob {
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: -1;
+      opacity: 0.15;
+      animation: move 20s infinite alternate ease-in-out;
+    }
+    @keyframes move {
+      from { transform: translate(-10%, -10%); }
+      to { transform: translate(20%, 20%); }
+    }
+    .active-scale:active {
+      transform: scale(0.95);
+    }
+    .hover-rotate:hover .material-symbols-outlined {
+      transform: rotate(3deg);
+      transition: transform 0.2s ease-in-out;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen font-body-md overflow-x-hidden pb-24">
+<!-- Background Blobs -->
+<div class="blob bg-primary top-[-10%] left-[-10%]"></div>
+<div class="blob bg-secondary bottom-[-10%] right-[-10%]" style="animation-delay: -5s;"></div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-glass-bg backdrop-blur-xl border-b border-surface-variant/30 shadow-[0px_4px_24px_rgba(79,70,229,0.08)]">
+<div class="flex justify-between items-center px-margin-mobile h-16 max-w-2xl mx-auto">
+<button class="text-primary hover:opacity-80 active:scale-95 duration-200">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-display-lg text-display-lg-mobile tracking-tight text-primary">ShopVibe</h1>
+<button class="text-primary hover:opacity-80 active:scale-95 duration-200">
+<span class="material-symbols-outlined">search</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="mt-20 px-margin-mobile max-w-2xl mx-auto space-y-lg">
+<!-- Post Detailed View -->
+<article class="bg-glass-bg glass-effect rounded-xl border border-surface-variant/30 shadow-[0px_4px_24px_rgba(79,70,229,0.08)] overflow-hidden">
+<!-- Hero Image (Conceptual - related to 'History/American/Crime') -->
+<div class="relative h-64 w-full">
+<img class="w-full h-full object-cover" data-alt="A high-end cinematic photograph of a vintage typewriter and a worn leather journal sitting on a dark oak desk. The scene is lit by a soft, warm amber glow from a banker's lamp, creating a mysterious and historical atmosphere. Deep shadows and rich textures of old paper and polished wood fill the frame. The overall style is premium and moody, echoing a sophisticated crime-noir aesthetic with soft-focus bokeh in the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB447ADFVN0uVdPG9c3JM0BrDvymbAO2i7ZbIV87yUmlFGjRmy2sibF8Qrff_IJFDOxtrgEJk_2vjknEBmRaqy6bwyr1SRUks7x9GDjhvDGMTGv7DQ-UbTZlCcT6mLa5sU7ac94pQlwSKlwqlaFy-69O0MhK3Gn9XwV5d69sr37ZYMukxPV1eqeMIB54yCtRIyjUFJXTcF68p_kaOFZ6cC_OpkfZ-YlcREis5s-D5Z35rVWbf721pg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+</div>
+<div class="p-lg space-y-md">
+<!-- Post Header: Title & Tags -->
+<div class="space-y-sm">
+<div class="flex flex-wrap gap-xs">
+<span class="bg-primary-container-tint text-primary px-3 py-1 rounded-full font-label-sm text-label-sm uppercase tracking-wider">History</span>
+<span class="bg-secondary-container-tint text-secondary px-3 py-1 rounded-full font-label-sm text-label-sm uppercase tracking-wider">American</span>
+<span class="bg-tertiary-container text-on-tertiary px-3 py-1 rounded-full font-label-sm text-label-sm uppercase tracking-wider">Crime</span>
+</div>
+<h2 class="font-display-lg-mobile text-display-lg-mobile text-on-surface leading-tight">His mother had always taught him</h2>
+</div>
+<!-- User Info -->
+<div class="flex items-center space-x-md py-sm border-y border-surface-variant/20">
+<img class="w-12 h-12 rounded-full object-cover border-2 border-primary-fixed" data-alt="A high-fashion professional portrait of a stylish male user with sharp features and a clean-cut beard. He is wearing a minimalist, tailored navy blue sweater against a soft-focus, bright studio background with subtle indigo lens flares. The lighting is clean and high-key, reflecting a premium and modern digital identity. The composition is centered and emphasizes a sophisticated, approachable brand personality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPSSb2nqKvReCZjpwwwknX5M4YIpxwWt0db4j6Kprx4rIwdyIVfhFqXizVgT_4MDOZBhzwrdqV7TobU_amvqJB18DcRv4piM3YgOKIzjWFCOX6oNLJpreuWlj0gAe-Z9AOjR9LTNFMZEODvdSZIwnW6ZvXlmsLtQcUNIiufoooreaDxZtGBloBoV1x9w3dq8QanrCca8TK9cn6HDDsmmGnfE1TR8qqYrBq6PTxBsoVpIjM4GETHrw"/>
+<div>
+<p class="font-body-lg text-body-lg font-bold text-on-background">Leah Gutierrez</p>
+<p class="font-caption text-caption text-outline">@leahw • 2 hours ago</p>
+</div>
+<div class="ml-auto">
+<button class="bg-primary px-4 py-2 rounded-full text-on-primary font-label-sm text-label-sm active-scale">Follow</button>
+</div>
+</div>
+<!-- Body Text -->
+<div class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+<p>His mother had always taught him not to ever think of himself as better than others. He'd tried to live by this motto. He never looked down on those who were less fortunate or who had less money than him. But the stupidity of the group of people he was talking to made him change his mind.</p>
+</div>
+<!-- Stats & Interactions -->
+<div class="flex items-center justify-between pt-md border-t border-surface-variant/20">
+<div class="flex items-center space-x-lg">
+<button class="flex items-center space-x-xs text-primary hover-rotate active-scale">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="font-label-sm text-label-sm">192</span>
+</button>
+<button class="flex items-center space-x-xs text-outline hover-rotate active-scale">
+<span class="material-symbols-outlined">forum</span>
+<span class="font-label-sm text-label-sm">42</span>
+</button>
+<button class="flex items-center space-x-xs text-outline hover-rotate active-scale">
+<span class="material-symbols-outlined">visibility</span>
+<span class="font-label-sm text-label-sm">305</span>
+</button>
+</div>
+<button class="text-outline active-scale">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Shoppable Product Tags Section (Asymmetric Grid) -->
+<section class="space-y-md">
+<h3 class="font-headline-md text-headline-md text-primary px-2">Featured Collection</h3>
+<div class="grid grid-cols-2 gap-md">
+<!-- Product 1 -->
+<div class="bg-glass-bg glass-effect rounded-xl border border-surface-variant/30 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="relative h-40">
+<img class="w-full h-full object-cover" data-alt="A luxurious, minimalist glass bottle of artisanal perfume sitting on a pristine marble surface. The lighting is ethereal and bright, with soft morning sunlight casting long, elegant shadows. Tiny water droplets are visible on the cool glass. The color palette is dominated by whites, light blues, and silver accents, embodying the ShopVibe premium retail aesthetic. The background is a clean, blurred interior of a high-end boutique." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPhx5NhHQn9GvTd1bl5Xoys9hMxYtW3xQKLSFLaEj6LJUTqg3Swh0SYPE2dxbGDxaOEXCwN9S14JGBukdqgvhBOibqViWp8ZrsJSj0SPzT3zYm4fLO7UT2t_pIlRIjS0K41loXwP9BNyE13FpsH6YaYXKqTEynnCNqLBBkNGHet47fUIEMonTPNkSxWj8ZYzW3V7NXVE6B3LzJGcuo-xpTpK5eIIpljDM2hhVaXuBlv151nK95T4k"/>
+<div class="absolute top-2 right-2 bg-primary text-on-primary rounded-full p-1 shadow-lg">
+<span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+</div>
+</div>
+<div class="p-sm">
+<p class="font-label-sm text-label-sm text-primary">Fragrance</p>
+<p class="font-body-md text-body-md font-bold truncate">Noir Mystery EdP</p>
+<p class="font-body-md text-body-md text-secondary font-bold">$120.00</p>
+</div>
+</div>
+<!-- Product 2 -->
+<div class="bg-glass-bg glass-effect rounded-xl border border-surface-variant/30 overflow-hidden shadow-sm hover:shadow-md transition-shadow mt-lg">
+<div class="relative h-48">
+<img class="w-full h-full object-cover" data-alt="A pair of sleek, modern wireless headphones with a matte black finish, displayed on a minimalist wooden stand. The lighting is professional studio-style, emphasizing the metallic curves and premium leather padding. The mood is tech-focused and sophisticated, using a palette of deep blacks and subtle violet highlights. The background is a soft, out-of-focus atmospheric scene with light-mode pastel gradients." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6PXOHIB7fwqMXwIPWdg4ozszNnJHC_dNmgwbEq6SlatkYBjS4XsWEHMvCjFD5af_wvpUH23gpsx7gFN4gdtTLypkByaaLvUTjbH0oV3fOoGs8r7bvIca2l0NWUo6D-iMxufcOUMShm4ctoS-iEiOUJP_jlHhJOGMJz2JtMB-vXu8XyHXI6Wl22Y3oQ74_UKTowgeS9iqWFq5C0KXKmQCMGX--A_sC53woRO_BHrpjvUHCKcoixL8"/>
+<div class="absolute top-2 right-2 bg-primary text-on-primary rounded-full p-1 shadow-lg">
+<span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+</div>
+</div>
+<div class="p-sm">
+<p class="font-label-sm text-label-sm text-primary">Audio</p>
+<p class="font-body-md text-body-md font-bold truncate">Vibe Ultra-Link</p>
+<p class="font-body-md text-body-md text-secondary font-bold">$349.00</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Comments Section -->
+<section class="bg-glass-bg glass-effect rounded-xl border border-surface-variant/30 shadow-[0px_4px_24px_rgba(79,70,229,0.08)] p-lg space-y-lg mb-24">
+<h3 class="font-headline-md text-headline-md text-on-background">Comments</h3>
+<!-- Comment Input -->
+<div class="flex items-center space-x-md">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-outline">person</span>
+</div>
+<div class="relative flex-1">
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-full py-3 px-6 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all placeholder:text-outline/50" placeholder="Add a comment..." type="text"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-primary hover:scale-110 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+<!-- Comment List -->
+<div class="space-y-lg pt-md">
+<!-- Comment 1 -->
+<div class="flex space-x-md">
+<img class="w-10 h-10 rounded-full object-cover shrink-0" data-alt="A profile picture of a young woman with a friendly smile, wearing oversized glasses and a chic beret. The background is a soft-focus urban park with vibrant green foliage. The lighting is natural and bright, conveying a warm and social vibe. The style is clean and modern, fitting the curated social atmosphere of the ShopVibe app. High detail on her stylish accessories and clear, optimistic lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQAlULtMXhdyCecmS_N-jFRFvz7exfLMSeYU7zt4dN513fa8AaTwvvdE5bXI7ec0KQ1r0CcDcFeZ3DiXi2ExXqjZz5dlGf7Janf0K58S-7IOTm61PdVWGHBCdZ3NWuTl912ftQfkbPcd7LTVk2_-LxGyueZdZhCf0psM_bbCQ8A3u8ascSKibAqTID1qEZfx4zMKtTXu5vazW7oWxWzPHNwhajarN3k2YsBiEUabQXgzqAj-W90QQ"/>
+<div class="space-y-xs flex-1">
+<div class="flex justify-between items-center">
+<span class="font-body-md font-bold">Sarah Jenkins</span>
+<span class="font-caption text-caption text-outline">15m ago</span>
+</div>
+<p class="font-body-md text-on-surface-variant">These are fabulous ideas! I completely relate to the feeling of being misunderstood by the crowd.</p>
+<div class="flex items-center space-x-md pt-xs">
+<button class="flex items-center space-x-xs text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span>7</span>
+</button>
+<button class="text-outline font-label-sm text-label-sm hover:text-primary">Reply</button>
+</div>
+</div>
+</div>
+<!-- Comment 2 -->
+<div class="flex space-x-md">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-bold flex items-center justify-center shrink-0">
+            MB
+          </div>
+<div class="space-y-xs flex-1">
+<div class="flex justify-between items-center">
+<span class="font-body-md font-bold">Marcus Brown</span>
+<span class="font-caption text-caption text-outline">45m ago</span>
+</div>
+<p class="font-body-md text-on-surface-variant">The prose here is incredibly poignant. Looking forward to more from this author!</p>
+<div class="flex items-center space-x-md pt-xs">
+<button class="flex items-center space-x-xs text-outline font-label-sm text-label-sm hover:text-primary">
+<span class="material-symbols-outlined text-[16px]">favorite</span>
+<span>3</span>
+</button>
+<button class="text-outline font-label-sm text-label-sm hover:text-primary">Reply</button>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full text-center py-sm font-label-sm text-label-sm text-primary hover:underline transition-all">
+        View all 42 comments
+      </button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-glass-bg backdrop-blur-xl border-t border-surface-variant/30 shadow-[0px_-4px_24px_rgba(79,70,229,0.08)] rounded-t-xl">
+<div class="flex justify-around items-center h-20 pb-safe px-2 max-w-2xl mx-auto">
+<a class="flex flex-col items-center justify-center text-outline px-4 py-1 hover:text-primary transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">storefront</span>
+<span class="font-label-sm text-label-sm">Shop</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container-tint text-primary rounded-full px-4 py-1 active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dynamic_feed</span>
+<span class="font-label-sm text-label-sm">Feed</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline px-4 py-1 hover:text-primary transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="font-label-sm text-label-sm">Cart</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline px-4 py-1 hover:text-primary transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</div>
+</nav>
+<script>
+    // Simple micro-interaction for follow button
+    document.querySelector('button.bg-primary').addEventListener('click', function() {
+      if(this.innerText === 'Follow') {
+        this.innerText = 'Following';
+        this.classList.replace('bg-primary', 'bg-surface-variant');
+        this.classList.replace('text-on-primary', 'text-on-surface-variant');
+      } else {
+        this.innerText = 'Follow';
+        this.classList.replace('bg-surface-variant', 'bg-primary');
+        this.classList.replace('text-on-surface-variant', 'text-on-primary');
+      }
+    });
+
+    // Favorite button toggle
+    document.querySelectorAll('.material-symbols-outlined').forEach(icon => {
+      if(icon.innerText === 'favorite') {
+        icon.parentElement.addEventListener('click', function(e) {
+          e.preventDefault();
+          const isFilled = icon.style.fontVariationSettings.includes("'FILL' 1");
+          icon.style.fontVariationSettings = isFilled ? "'FILL' 0" : "'FILL' 1";
+          const countSpan = this.querySelector('span:not(.material-symbols-outlined)');
+          if(countSpan) {
+            let count = parseInt(countSpan.innerText);
+            countSpan.innerText = isFilled ? count - 1 : count + 1;
+          }
+        });
+      }
+    });
+  </script>
+</body></html>

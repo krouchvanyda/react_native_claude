@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ShopVibe - Your Cart</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#464555",
+                        "on-error": "#ffffff",
+                        "surface": "#f9f9ff",
+                        "tertiary-fixed": "#62fae3",
+                        "inverse-surface": "#263143",
+                        "outline": "#777587",
+                        "primary-container": "#4f46e5",
+                        "primary-fixed": "#e2dfff",
+                        "secondary-container": "#fc79bd",
+                        "inverse-primary": "#c3c0ff",
+                        "on-error-container": "#93000a",
+                        "outline-variant": "#c7c4d8",
+                        "on-secondary-fixed": "#3d0026",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#85145a",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#3cddc7",
+                        "tertiary": "#005349",
+                        "secondary-fixed": "#ffd8e7",
+                        "surface-dim": "#cfdaf2",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#4d44e3",
+                        "primary": "#3525cd",
+                        "on-tertiary-container": "#5af3dd",
+                        "on-primary-container": "#dad7ff",
+                        "on-secondary-container": "#76014e",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "tertiary-container": "#006d61",
+                        "secondary": "#a43073",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#dee8ff",
+                        "surface-container-low": "#f0f3ff",
+                        "on-surface": "#111c2d",
+                        "on-tertiary-fixed": "#00201c",
+                        "secondary-fixed-dim": "#ffafd3",
+                        "on-background": "#111c2d",
+                        "on-tertiary-fixed-variant": "#005047",
+                        "surface-container-highest": "#d8e3fb",
+                        "surface-container": "#e7eeff",
+                        "background": "#f9f9ff",
+                        "surface-bright": "#f9f9ff",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#0f0069",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "surface-variant": "#d8e3fb",
+                        "inverse-on-surface": "#ecf1ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "md": "16px",
+                        "gutter": "16px",
+                        "base": "4px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "margin-mobile": "20px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "caption": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "caption": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .pb-safe-area { padding-bottom: env(safe-area-inset-bottom, 24px); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-container-low/80 backdrop-blur-xl shadow-sm h-16 flex justify-between items-center px-margin-mobile">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center overflow-hidden border border-primary/20">
+<img class="w-full h-full object-cover" data-alt="A professional close-up studio portrait of a stylish young male user with a friendly expression. He has short dark hair and is wearing a sleek navy blue polo shirt. The lighting is soft and directional, typical of a high-end app profile photo, set against a neutral, minimal studio background with indigo undertones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1QeQV765rnhqwAziWU0HVtC4G6pzczqVQGFBcp8Nlv8dHJjhZjc4CGIa3KDRwYrIh9PuYEGr8fM274IlW10V6yO3jTeImlcrSeHJLe98lm8Abo5_xC2Fmx6Gn-2KINcY0DIUDl_qXPH04higRJCaO6XBgEEC5-BNf7XgVl0C0d-9rewQiyG0_TxmbInvavUCk2GT31ocu-7gGy0d1ji6yVnzgxens3dJQfUw-yGXzVYdXZ3GJ7Lw"/>
+</div>
+<span class="text-headline-md-mobile font-display-lg-mobile text-primary tracking-tight">ShopVibe</span>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:opacity-80 transition-opacity active:scale-95 duration-200 text-primary">
+<span class="material-symbols-outlined">search</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 px-margin-mobile">
+<div class="flex justify-between items-end mb-xl">
+<div>
+<h1 class="font-headline-md text-headline-md-mobile text-on-surface">Shopping Cart</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">3 items in your list</p>
+</div>
+<button class="text-primary font-label-sm text-label-sm flex items-center gap-1 active:scale-95 transition-transform">
+                Clear all
+            </button>
+</div>
+<!-- Bento Layout Cart Items -->
+<div class="flex flex-col gap-md">
+<!-- Cart Item 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0px_4px_20px_rgba(79,70,229,0.05)] border border-surface-variant/50 flex gap-md group">
+<div class="w-24 h-24 rounded-lg bg-surface-container overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A high-quality product photograph of a modern, professional white cricket helmet. The helmet features a sleek aerodynamic design with a silver steel face guard. It is captured against a clean, minimalist light gray background with soft shadows and sharp focus, emphasizing the premium protective equipment aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCdmOvjaqdV3Uuly-gesnOKSt31OVPPfdmvNqtSNPaLW5AfYX1xvlbJyJfvk7K4E1Ew2K5ede7JZPg8j7dGEg8T58KEGu7m1Tyk79RfFRVeIi3w_SRzVlIJldSM36v9Cpk-DSviEIQmKHVVWvJmsQbxGTbdhcuXLy3gkJW2BJdbSxEm0rBUArEFHjdwxmiWU_NonQjU662Re81MbdgulXNmBcQoEbtUgbAoVUD5sD8e9bWXyyg9KQ"/>
+</div>
+<div class="flex-grow flex flex-col justify-between py-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-body-lg text-on-surface leading-tight">Cricket Helmet</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Sports Accessories</p>
+</div>
+<button class="text-outline-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+<div class="flex justify-between items-end">
+<span class="font-headline-md text-headline-md-mobile text-primary">$44.99</span>
+<div class="flex items-center bg-surface-container rounded-full px-1 py-1">
+<button class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-variant active:scale-90 transition-all text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="w-8 text-center font-bold font-body-md text-body-md">4</span>
+<button class="w-8 h-8 rounded-full flex items-center justify-center bg-primary text-on-primary shadow-sm active:scale-90 transition-all">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Cart Item 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0px_4px_20px_rgba(79,70,229,0.05)] border border-surface-variant/50 flex gap-md group">
+<div class="w-24 h-24 rounded-lg bg-surface-container overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A luxurious close-up of a Rolex Submariner watch with a black ceramic bezel and a stainless steel oyster bracelet. The watch dial is deep black with luminous markers. The image is professionally lit with dramatic glints on the metallic surfaces, set against a dark, sophisticated backdrop that screams high-end fashion and precision engineering." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDh1h7qdizalfG0Sxerio3rR4wxdlTz4-1AniFbDaAwuvs5PqudJ4XRs7hyPvqe-MmKeXzYkgt77tpZKOlOcB4SbL6OfPBhKC5OEXitPdeSaaZs7lBu2AMnvvnxpSBISEAmqdQOPiM0CuBtE2J4K_HdvjDlpm59iUak7XIcw6uUTDCH5e_0wBLP6f34sosdx6kqgugdaVGY_538Wiv-t32iHC02lHmo85E7FCVZmmNR6vts9Y1aRc"/>
+</div>
+<div class="flex-grow flex flex-col justify-between py-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-body-lg text-on-surface leading-tight">Rolex Submariner</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Men's Watches</p>
+</div>
+<button class="text-outline-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+<div class="flex justify-between items-end">
+<div class="flex flex-col">
+<span class="text-label-sm line-through text-outline-variant">$15,499</span>
+<span class="font-headline-md text-headline-md-mobile text-primary">$13,999</span>
+</div>
+<div class="flex items-center bg-surface-container rounded-full px-1 py-1">
+<button class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-variant active:scale-90 transition-all text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="w-8 text-center font-bold font-body-md text-body-md">1</span>
+<button class="w-8 h-8 rounded-full flex items-center justify-center bg-primary text-on-primary shadow-sm active:scale-90 transition-all">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Cart Item 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0px_4px_20px_rgba(79,70,229,0.05)] border border-surface-variant/50 flex gap-md group">
+<div class="w-24 h-24 rounded-lg bg-surface-container overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A stylized product shot of a high-tech car charger featuring a sleek matte black finish and carbon fiber accents. The device has dual USB-C ports glowing with a subtle blue LED ring. The lighting is moody and technological, with cool-toned highlights and a shallow depth of field against a tech-inspired dark textured surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEy5NH96pKO1Pp4PUpIiQMMJ0uDlaHVgdLL2wvFggPVhwtH82CNDwXWhqMbzN1FrYZ70bM5rTUdPPK8bxEhED_eH6ezBvyna_Mcmi3ExjIirJC127eZvNEAFrAGqetNTOI3AITznWDYT4nWjeFH_aFt3hQTWpD5PyVO8HF792KF9lGuw0-TirBymZL4ccnQzM4ZbIdqLOEx5FHxe9jBiHZzDdfPRrbcJLXJA3wZffQaQV-CxP2tzk"/>
+</div>
+<div class="flex-grow flex flex-col justify-between py-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-body-lg text-on-surface leading-tight">Charger SXT RWD</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Vehicle Accessories</p>
+</div>
+<button class="text-outline-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+<div class="flex justify-between items-end">
+<span class="font-headline-md text-headline-md-mobile text-primary">$32.99</span>
+<div class="flex items-center bg-surface-container rounded-full px-1 py-1">
+<button class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-variant active:scale-90 transition-all text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="w-8 text-center font-bold font-body-md text-body-md">3</span>
+<button class="w-8 h-8 rounded-full flex items-center justify-center bg-primary text-on-primary shadow-sm active:scale-90 transition-all">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Order Summary Section -->
+<section class="mt-xl p-lg rounded-2xl bg-surface-container shadow-inner">
+<h2 class="font-headline-md text-headline-md-mobile mb-md text-on-surface">Order Summary</h2>
+<div class="space-y-sm">
+<div class="flex justify-between items-center text-body-md font-body-md text-on-surface-variant">
+<span>Subtotal</span>
+<span class="font-semibold text-on-surface">$14,076.97</span>
+</div>
+<div class="flex justify-between items-center text-body-md font-body-md text-on-surface-variant">
+<span>Shipping</span>
+<span class="text-on-tertiary-container bg-tertiary-container px-2 py-0.5 rounded-full text-label-sm font-label-sm">FREE</span>
+</div>
+<div class="flex justify-between items-center text-body-md font-body-md text-on-surface-variant">
+<span>Discount (Save 5%)</span>
+<span class="text-secondary font-semibold">-$703.85</span>
+</div>
+<div class="pt-md mt-md border-t border-outline-variant/30 flex justify-between items-center">
+<span class="font-headline-md text-headline-md-mobile text-on-surface">Total</span>
+<span class="font-headline-md text-headline-md-mobile text-primary">$13,373.12</span>
+</div>
+</div>
+</section>
+<!-- Promo Code Input -->
+<div class="mt-md flex gap-sm">
+<div class="relative flex-grow">
+<input class="w-full bg-surface-container-lowest border-none rounded-xl py-3 px-4 text-body-md focus:ring-2 focus:ring-primary/20 transition-all shadow-sm" placeholder="Promo code" type="text"/>
+</div>
+<button class="bg-secondary-container text-on-secondary-container px-6 rounded-xl font-label-sm text-label-sm active:scale-95 transition-all">Apply</button>
+</div>
+</main>
+<!-- Fixed Bottom Checkout Section -->
+<div class="fixed bottom-0 left-0 w-full z-50 glass-panel shadow-[0px_-4px_20px_rgba(79,70,229,0.1)] rounded-t-2xl">
+<div class="max-w-screen-xl mx-auto p-margin-mobile pb-safe-area">
+<button class="w-full bg-primary text-on-primary h-14 rounded-xl font-headline-md text-body-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-all shadow-lg shadow-primary/30">
+                Checkout Now
+                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<!-- Bottom Nav Bar Component -->
+<nav class="flex justify-around items-center pt-2 pb-2 px-2">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-variant/30 transition-all rounded-full" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-variant/30 transition-all rounded-full" href="#">
+<span class="material-symbols-outlined">storefront</span>
+<span class="font-label-sm text-label-sm">Shop</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-variant/30 transition-all rounded-full" href="#">
+<span class="material-symbols-outlined">dynamic_feed</span>
+<span class="font-label-sm text-label-sm">Feed</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container/20 text-primary rounded-full px-4 py-1 active:scale-90 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+<span class="font-label-sm text-label-sm">Cart</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-variant/30 transition-all rounded-full" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+</div>
+<!-- Micro-interaction Scripts -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const quantityButtons = document.querySelectorAll('button span.material-symbols-outlined');
+            quantityButtons.forEach(icon => {
+                icon.closest('button').addEventListener('click', function() {
+                    const parent = this.parentElement;
+                    const display = parent.querySelector('span:not(.material-symbols-outlined)');
+                    let val = parseInt(display.innerText);
+                    
+                    if(this.querySelector('span').innerText === 'add') {
+                        val++;
+                    } else if(val > 1) {
+                        val--;
+                    }
+                    display.innerText = val;
+                    
+                    // Simple haptic-like animation
+                    parent.style.transform = 'scale(1.05)';
+                    setTimeout(() => parent.style.transform = 'scale(1)', 100);
+                });
+            });
+        });
+    </script>
+</body></html>

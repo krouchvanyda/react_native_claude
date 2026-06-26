@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>ShopVibe - Explore &amp; Discover</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed": "#ffd8e7",
+                    "surface-bright": "#f9f9ff",
+                    "surface-variant": "#d8e3fb",
+                    "secondary-fixed-dim": "#ffafd3",
+                    "on-error": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "tertiary-container": "#005248",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "on-error-container": "#93000a",
+                    "on-surface": "#111c2d",
+                    "primary-fixed": "#e2dfff",
+                    "surface-dim": "#cfdaf2",
+                    "surface": "#f9f9ff",
+                    "on-primary-container": "#b1afff",
+                    "inverse-primary": "#c3c0ff",
+                    "surface-container-highest": "#d8e3fb",
+                    "on-tertiary-container": "#81c4b7",
+                    "secondary": "#a43073",
+                    "tertiary": "#003932",
+                    "on-primary": "#ffffff",
+                    "secondary-container-tint": "rgba(252, 121, 189, 0.1)",
+                    "primary-container": "#3525cd",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed": "#acf0e2",
+                    "on-tertiary-fixed-variant": "#005047",
+                    "outline-variant": "#c7c4d8",
+                    "primary": "#1e00a9",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed-variant": "#85135a",
+                    "on-secondary-container": "#790350",
+                    "on-surface-variant": "#464555",
+                    "surface-container-high": "#dee8ff",
+                    "outline": "#777587",
+                    "background": "#f9f9ff",
+                    "on-secondary-fixed": "#3d0026",
+                    "tertiary-fixed-dim": "#91d3c6",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "primary-container-tint": "rgba(79, 70, 229, 0.1)",
+                    "on-tertiary": "#ffffff",
+                    "glass-bg": "rgba(255, 255, 255, 0.8)",
+                    "error-container": "#ffdad6",
+                    "inverse-surface": "#263143",
+                    "inverse-on-surface": "#ecf1ff",
+                    "on-background": "#111c2d",
+                    "on-tertiary-fixed": "#00201b",
+                    "on-primary-fixed": "#0f0069",
+                    "surface-container-low": "#f0f3ff",
+                    "secondary-container": "#ff7bc0",
+                    "surface-container": "#e7eeff",
+                    "surface-tint": "#4d44e3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "gutter": "16px",
+                    "md": "16px",
+                    "lg": "24px",
+                    "xs": "4px",
+                    "xl": "32px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "display-lg-mobile": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "caption": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "display-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "caption": ["11px", {"lineHeight": "14px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-card {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid #d8e3fb;
+        }
+        .blob {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.12;
+            border-radius: 50%;
+        }
+        .active-rotate:active span {
+            transform: rotate(3deg);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface overflow-x-hidden">
+<!-- Atmospheric Background -->
+<div class="blob bg-primary top-[-10%] left-[-10%]"></div>
+<div class="blob bg-secondary bottom-[-10%] right-[-10%]"></div>
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-glass-bg dark:bg-inverse-surface/80 backdrop-blur-xl border-b border-surface-variant dark:border-outline-variant/20 shadow-[0px_4px_24px_rgba(79,70,229,0.08)] flex justify-between items-center px-margin-mobile h-16">
+<div class="flex items-center gap-sm active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim">menu</span>
+</div>
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-primary dark:text-primary-fixed-dim tracking-tight">ShopVibe</h1>
+<div class="flex items-center gap-sm active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim">search</span>
+</div>
+</header>
+<main class="pt-20 pb-24 px-margin-mobile max-w-[400px] mx-auto min-h-screen">
+<!-- Animated Entry Section -->
+<section class="mb-lg">
+<div class="relative w-full h-32 rounded-xl overflow-hidden mb-md shadow-sm">
+
+<div class="absolute inset-0 flex flex-col justify-center px-md text-white">
+<h2 class="font-headline-md text-headline-md leading-tight">Trending Collections</h2>
+<p class="font-body-md text-body-md opacity-90">Curated specifically for your vibe.</p>
+</div>
+</div>
+<!-- Search Interface -->
+<div class="flex flex-col gap-sm">
+<div class="relative flex items-center group">
+<span class="material-symbols-outlined absolute left-md text-outline group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full h-14 bg-white border border-outline-variant rounded-xl pl-12 pr-md focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all shadow-sm font-body-md text-body-md" placeholder="Search for products, brands..." type="text"/>
+</div>
+<!-- Category Chips -->
+<div class="flex gap-sm overflow-x-auto pb-xs no-scrollbar">
+<button class="flex-shrink-0 px-lg py-sm bg-primary text-on-primary rounded-full font-label-sm text-label-sm shadow-md transition-all active:scale-95">All</button>
+<button class="flex-shrink-0 px-lg py-sm bg-white border border-outline-variant text-on-surface-variant rounded-full font-label-sm text-label-sm hover:border-primary transition-all active:scale-95">Beauty</button>
+<button class="flex-shrink-0 px-lg py-sm bg-white border border-outline-variant text-on-surface-variant rounded-full font-label-sm text-label-sm hover:border-primary transition-all active:scale-95">Electronics</button>
+<button class="flex-shrink-0 px-lg py-sm bg-white border border-outline-variant text-on-surface-variant rounded-full font-label-sm text-label-sm hover:border-primary transition-all active:scale-95">Fashion</button>
+<button class="flex-shrink-0 px-lg py-sm bg-white border border-outline-variant text-on-surface-variant rounded-full font-label-sm text-label-sm hover:border-primary transition-all active:scale-95">Home</button>
+</div>
+</div>
+</section>
+<!-- Product Grid -->
+<section class="grid grid-cols-2 gap-md">
+<!-- Product Card 1 -->
+<div class="glass-card bg-glass-bg rounded-xl overflow-hidden shadow-sm flex flex-col active:scale-[0.98] transition-transform duration-200">
+<div class="relative aspect-[3/4] w-full">
+<img class="object-cover w-full h-full" data-alt="A high-end designer leather handbag in a muted taupe color, placed elegantly on a polished glass surface. The lighting is soft and ethereal, emphasizing the fine texture of the leather. A subtle indigo glow from the background suggests a premium retail environment. The overall aesthetic is minimalist, modern, and expensive." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAglb_SNby-PAn0s3K7I65CZchPgY4IKoz6HU_Th-jRZ90nlE_1LLOh46xQK1-7zHJguigVC22bIOClNlj3oGG-yK_GUf1ldzdoholcc_joPgxL_CNz1YnWH4gzEWIPXjsBHaW2e_UWFNFzuU2J4Oo1Lt81MK0o4c1NaHUH-cQ0zpP6pOJ9ZFqejAtBWW9uXDGvoCLzx9U5y7hXeQuD0To_PZ_HZn-_rI2IauKpsUoCm1DI2EerRkw"/>
+<button class="absolute top-sm right-sm w-8 h-8 bg-white/60 backdrop-blur-md rounded-full flex items-center justify-center text-primary active:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-sm flex flex-col gap-xs">
+<p class="font-caption text-caption text-secondary uppercase tracking-wider">Premium Leather</p>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface truncate">Sculptural Tote Bag</h3>
+<div class="flex justify-between items-center mt-xs">
+<span class="font-label-sm text-label-sm text-primary">$285.00</span>
+<span class="material-symbols-outlined text-outline text-[16px]">add_circle</span>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="glass-card bg-glass-bg rounded-xl overflow-hidden shadow-sm flex flex-col active:scale-[0.98] transition-transform duration-200">
+<div class="relative aspect-[3/4] w-full">
+<img class="object-cover w-full h-full" data-alt="A pair of sleek, futuristic wireless headphones in matte charcoal black with metallic violet accents. The headphones are floating slightly above a surface with soft indigo lighting reflections. The background features blurred, translucent architectural shapes. The mood is highly technological, sophisticated, and optimistic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuByvwU0ZFP-7GzjkbvtUtqN0D1LZ371n3C4krG5qlQFJKWJrkLX64FLf7J-VOTH4i9cgiUzer0uH4-mm9uD7z9sLq9PYIatPUeTS4DLqKClftjh5GlI8cMeSwERNsQbKTc71SzHNbHppvPxZGVYXiMz1Xwmuo7Sx06wEX7smWf5u-g2pjJTzTvoc3X7AnHejbFBZdTB2-n_gpnMMAgjWeoy3UID1Faph9YJtFwh4fz9yjHZbUfyoVc"/>
+<button class="absolute top-sm right-sm w-8 h-8 bg-white/60 backdrop-blur-md rounded-full flex items-center justify-center text-primary active:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-sm flex flex-col gap-xs">
+<p class="font-caption text-caption text-secondary uppercase tracking-wider">Audio Tech</p>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface truncate">VibeNoise Pro Max</h3>
+<div class="flex justify-between items-center mt-xs">
+<span class="font-label-sm text-label-sm text-primary">$399.00</span>
+<span class="material-symbols-outlined text-outline text-[16px]">add_circle</span>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="glass-card bg-glass-bg rounded-xl overflow-hidden shadow-sm flex flex-col active:scale-[0.98] transition-transform duration-200">
+<div class="relative aspect-[3/4] w-full">
+<img class="object-cover w-full h-full" data-alt="A luxurious skincare set featuring three frosted glass bottles with silver caps. The products are arranged on a white marble slab with soft, diffused sunlight casting gentle shadows. The palette consists of light blues, purples, and crisp whites. The image conveys a sense of purity, high-end beauty, and calm elegance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3U4kioVsJodFDH0j5_5lna5a08On-cGV4ZxqmLBNupfhLuweXt6QpSntlFhDccOPLHKgio51CO8dIMhU2qDQWH1wykU7mJOshm77BN0b5GNlUNGtTtiwQ-v_TbrBC0Z9wOZqCOXyR5fSZDnZv73tqB5mwuvvB0T3TsA_ufuDCo04EhFkEd6r5ntH6cRomik8y5sCqj7NRtJG7IoTU2WWURhAEnF9CG9aCPaYerR4pbRiZwdrItjg"/>
+<button class="absolute top-sm right-sm w-8 h-8 bg-white/60 backdrop-blur-md rounded-full flex items-center justify-center text-primary active:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-sm flex flex-col gap-xs">
+<p class="font-caption text-caption text-secondary uppercase tracking-wider">Luxe Beauty</p>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface truncate">Glow Radiance Kit</h3>
+<div class="flex justify-between items-center mt-xs">
+<span class="font-label-sm text-label-sm text-primary">$120.00</span>
+<span class="material-symbols-outlined text-outline text-[16px]">add_circle</span>
+</div>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="glass-card bg-glass-bg rounded-xl overflow-hidden shadow-sm flex flex-col active:scale-[0.98] transition-transform duration-200">
+<div class="relative aspect-[3/4] w-full">
+<img class="object-cover w-full h-full" data-alt="A minimalist mechanical wristwatch with a mesh silver band and an iridescent watch face that shifts from indigo to magenta. The watch is presented against a clean, white background with subtle geometric glass shadows. The style is modern, sleek, and premium, representing a blend of traditional craftsmanship and digital aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuApEKR0c5lRvtjS-j7zLB6K7G43aCkFnaSMCfYJasSedmTdPyKMTtYFR1d1Fria1w2M41epA5mIfcSYHc7qjoMbsxbXY2jhCvQGS_HUy8ALqOStj7poqO8KEM_t7dy0VsA-XljXzfRGuXbVqyk2rIPodI9qwmojZNltOwsRvHQ81uMxcyQrd4M4McTg7466q7K_FyQUXHFyV10-_-kr2wYtvWikMkNJCbSBURPZy3VM3-wxUPwoPqI"/>
+<button class="absolute top-sm right-sm w-8 h-8 bg-white/60 backdrop-blur-md rounded-full flex items-center justify-center text-primary active:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-sm flex flex-col gap-xs">
+<p class="font-caption text-caption text-secondary uppercase tracking-wider">Accessories</p>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface truncate">Prism Timepiece</h3>
+<div class="flex justify-between items-center mt-xs">
+<span class="font-label-sm text-label-sm text-primary">$215.00</span>
+<span class="material-symbols-outlined text-outline text-[16px]">add_circle</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Load More / Discovery Feed -->
+<div class="mt-xl text-center">
+<button class="w-full h-12 rounded-xl bg-surface-container-high text-primary font-label-sm text-label-sm hover:bg-surface-container-highest transition-colors flex items-center justify-center gap-sm">
+                Explore more categories
+                <span class="material-symbols-outlined">expand_more</span>
+</button>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-glass-bg dark:bg-inverse-surface/90 backdrop-blur-20 border-t border-surface-variant dark:border-outline-variant/20 shadow-[0px_-4px_24px_rgba(79,70,229,0.08)] flex justify-around items-center h-20 px-2 pb-safe">
+<!-- Shop -->
+<div class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:bg-primary-container-tint dark:hover:bg-primary-container/20 rounded-xl transition-colors px-4 py-2 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">storefront</span>
+<span class="font-label-sm text-label-sm">Shop</span>
+</div>
+<!-- Explore (Active) -->
+<div class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim font-bold hover:bg-primary-container-tint dark:hover:bg-primary-container/20 rounded-xl transition-colors px-4 py-2 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">explore</span>
+<span class="font-label-sm text-label-sm">Explore</span>
+</div>
+<!-- Cart -->
+<div class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:bg-primary-container-tint dark:hover:bg-primary-container/20 rounded-xl transition-colors px-4 py-2 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="font-label-sm text-label-sm">Cart</span>
+</div>
+<!-- Feed -->
+<div class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:bg-primary-container-tint dark:hover:bg-primary-container/20 rounded-xl transition-colors px-4 py-2 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-sm text-label-sm">Feed</span>
+</div>
+<!-- Profile -->
+<div class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:bg-primary-container-tint dark:hover:bg-primary-container/20 rounded-xl transition-colors px-4 py-2 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</div>
+</nav>
+<script>
+        // Simple micro-interaction for category selection
+        const chips = document.querySelectorAll('.flex-shrink-0');
+        chips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                chips.forEach(c => {
+                    c.classList.remove('bg-primary', 'text-on-primary');
+                    c.classList.add('bg-white', 'text-on-surface-variant', 'border', 'border-outline-variant');
+                });
+                chip.classList.add('bg-primary', 'text-on-primary');
+                chip.classList.remove('bg-white', 'text-on-surface-variant', 'border', 'border-outline-variant');
+            });
+        });
+
+        // Add a parallax effect to the blobs based on scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const blob1 = document.querySelector('.blob:first-child');
+            const blob2 = document.querySelector('.blob:nth-child(2)');
+            
+            blob1.style.transform = `translateY(${scrolled * 0.2}px)`;
+            blob2.style.transform = `translateY(${scrolled * -0.15}px)`;
+        });
+    </script>
+</body></html>
