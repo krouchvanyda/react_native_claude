@@ -23,10 +23,6 @@ import {colors, radius, spacing, typography, softShadow, fonts} from '../../comm
 // first match becomes the "Trending Now" hero.
 const CHIPS = ['All', 'Breakfast', 'Lunch', 'Dinner', 'Snack', 'Dessert'];
 
-// Fixed row height (image 72 + 8*2 padding + 1*2 border + 16 margin) so the
-// list can skip per-item measurement via getItemLayout.
-const ITEM_HEIGHT = 106;
-
 export default function RecipeListScreen({navigation}) {
   const [chip, setChip] = useState('All');
   const [query, setQuery] = useState('');
@@ -178,16 +174,10 @@ export default function RecipeListScreen({navigation}) {
         }
         ListHeaderComponent={listHeader}
         renderItem={renderItem}
-        getItemLayout={(d, index) => ({
-          length: ITEM_HEIGHT,
-          offset: ITEM_HEIGHT * index,
-          index,
-        })}
         initialNumToRender={5}
         maxToRenderPerBatch={6}
         windowSize={7}
         updateCellsBatchingPeriod={50}
-        removeClippedSubviews
       />
     </Screen>
   );
